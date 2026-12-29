@@ -551,3 +551,25 @@ entry that names the old one.
   answer to "does it contradict the spec?" was yes. For the tabs, the planning step: the plan has a test,
   "Header and tabs at 200%", and gave the rule of the tabs to no task. The comparison of the diff with the
   "Does" of the task could not show it.
+
+## L-46 · T-5 done
+
+- **When:** 2026-12-29T01:06:43-03:00
+- **Type:** task done
+- **What happened:** `suggestionGroupFor(name, words)` chooses the group of suggestions from the name. The words of both
+  languages are in `suggestion_words.xml`, not translated. Accents and capitals do not matter, only whole words match, and
+  the first group in the table wins. The rule receives the words, so it does not depend on Android: T-8 reads the four
+  arrays and passes them. `HabitSuggestionsTest` (unit, C-5) reads the real file, by a path relative to the `app` module.
+  The UI half of C-5 is of T-8.
+- **Evidence:** `sh gradlew ktlintFormat` and `sh gradlew ktlintCheck` passed in the branch of the task. The build and the
+  unit tests run after joining it with T-4.
+
+## L-47 · A name with separate accents may not match its group
+
+- **When:** 2026-12-29T01:06:43-03:00
+- **Type:** problem
+- **What happened:** the rule of T-5 splits the name into words before it removes the accents. When an accent is stored as
+  a character of its own, as in some pasted texts, the word is cut there, and "Água" does not match. Affects C-5, in a rare
+  case. T-8, which works in the same folder, fixes it: remove the accents first, then split, with a test.
+- **Evidence:** read in `SuggestionGroupRule.kt`, `normalizedWords`. Not reproduced by a test yet
+- **Could have been caught by:** the tests of the plan for C-5, which ask for accents but not for this form of them
