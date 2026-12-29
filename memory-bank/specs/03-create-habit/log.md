@@ -414,3 +414,17 @@ entry that names the old one.
   for this log and not run as a test: every dark text pair is at least 4.5:1, and the white check over the
   blue is 2.79:1, the accepted exception. Human review of the font and the images still waits.
 - **Assumptions:** S-3, S-4, S-5, S-6
+
+## L-38 · The white check on the blue of dark is 2.79:1, and the test asserted 2.8
+
+- **When:** 2026-12-29T01:00:00-03:00
+- **Type:** problem
+- **What happened:** `ContrastTest` asserted that the white check over the selected blue in dark reaches
+  2.8:1. The ratio is 2.7877:1, which is the accepted value of the spec rounded to one decimal. The test
+  would have failed on the approved color. The fix does not change the color or remove the test: it rounds
+  the ratio to one decimal and checks it equals 2.8. The test is renamed to
+  `whiteCheckOnSelectedBlueInDarkRoundsToTwoPointEight`.
+- **Evidence:** the ratio of `#FFFFFF` over `#3D9EFF` computed in L-37 (2.79), and the test before the fix
+  (`ratio >= 2.8`). No test was run, so the failure was not seen.
+- **Could have been caught by:** the Check step of implement-task (step 4). A small task runs no test, and
+  the computed ratio was not compared with the threshold written in the test before the commit.

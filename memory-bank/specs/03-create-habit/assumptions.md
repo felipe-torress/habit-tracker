@@ -70,16 +70,16 @@ request. Doubts with a high impact are not here: they stop the work.
 - **To undo:** move the file
 - **Answer:** none yet
 
-## S-6 · The status bar color of the details is removed now, and comes back with T-9
+## S-6 · The details have no status bar treatment of their own until T-9
 
 - **Status:** waiting
 - **When:** 2026-12-29T00:52:00-03:00
-- **Question:** T-2 deletes the color of the status bar kept in `MainActivityViewModel`. It was set by the
-  details screen, which is not in the touched files of T-2. Can the details screen lose that effect until
-  T-9, so the build keeps compiling?
-- **Why this answer:** the effect reads the token of a habit, which no longer works outside a composable.
-  T-9 rebuilds the details header and sets the icons of the status bar again, as the spec says.
+- **Question:** T-2 deletes the color of the status bar kept in `MainActivityViewModel`, which the details
+  screen set. Is it accepted that the details have no status bar treatment of their own until T-9?
+- **Why this answer:** `HabitDetailsScreen.kt` is in the "Touches" of T-2 (`ui`), and "Theme" in `plan.md`
+  already says that this color is deleted. The effect read a habit token, which no longer works outside a
+  composable. T-9 rebuilds the details header and sets the icons of the status bar again.
 - **Other option:** keep the color in the view model with a fixed value until T-9
 - **Affects:** `HabitDetailsScreen.kt`, `MainActivity.kt`, `MainActivityViewModel.kt`, `HabitTrackerApp.kt`
-- **To undo:** restore the effect from commit of this task
+- **To undo:** restore the effect from commit 76d122e
 - **Answer:** none yet

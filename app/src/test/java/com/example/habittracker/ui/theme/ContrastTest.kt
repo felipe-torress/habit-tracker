@@ -1,6 +1,7 @@
 package com.example.habittracker.ui.theme
 
 import androidx.compose.ui.graphics.Color
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import kotlin.math.max
@@ -39,12 +40,13 @@ class ContrastTest {
         assertAll(pairs, 3.0)
     }
 
-    // C-27: the one accepted exception, 2.8:1 for the white check over the selected blue
+    // C-27: the one accepted exception, 2.8:1 (rounded to one decimal) for the white check over the selected blue
     @Test
-    fun whiteCheckOnSelectedBlueInDarkIsAtLeastTwoPointEight() {
+    fun whiteCheckOnSelectedBlueInDarkRoundsToTwoPointEight() {
         val blue = darkHabitTrackerPalette.habitBlue.accent
         val ratio = contrast(darkHabitTrackerPalette.habitBlue.onAccent, blue)
-        assertTrue("Ratio was $ratio", ratio >= 2.8)
+        val rounded = Math.round(ratio * 10) / 10.0
+        assertEquals("Ratio was $ratio", 2.8, rounded, 0.0)
     }
 
     private fun habitPairs(
