@@ -1196,3 +1196,23 @@ entry that names the old one.
 - **Suggestion:** end the typing on the press, and make the form ignore a release of Enter whose press it did not get, so that the
   arrow is never pressed. The test needs a case with the press alone and one with both. The flows can check the typed text
   after Enter, because the keyboard can correct it.
+
+## L-83 · Why the release of Enter gets lost: the test tools press and release in the same instant
+
+- **When:** 2026-12-29T12:54:02-03:00
+- **Type:** finding
+- **What happened:** the requester asked for the reason before any other change in the app. Android gives each key to the keyboard app
+  first, and to the app only when the keyboard app answers. The press and the release always reach the phone, in order. When both come
+  in the same instant, Gboard sometimes answers out of order, or keeps the press. Then the window of the app gets the release before the press, or
+  only the release. In the first case the field never sees the release, as in L-82.
+- **Evidence:** a temporary copy of `48ba26e` that logs Enter before the keyboard app, in the window and in the field, on Android 14
+  with Gboard 15.8.4. How many Enters arrived out of order or incomplete:
+  - `adb shell input keyevent`, with Gboard: 4 of 12. With no keyboard app: 0 of 14
+  - keys injected by a test, with Gboard, held for 0 ms: 4 of 14. Held for 80 ms, as a person does: 0 of 14
+- **What it means:** a person who holds the key for a moment did not see the problem in these runs. The flows see it, because Maestro sends Enter with
+  no time between the press and the release. Not proven: a very slow phone, where the keyboard app takes longer to answer than the person holds the key.
+- **Corrects L-82:** ending the typing on the press would not be enough, because sometimes only the release arrives. The correction
+  of the text by the keyboard app is not the cause.
+- **Suggestion:** keep the app as it is, and make the tests press as a person does: `EnterKeyTest` holds the key for 80 ms, and the
+  flows tap the key of the keyboard on the screen, which is what most people use. It has to be tried that Maestro reaches that key.
+  The other option is that the field ends the typing with whichever arrives first, the press or the release.
