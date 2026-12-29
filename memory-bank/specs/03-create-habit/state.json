@@ -3,9 +3,9 @@
   "branch": "feature/03-create-habit",
   "target_branch": "develop",
   "pull_request": null,
-  "updated_at": "2026-12-29T14:49:27-03:00",
+  "updated_at": "2026-12-29T14:50:04-03:00",
   "design_required": true,
-  "phase": "implement",
+  "phase": "review",
   "status": "in_progress",
   "approvals": {
     "spec": "2026-12-28T23:24:29-03:00",
