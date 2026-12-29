@@ -266,3 +266,25 @@ entry that names the old one.
   header of green habits, which gives at least 5.2:1, with the gradient unchanged, and white in
   blue and purple.
 - **Evidence:** the links in "Screens" of `spec.md`
+
+## L-26 · White text stays, and the failed save is red
+
+- **When:** 2026-12-29T00:13:40-03:00
+- **Type:** finding
+- **What happened:** the requester decided to keep the white text over the gradient of the habit
+  details for now, knowing that it is below 3:1 in part of them, and mostly in green. This settles
+  point 4 of L-20 and the question of L-25. For the review and the validation: this contrast is
+  accepted, and is not a problem to fix in this spec. The requester also noticed that the message of
+  a failed save has almost the color of the main button, in both themes, and asked for it to be
+  red, to call attention. Points 1 and 2 of L-20 are still open.
+- **Evidence:** in the chat
+
+## L-27 · The failed save is red, and the design waits for approval
+
+- **When:** 2026-12-29T00:14:52-03:00
+- **Type:** finding
+- **What happened:** the message of a failed save (3e) is solid red in both themes, with an error
+  icon and an outlined "Try again". White on it has a contrast of 5.25:1. The new color is
+  `Fixed/Error`. Only points 1 and 2 of L-20 are open: the approval of the 30 screens and texts,
+  and the change of the spec for "Make it easier" in the details, with C-31.
+- **Evidence:** the links in "Screens" of `spec.md`

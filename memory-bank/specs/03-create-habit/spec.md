@@ -479,7 +479,7 @@ both languages always work.
 | "Continue" not available | The button is disabled, and a line above it says what is missing (2a) |
 | Typing | The field gets an outline and a counter. The counter hides when the person leaves the field (2b) |
 | Name over the limit | Typing stops at 40. A saved longer name shows a message only when edited, and "Continue" waits until it fits (7b) |
-| Could not save | The form stays open with everything filled in. A message appears above the button, with "Try again". It stays until the person tries again or changes something (3e) |
+| Could not save | The form stays open with everything filled in. A solid red message appears above the button, with an error icon and "Try again" in an outline. It grows if the text needs more lines. It stays until the person tries again or changes something (3e) |
 | Could not load a habit | As today, with the texts of "App texts" |
 
 ### Details of each screen
@@ -540,9 +540,9 @@ both languages always work.
   The last stop is `surface`, and is the only one that changes with the theme.
 - The icons and labels of the rows, and "Add task", also take the color of the habit: the pairs are in
   "Colors".
-- Over it, in white and centered: the name (44), the time as the large number (52), and the days
-  below it (18, bold). There is no week, count or progress bar, because the app does not record
-  that yet.
+- The text and icons over the gradient are white, for the three colors and in both themes. Centered:
+  the name (44), the time as the large number (52), and the days below it (18, bold). There is no
+  week, count or progress bar, because the app does not record that yet.
 - A name that does not fit in one line goes to 32, in two lines. At 200%, the time stops at 57 and
   the days at 24, so that the header does not reach the part where the gradient fades out (8d).
 - "Make it easier" has a row for each answer: "Night before", "After" and "2-minute version", with
@@ -571,6 +571,7 @@ both languages always work.
 | `Schemes/On Error Container` | new | `#840014` | `#FAB0BB` | Text and icon of delete buttons |
 | `Action/Disabled Container` | `disabledContainer` | `#E9E9E9` | `#25292D` | Disabled button |
 | `Action/On Disabled Container` | `onDisabledContainer` | `#686868` | `#8C929A` | Its text |
+| `Fixed/Error` | new | `#DA0021` | `#DA0021` | Background of the message of a failed save. The text, the icon and the outline on it are white (`Fixed/White`) |
 | `Schemes/Scrim` | new | `#000000` | `#000000` | Behind dialogs, at 40% |
 
 `error` changes in light, from `#F00024`, which does not reach a contrast of 4.5:1 for text.
