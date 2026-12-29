@@ -30,6 +30,8 @@ such as "Walk", created in seconds, with optional help to make it easier to keep
 - The details screen shows the days and time, and the tasks, which can be added, edited and
   deleted there as today. Deleting the habit stays there too.
 - The app's font becomes Plus Jakarta Sans on every screen.
+- The whole app gets a dark theme. It follows the phone's setting. Until Profile is built, there
+  is no switch in the app.
 
 ## Acceptance criteria
 
@@ -261,10 +263,46 @@ When I close the app and open it again
 Then Habits shows "Health", for every day at 08:00
 ```
 
+### C-25 · The app follows the phone's theme
+
+```gherkin
+Given the phone is in <theme>
+When I open the app
+Then the opening screen and the app are in <theme>
+
+Examples:
+  | theme |
+  | light |
+  | dark  |
+```
+
+### C-26 · Changing the phone's theme loses nothing
+
+```gherkin
+Given I filled in part of the form
+When I change the phone's theme and return to the app
+Then the form is in the new theme
+And it shows what I had filled in
+```
+
+### C-27 · Everything can be read in dark
+
+Human review: from the images in the pull request.
+
+```gherkin
+Given the phone is in dark
+When I open each screen and dialog, with habits of the three colors
+Then every text and icon can be read, the phone's status bar included
+And no part stays in the light theme
+```
+
 ## Screens
 
 | Screen | Figma |
 | --- | --- |
+| Habits, in dark | [66:2112](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=66-2112) |
+| New habit, in dark | [66:2681](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=66-2681) |
+| Make it easier, in dark | [66:2587](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=66-2587) |
 | Habits | [9:987](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=9-987) |
 | New habit | [48:1496](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=48-1496) |
 | Make it easier | [33:957](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=33-957) |
@@ -279,8 +317,9 @@ Then Habits shows "Health", for every day at 08:00
 | The form when saving fails | To be designed |
 | Habit details, with and without tasks | To be designed. Spec 04 replaces it later |
 
-The app shows only the light theme until spec 04. The dark copies in Figma are updated with
-the design, as `figma.md` asks.
+Every screen to be designed is made in light and dark. The colors for errors and for disabled
+parts have no dark value in Figma yet, and get one in the design. Home, Progress and Profile are
+still empty screens: they only take the dark colors.
 
 Where Figma differs from this spec, the spec wins: the cards have no count or bar, no "by
 18:00", and always "Night before" as the label of the preparation step.
@@ -379,7 +418,7 @@ screens to be designed enter with the design approval.
 - Recording what was done each day, and with it the count and bar on the cards. It has to
   exist before Home (05) can check habits off, and it follows Q-12. That spec also decides
   what Home shows when a task falls on a day that is not one of the habit's days.
-- Dark theme: spec 04. The switch to choose it comes with Profile, which is built last.
+- The switch to choose the theme. It comes with Profile, which is built last.
 - The app in English: a spec of its own.
 - A deadline, such as "by 18:00". Every time means "at".
 - The light that spreads when a card is tapped: spec 05, which builds that effect.
@@ -406,8 +445,8 @@ screens to be designed enter with the design approval.
 
 ### Q-3 · Where does the dark theme go?
 
-- **Answer:** To spec 04. The new font stays in this one.
-- **Answered by:** requester, accepting the agent's suggestion
+- **Answer:** In this spec, with the new font. An earlier answer had sent it to spec 04.
+- **Answered by:** requester
 
 ### Q-4 · How does a person edit a habit until the new details screen exists?
 
@@ -465,4 +504,9 @@ screens to be designed enter with the design approval.
 ### Q-14 · Where are tasks added in the form?
 
 - **Answer:** In the second step, "Make it easier".
+- **Answered by:** requester, accepting the agent's suggestion
+
+### Q-15 · How is the theme chosen, while Profile has no switch?
+
+- **Answer:** The app follows the phone.
 - **Answered by:** requester, accepting the agent's suggestion

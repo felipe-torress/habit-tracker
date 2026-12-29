@@ -99,3 +99,14 @@ entry that names the old one.
   still needs a value for old habits with no tasks: 08:00 is proposed, to be confirmed in the
   approval.
 - **Evidence:** in the chat, `HabitEntity.kt`
+
+## L-11 · The dark theme entered the scope
+
+- **When:** 2026-12-28T23:06:56-03:00
+- **Type:** finding
+- **What happened:** the requester moved the dark theme to this spec. For the plan: the draft of
+  spec 01 in Figma has the dark values of the colors and build notes. Today the app always asks
+  for dark icons in the status bar, `HabitTrackerTokens` is a fixed object with light values
+  only, and `MainActivityViewModel` keeps a ready-made color for the status bar.
+- **Evidence:** in the chat, `HabitTrackerApp.kt`, `HabitTrackerTokens.kt`,
+  `MainActivityViewModel.kt`

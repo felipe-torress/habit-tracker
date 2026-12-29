@@ -216,6 +216,33 @@
       "result": "pending",
       "evidence": null,
       "commit": null
+    },
+    {
+      "id": "C-25",
+      "title": "The app follows the phone's theme",
+      "human_review_required": false,
+      "tests": [],
+      "result": "pending",
+      "evidence": null,
+      "commit": null
+    },
+    {
+      "id": "C-26",
+      "title": "Changing the phone's theme loses nothing",
+      "human_review_required": false,
+      "tests": [],
+      "result": "pending",
+      "evidence": null,
+      "commit": null
+    },
+    {
+      "id": "C-27",
+      "title": "Everything can be read in dark",
+      "human_review_required": true,
+      "tests": [],
+      "result": "pending",
+      "evidence": null,
+      "commit": null
     }
   ]
 }
