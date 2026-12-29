@@ -339,14 +339,12 @@ Where Figma differs from this spec, the spec wins: the cards have no count or ba
 
 ### Flow
 
-Solid boxes have a screen in Figma. Dashed boxes are still to be designed.
-
 ```mermaid
 flowchart TD
   empty["Habits, with no habits yet"]
-  habits["Habits<br/>9:987"]
-  new["New habit<br/>name, goal, color, days, time<br/>48:1496"]
-  easier["Make it easier<br/>preparation, trigger, 2-minute version, tasks<br/>33:957"]
+  habits["Habits"]
+  new["New habit<br/>name, goal, color, days, time"]
+  easier["Make it easier<br/>preparation, trigger, 2-minute version, tasks"]
   discard["Discard warning"]
   task["Task<br/>name and time"]
   details["Habit details<br/>days, time and tasks"]
@@ -369,9 +367,6 @@ flowchart TD
   edit -->|"save"| details
   details -->|"delete"| confirm
   confirm -->|"confirm"| habits
-
-  classDef missing stroke-dasharray: 5 5
-  class empty,discard,task,details,edit missing
 ```
 
 Leaving the edit form with changes shows the same discard warning, and goes back to the details.
