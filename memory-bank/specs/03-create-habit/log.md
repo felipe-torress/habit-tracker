@@ -449,3 +449,35 @@ entry that names the old one.
   (UI, C-30), `.maestro/03-app-language.yaml` (Maestro, C-29, images). `EnglishScreensTest.kt` (C-30, UI)
   is not written: it needs every screen of the new design, which exist after T-8 to T-11.
 - **Assumptions:** S-7, S-8, S-9
+
+## L-40 · T-3 was done without two of its parts: the label of the days and the suggestions
+
+- **When:** 2026-12-29T00:54:03-03:00
+- **Type:** problem
+- **What happened:** the "Does" of T-3 in `plan.md` asks for the label of the days ("Every day", "Weekdays", "Weekends" or
+  the list), the full names of the days for TalkBack, and the suggestions, which belong to the App texts table. L-39 built
+  the texts, the language rule and the build setting, but not the choice of the label, the full names or the 23 suggestion
+  texts. No file had them: `DateUtils.kt` only had the initials and the short list, and the strings files had no suggestion
+  texts. The coordinator found it in the plan.
+- **Evidence:** commit `fb69bc2`, which has no `daysLabel` function and no `string-array` in `values/strings.xml`.
+  The plan's C-30 test rule, "texts by key, suggestions and days by position", needs the arrays.
+- **Could have been caught by:** the Complete item of the Criteria step before the commit, in implement-task step 7. The
+  check went through the criteria against the code, but it did not compare the Does list of the task with the files.
+  A check of each item of "Does" against the diff would have found the missing label and suggestions.
+
+## L-41 · T-3 completed: the label, the full names and the suggestions
+
+- **When:** 2026-12-29T00:54:03-03:00
+- **Type:** task done
+- **What happened:** `DaysLabel.kt` chooses the text from the set of days: every day, Monday to Friday exactly, Saturday and
+  Sunday exactly, or the short list from Monday. `DaysLabelText.kt` reads the three texts from the strings, and the list
+  through the language. `toFullName` gives the full name of a day for TalkBack. The 11 suggestion arrays, with 23 texts,
+  are in both strings files, in the order of the table, and the words that choose the group are not in them (T-5).
+  S-9 is removed: `plan.md` already gave the answer, that the suggestions and the days are checked by position (C-30) and that
+  the App texts table holds them. No card uses the label yet (T-7).
+- **Evidence:** `sh gradlew ktlintFormat` and `sh gradlew ktlintCheck` (BUILD SUCCESSFUL). The app was not built. A script
+  compared both strings files with the App texts table and the Suggestions table of spec.md: 87 texts and 11 arrays (23 texts),
+  0 differences, by position. `DaysLabelTest.kt` (unit, `app/src/test`, C-30) has six cases and was not run. `AppTextsTest.kt`
+  (UI, C-30) now checks the 11 arrays by position, and `DaysTextTest.kt` (UI, C-30) checks the seven English initials and the
+  full names in both languages. Neither UI test was run.
+- **Assumptions:** S-7, S-8, S-10

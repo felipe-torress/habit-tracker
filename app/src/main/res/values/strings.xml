@@ -180,6 +180,53 @@
         <item quantity="other">%d tasks</item>
     </plurals>
 
+    <!-- Suggestions of the Suggestions table of spec 03, in the order of the table. Not translated by position: the item n of each language is the same suggestion. -->
+    <string-array name="suggestions_walking_night_before">
+        <item>Shoes and clothes by the door</item>
+        <item>Charge headphones</item>
+    </string-array>
+    <string-array name="suggestions_walking_two_minute">
+        <item>Walk to the corner</item>
+        <item>Just put on shoes</item>
+    </string-array>
+    <string-array name="suggestions_meditating_night_before">
+        <item>Leave the cushion out</item>
+        <item>Choose the audio</item>
+    </string-array>
+    <string-array name="suggestions_meditating_two_minute">
+        <item>Take three deep breaths</item>
+        <item>Sit for one minute</item>
+    </string-array>
+    <string-array name="suggestions_water_night_before">
+        <item>Fill the bottle</item>
+        <item>Leave a glass on the table</item>
+    </string-array>
+    <string-array name="suggestions_water_two_minute">
+        <item>Drink one glass</item>
+        <item>Take one sip</item>
+    </string-array>
+    <string-array name="suggestions_reading_night_before">
+        <item>Book on the pillow</item>
+        <item>Charge the e-reader</item>
+    </string-array>
+    <string-array name="suggestions_reading_two_minute">
+        <item>Read one page</item>
+        <item>Open the book</item>
+    </string-array>
+    <string-array name="suggestions_anything_else_night_before">
+        <item>Leave what you need in sight</item>
+        <item>Choose the place</item>
+    </string-array>
+    <string-array name="suggestions_anything_else_two_minute">
+        <item>Do it for two minutes</item>
+        <item>Do only the first step</item>
+    </string-array>
+    <string-array name="suggestions_trigger">
+        <item>Brush my teeth</item>
+        <item>Have coffee</item>
+        <item>Wake up</item>
+    </string-array>
+
     <!-- Old texts, still used by the screens that T-11 removes. Not in the spec, so they keep the Portuguese. -->
     <string name="rename_habit_dialog_title">Renomear Hábito</string>
     <string name="rename_habit_dialog_placeholder">Nome do Hábito</string>

@@ -8,10 +8,12 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.util.Locale
 
-// C-30: every text of the app equals the App texts table of the spec, in both languages.
-// The table below is copied from that table; the keys are the names in strings.xml.
+// C-30: every text of the app equals the App texts tables of the spec, in both languages.
+// The tables below are copied from the spec. Suggestions are compared by position.
 class AppTextsTest {
     private data class ExpectedText(val key: String, val english: String, val portuguese: String)
+
+    private data class ExpectedArray(val key: String, val english: List<String>, val portuguese: List<String>)
 
     @Test
     fun englishTextsEqualTheSpec() {
@@ -26,6 +28,22 @@ class AppTextsTest {
         val context = contextIn(Locale("pt", "BR"))
         TEXTS.forEach { expected ->
             assertEquals(expected.key, expected.portuguese, context.textOf(expected.key))
+        }
+    }
+
+    @Test
+    fun englishSuggestionsEqualTheSpecByPosition() {
+        val context = contextIn(Locale.ENGLISH)
+        ARRAYS.forEach { expected ->
+            assertEquals(expected.key, expected.english, context.arrayOf(expected.key))
+        }
+    }
+
+    @Test
+    fun portugueseSuggestionsEqualTheSpecByPosition() {
+        val context = contextIn(Locale("pt", "BR"))
+        ARRAYS.forEach { expected ->
+            assertEquals(expected.key, expected.portuguese, context.arrayOf(expected.key))
         }
     }
 
@@ -46,20 +64,23 @@ class AppTextsTest {
         return base.createConfigurationContext(configuration)
     }
 
-    private fun Context.textOf(key: String): String {
-        val id = resources.getIdentifier(key, "string", packageName)
+    private fun Context.idOf(
+        key: String,
+        type: String,
+    ): Int {
+        val id = resources.getIdentifier(key, type, packageName)
         assertTrue("$key is missing", id != 0)
-        return getString(id)
+        return id
     }
+
+    private fun Context.textOf(key: String): String = getString(idOf(key, "string"))
+
+    private fun Context.arrayOf(key: String): List<String> = resources.getStringArray(idOf(key, "array")).toList()
 
     private fun pluralId(
         context: Context,
         name: String,
-    ): Int {
-        val id = context.resources.getIdentifier(name, "plurals", context.packageName)
-        assertTrue("$name is missing", id != 0)
-        return id
-    }
+    ): Int = context.idOf(name, "plurals")
 
     private companion object {
         val TEXTS = listOf(
@@ -212,6 +233,64 @@ class AppTextsTest {
             ExpectedText("a11y_counter", "%1\$d of %2\$d characters", "%1\$d de %2\$d caracteres"),
             ExpectedText("a11y_time_typing", "Type the time", "Digitar o horário"),
             ExpectedText("a11y_time_clock", "Choose on the clock", "Escolher no relógio"),
+        )
+
+        val ARRAYS = listOf(
+            ExpectedArray(
+                "suggestions_walking_night_before",
+                listOf("Shoes and clothes by the door", "Charge headphones"),
+                listOf("Tênis e roupa perto da porta", "Carregar o fone"),
+            ),
+            ExpectedArray(
+                "suggestions_walking_two_minute",
+                listOf("Walk to the corner", "Just put on shoes"),
+                listOf("Caminhar até a esquina", "Só calçar o tênis"),
+            ),
+            ExpectedArray(
+                "suggestions_meditating_night_before",
+                listOf("Leave the cushion out", "Choose the audio"),
+                listOf("Deixar a almofada à vista", "Escolher o áudio"),
+            ),
+            ExpectedArray(
+                "suggestions_meditating_two_minute",
+                listOf("Take three deep breaths", "Sit for one minute"),
+                listOf("Respirar fundo três vezes", "Sentar por um minuto"),
+            ),
+            ExpectedArray(
+                "suggestions_water_night_before",
+                listOf("Fill the bottle", "Leave a glass on the table"),
+                listOf("Encher a garrafa", "Deixar um copo na mesa"),
+            ),
+            ExpectedArray(
+                "suggestions_water_two_minute",
+                listOf("Drink one glass", "Take one sip"),
+                listOf("Beber um copo", "Tomar um gole"),
+            ),
+            ExpectedArray(
+                "suggestions_reading_night_before",
+                listOf("Book on the pillow", "Charge the e-reader"),
+                listOf("Livro no travesseiro", "Carregar o leitor digital"),
+            ),
+            ExpectedArray(
+                "suggestions_reading_two_minute",
+                listOf("Read one page", "Open the book"),
+                listOf("Ler uma página", "Abrir o livro"),
+            ),
+            ExpectedArray(
+                "suggestions_anything_else_night_before",
+                listOf("Leave what you need in sight", "Choose the place"),
+                listOf("Deixar à vista o que vai usar", "Escolher o lugar"),
+            ),
+            ExpectedArray(
+                "suggestions_anything_else_two_minute",
+                listOf("Do it for two minutes", "Do only the first step"),
+                listOf("Fazer por dois minutos", "Fazer só o primeiro passo"),
+            ),
+            ExpectedArray(
+                "suggestions_trigger",
+                listOf("Brush my teeth", "Have coffee", "Wake up"),
+                listOf("Escovar os dentes", "Tomar café", "Acordar"),
+            ),
         )
     }
 }

@@ -111,14 +111,15 @@ request. Doubts with a high impact are not here: they stop the work.
 - **To undo:** none needed: T-11 removes them
 - **Answer:** none yet
 
-## S-9 · The suggestions have no keys in the table, so their texts are not in the strings files
+## S-10 · The full name of a day for TalkBack starts with a capital letter
 
 - **Status:** waiting
-- **When:** 2026-12-29T00:55:00-03:00
-- **Question:** the Suggestions table of "App texts" gives 23 texts in two languages and no name for each one. Which names
-  do they get, and which task adds them?
-- **Why this answer:** I did not choose names myself. A suggestion's text is shown by T-5 or later, so the names can wait.
-- **Other option:** I name them now, such as `suggestion_walking_night_1`, in both `strings.xml` files, and T-5 uses them
-- **Affects:** T-5 (`suggestion_words.xml` and the suggestions package), and T-6 or T-8, where the screens show them
-- **To undo:** add the 23 strings, or rename them, in both strings files
+- **When:** 2026-12-29T00:54:03-03:00
+- **Question:** the "Days of the week" table shows "Monday, Tuesday, …" and "Segunda-feira, terça-feira, …". Is each full name
+  written with a capital first letter, as "Segunda-feira" in that table, and the days of a list in lower case, as "terça-feira"?
+- **Why this answer:** the table capitalizes the first name of each language and the lower case in the list follows the
+  Portuguese style of a list. A name read alone by TalkBack takes the capital, as "Monday" does in English.
+- **Other option:** the whole name in lower case, as the Java platform gives it, which would read "segunda-feira" alone
+- **Affects:** `DaysLabel.kt` (`toFullName`), and the TalkBack text of the days in T-7 and later
+- **To undo:** remove the `capitalize()` call in `toFullName`
 - **Answer:** none yet

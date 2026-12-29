@@ -3,7 +3,7 @@
   "branch": "feature/03-create-habit",
   "target_branch": "develop",
   "pull_request": null,
-  "updated_at": "2026-12-29T00:55:00-03:00",
+  "updated_at": "2026-12-29T00:54:03-03:00",
   "design_required": true,
   "phase": "implement",
   "status": "in_progress",
@@ -32,5 +32,5 @@
     "result": "passed"
   },
   "blocker": null,
-  "next_step": "Start T-4 of plan.md, the shared components. The first build of the spec runs after T-4. Assumptions S-3 to S-9 are to confirm in the pull request; S-7 and S-9 touch other tasks."
+  "next_step": "T-3 is done, with the label of the days, the full names and the suggestion arrays (L-41). T-4 and T-5 can start. The first build runs after T-4. Assumptions to confirm in the pull request: S-3 to S-8 and S-10."
 }
