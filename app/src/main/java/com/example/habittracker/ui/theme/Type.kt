@@ -1,6 +1,7 @@
 package com.example.habittracker.ui.theme
 
 import androidx.compose.material3.Typography
+import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -12,6 +13,7 @@ import com.example.habittracker.R
 //region --- Font Family ---
 // One variable file with every weight. Each weight sets the `wght` axis, so each one looks different.
 // Plus Jakarta Sans goes up to 800: the Black weight of the old design is 800 here.
+@OptIn(ExperimentalTextApi::class)
 private fun plusJakartaFont(weight: FontWeight) =
     Font(
         resId = R.font.plus_jakarta_sans,

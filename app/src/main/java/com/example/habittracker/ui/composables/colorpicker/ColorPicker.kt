@@ -23,7 +23,7 @@ fun ColorPicker(
     modifier: Modifier = Modifier,
 ) {
     Row(
-        horizontalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally),
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
         verticalAlignment = Alignment.CenterVertically,
         modifier = modifier
             .fillMaxWidth()
@@ -35,7 +35,6 @@ fun ColorPicker(
                 onColorClick = onColorClick,
                 isSelected = color == selectedColor,
                 testTagState = testTagState.index(index),
-                modifier = modifier,
             )
         }
     }

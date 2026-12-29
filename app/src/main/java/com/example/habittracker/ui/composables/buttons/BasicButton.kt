@@ -16,10 +16,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.habittracker.R
 import com.example.habittracker.ui.theme.HabitTrackerTypography
 import com.example.habittracker.ui.theme.lightHabitTrackerPalette
@@ -37,7 +40,7 @@ fun BasicButton(
     @DrawableRes iconResId: Int? = null,
 ) {
     Button(
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(28.dp),
         colors = colors,
         onClick = onClick,
         enabled = enabled,
@@ -47,10 +50,10 @@ fun BasicButton(
             hoveredElevation = 0.dp,
             focusedElevation = 0.dp,
         ),
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+        contentPadding = PaddingValues(horizontal = 24.dp, vertical = 16.dp),
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(48.dp)
+            .heightIn(min = 56.dp)
             .testTag("${testTagState.origin}${testTagState.action}Button"),
     ) {
         iconResId?.let { icon ->
@@ -58,14 +61,15 @@ fun BasicButton(
                 painter = painterResource(icon),
                 contentDescription = null,
                 modifier = Modifier
-                    .padding(end = 4.dp)
-                    .size(24.dp),
+                    .padding(end = 8.dp)
+                    .size(20.dp),
             )
         }
 
         Text(
             text = text,
-            style = HabitTrackerTypography.button,
+            style = HabitTrackerTypography.bodyLarge.copy(fontWeight = FontWeight.SemiBold, lineHeight = 24.sp),
+            textAlign = TextAlign.Center,
         )
     }
 }

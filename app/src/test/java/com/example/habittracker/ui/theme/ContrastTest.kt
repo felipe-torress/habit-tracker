@@ -22,7 +22,17 @@ class ContrastTest {
             "onErrorContainer on errorContainer" to (p.onErrorContainer to p.errorContainer),
             "onDisabledContainer on disabledContainer" to (p.onDisabledContainer to p.disabledContainer),
             "onSurface on primarySurface" to (p.onSurface to p.primarySurface),
-        ) + habitPairs(p, "onContainer on surface") { it.onContainer to it.surface } +
+            // Fields, rows, dialogs, the time picker and the message of a failed save
+            "onSurface on surfaceContainer" to (p.onSurface to p.surfaceContainer),
+            "onSurface on surfaceContainerLow" to (p.onSurface to p.surfaceContainerLow),
+            "onSurface on surfaceContainerHigh" to (p.onSurface to p.surfaceContainerHigh),
+            "onSurfaceVariant on surfaceContainer" to (p.onSurfaceVariant to p.surfaceContainer),
+            "onSurfaceVariant on surfaceContainerLow" to (p.onSurfaceVariant to p.surfaceContainerLow),
+            "error on surfaceContainer" to (p.error to p.surfaceContainer),
+            "error on surfaceContainerLow" to (p.error to p.surfaceContainerLow),
+            "onPrimary on fixedError" to (p.onPrimary to p.fixedError),
+        ) + habitPairs(p, "onContainer on surfaceContainerLow") { it.onContainer to p.surfaceContainerLow } +
+            habitPairs(p, "onContainer on surface") { it.onContainer to it.surface } +
             habitPairs(p, "onContainer on container") { it.onContainer to it.container }
         assertAll(pairs, 4.5)
     }
@@ -32,7 +42,6 @@ class ContrastTest {
         val p = darkHabitTrackerPalette
         val pairs = listOf(
             "onPrimary on primary" to (p.onPrimary to p.primary),
-            "onPrimary on fixedError" to (p.onPrimary to p.fixedError),
             "onAccent on accent (green)" to (p.habitGreen.onAccent to p.habitGreen.accent),
             "onAccent on accent (purple)" to (p.habitPurple.onAccent to p.habitPurple.accent),
         )

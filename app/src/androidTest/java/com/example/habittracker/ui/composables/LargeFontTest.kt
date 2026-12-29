@@ -1,0 +1,103 @@
+package com.example.habittracker.ui.composables
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsNode
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.unit.Density
+import com.example.habittracker.R
+import com.example.habittracker.ui.composables.datetime.DayOfWeekPicker
+import com.example.habittracker.ui.composables.datetime.TimeField
+import com.example.habittracker.ui.composables.input.HabitTrackerTextField
+import com.example.habittracker.ui.composables.options.OptionChip
+import com.example.habittracker.ui.composables.options.OptionGroup
+import com.example.habittracker.ui.composables.options.WriteYourOwnChip
+import com.example.habittracker.ui.composables.rows.StepRow
+import com.example.habittracker.ui.screens.habits.model.ColorUI
+import com.example.habittracker.ui.theme.HabitTrackerTheme
+import com.example.habittracker.ui.utils.testTags.TestTagState
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import java.time.DayOfWeek
+import java.time.LocalTime
+
+// C-16: with the font at 200% and 40 characters, the shared components cut no text and nothing overlaps.
+// The Habits screen and the two steps of the form are checked with their own screens.
+class LargeFontTest {
+    @get:Rule
+    val composeTestRule = createComposeRule()
+
+    private val fortyCharacters = "Walk the dog around the lake before work"
+
+    @Test
+    fun noTextIsCutAndNothingOverlapsAtTwiceTheFontSize() {
+        composeTestRule.setContent {
+            val density = LocalDensity.current
+            CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale = 2f)) {
+                HabitTrackerTheme {
+                    val tags = TestTagState("Test")
+                    Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                        HabitTrackerTextField(
+                            value = fortyCharacters,
+                            onValueChange = {},
+                            label = "Name",
+                            testTagState = tags,
+                        )
+                        DayOfWeekPicker(DayOfWeek.entries, {}, ColorUI.BLUE, tags)
+                        TimeField(time = LocalTime.of(7, 0), onClick = {}, testTagState = tags)
+                        OptionGroup {
+                            OptionChip(fortyCharacters, true, {}, ColorUI.BLUE, tags.index(0))
+                            OptionChip("Wake up", false, {}, ColorUI.BLUE, tags.index(1))
+                            WriteYourOwnChip(onClick = {}, testTagState = tags)
+                        }
+                        StepRow(R.drawable.ic_clock_20dp, "07:00", fortyCharacters, ColorUI.BLUE, tags, onClick = {})
+                    }
+                }
+            }
+        }
+
+        val texts = composeTestRule
+            .onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult), useUnmergedTree = true)
+            .fetchSemanticsNodes()
+        texts.forEach { node -> assertFalse("Cut: ${node.textOrNull()}", node.layout().hasVisualOverflow) }
+
+        // The things a person can tap or type in, one below or beside the other
+        val targets = composeTestRule
+            .onAllNodes(
+                SemanticsMatcher.keyIsDefined(SemanticsActions.OnClick),
+            )
+            .fetchSemanticsNodes()
+        targets.forEachIndexed { index, first ->
+            targets.drop(index + 1).forEach { second ->
+                val overlap = first.boundsInRoot.overlapArea(second.boundsInRoot)
+                assertTrue("Overlap between ${first.id} and ${second.id}", overlap <= 0f)
+            }
+        }
+    }
+
+    private fun Rect.overlapArea(other: Rect): Float {
+        val width = minOf(right, other.right) - maxOf(left, other.left)
+        val height = minOf(bottom, other.bottom) - maxOf(top, other.top)
+        return if (width > 0f && height > 0f) width * height else 0f
+    }
+
+    private fun SemanticsNode.layout(): TextLayoutResult {
+        val results = mutableListOf<TextLayoutResult>()
+        config[SemanticsActions.GetTextLayoutResult].action?.invoke(results)
+        return results.first()
+    }
+
+    private fun SemanticsNode.textOrNull() = config.getOrNull(SemanticsProperties.Text)
+}

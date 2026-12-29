@@ -26,12 +26,14 @@ fun HabitTrackerApp(appState: AppState = rememberAppState()) {
         modifier = Modifier.semantics { testTagsAsResourceId = true },
         containerColor = HabitTrackerTokens.surface,
         bottomBar = {
-            HabitTrackerBottomBar(
-                destinations = appState.topLevelDestinations,
-                currentDestination = appState.currentDestination,
-                onNavigateToDestination = appState::navigateToTopLevelDestination,
-                modifier = Modifier.testTag("HabitTrackerBottomBar"),
-            )
+            if (appState.isOnMainScreen) {
+                HabitTrackerBottomBar(
+                    destinations = appState.topLevelDestinations,
+                    currentDestination = appState.currentDestination,
+                    onNavigateToDestination = appState::navigateToTopLevelDestination,
+                    modifier = Modifier.testTag("HabitTrackerBottomBar"),
+                )
+            }
         },
     ) { paddingValues ->
         HabitTrackerNavHost(

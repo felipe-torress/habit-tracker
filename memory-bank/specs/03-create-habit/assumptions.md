@@ -123,3 +123,27 @@ request. Doubts with a high impact are not here: they stop the work.
 - **Affects:** `DaysLabel.kt` (`toFullName`), and the TalkBack text of the days in T-7 and later
 - **To undo:** remove the `capitalize()` call in `toFullName`
 - **Answer:** none yet
+
+## S-11 · Pasting more than the limit keeps the beginning, when there is still room
+
+- **Status:** waiting
+- **When:** 2026-12-29T01:03:32-03:00
+- **Question:** "Typing stops at 40". What happens to a longer paste?
+- **Why this answer:** it is cut at the limit, as typing would be. A field already at the limit, or over it,
+  does not change unless the text gets shorter, so nothing typed before is pushed out.
+- **Other option:** refuse the whole paste
+- **Affects:** `limitText`, every field with a limit
+- **To undo:** change the last case of `limitText`
+- **Answer:** none yet
+
+## S-12 · On a phone narrower than the seven days, the days wrap
+
+- **Status:** waiting
+- **When:** 2026-12-29T01:03:32-03:00
+- **Question:** seven touch areas of 48 need 336. With the margins of 16 on each side of the form, they fit in one
+  row on a phone 368 dp wide or more. A phone of 360 has 328. What gives?
+- **Why this answer:** the spec asks for at least 48 in every touch area, and says that everything wraps.
+- **Other option:** smaller touch areas, so that the days stay in one row
+- **Affects:** `DayOfWeekPicker`, on the form of T-8
+- **To undo:** give each day an equal part of the row, in `DayOfWeekPicker`
+- **Answer:** none yet

@@ -1,6 +1,7 @@
 package com.example.habittracker.ui.theme
 
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.font.ResourceFont
 import com.example.habittracker.R
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertSame
@@ -38,7 +39,7 @@ class TypographyTest {
     // C-18: each weight is a different one of the same file
     @Test
     fun everyWeightIsAFontOfTheVariableFile() {
-        plusJakartaFonts.forEach { assertEquals(R.font.plus_jakarta_sans, it.resId) }
+        plusJakartaFonts.forEach { assertEquals(R.font.plus_jakarta_sans, (it as ResourceFont).resId) }
         val weights = plusJakartaFonts.map { it.weight }
         assertEquals(weights.distinct(), weights)
         assertEquals(

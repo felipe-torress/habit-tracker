@@ -21,6 +21,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
@@ -127,8 +128,24 @@ private fun CollapseIcon(
     IconButton(onClick = onClick) {
         Icon(
             painter = painterResource(R.drawable.ic_minimize_24dp),
-            contentDescription = "Collapse Icon",
+            contentDescription = stringResource(R.string.a11y_close),
             tint = color,
+            modifier = Modifier.size(24.dp),
+        )
+    }
+}
+
+/** The arrow of the screens that go back a step. */
+@Composable
+fun BackButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    IconButton(onClick = onClick, modifier = modifier.size(48.dp)) {
+        Icon(
+            painter = painterResource(R.drawable.ic_back_24dp),
+            contentDescription = stringResource(R.string.a11y_back),
+            tint = HabitTrackerTokens.onSurface,
             modifier = Modifier.size(24.dp),
         )
     }

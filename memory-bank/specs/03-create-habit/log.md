@@ -481,3 +481,73 @@ entry that names the old one.
   (UI, C-30) now checks the 11 arrays by position, and `DaysTextTest.kt` (UI, C-30) checks the seven English initials and the
   full names in both languages. Neither UI test was run.
 - **Assumptions:** S-7, S-8, S-10
+
+## L-42 · The font did not compile (T-2)
+
+- **When:** 2026-12-29T01:03:32-03:00
+- **Type:** problem
+- **What happened:** `Type.kt` used `FontVariation`, which is experimental, with no opt-in, so the app did not
+  compile. Fixed with `@OptIn(ExperimentalTextApi::class)` on `plusJakartaFont`, and nothing else.
+- **Evidence:** the first build of this task, before any change: `:app:compileDebugKotlin FAILED`,
+  `Type.kt:16:5 This API is experimental and is likely to change in the future.`
+- **Could have been caught by:** a compile in T-2, which was small and ran only the linter
+
+## L-43 · A unit test did not compile (T-2)
+
+- **When:** 2026-12-29T01:03:32-03:00
+- **Type:** problem
+- **What happened:** `TypographyTest` read `resId` from a `Font`, which does not have it. It now casts to
+  `ResourceFont` first. The test checks the same, and also fails if a font is not a resource.
+- **Evidence:** after the fix above, `:app:compileDebugUnitTestKotlin FAILED`,
+  `TypographyTest.kt:41:78 Unresolved reference 'resId'.`
+- **Could have been caught by:** the same compile in T-2
+
+## L-44 · T-4 done
+
+- **When:** 2026-12-29T01:03:32-03:00
+- **Type:** task done
+- **What happened:** the shared components of the new design exist. Buttons are pills of 56, and the delete one
+  uses `onErrorContainer`. New: `AddTaskButton`, `OptionGroup`, `OptionChip`, `WriteYourOwnChip`,
+  `OwnAnswerField`, `TimeField`, `StepRowGroup`, `StepRow`, `SaveFailedMessage`, `BackButton`,
+  `CommonDialogResources.discardDialog()`, `UiEvents` with `ObserveEvents`, and `limitText`. Rebuilt:
+  `HabitTrackerTextField` (counter, limit, message), `ColorPickerItem`, `DayOfWeekPicker`, `GenericDialog` and
+  `TimePickerDialog`. The bar of tabs shows only on the four main screens. The keyboard resizes the screen.
+  The icons come from the frames of Figma, with the same paths. The error icon, made of a circle and a
+  rectangle in Figma, has the same shapes written as paths.
+- **For the next tasks:**
+  - `TimePickerDialog` takes `initialTime`: pass the time already chosen. `TimeSection` of the old task screen
+    does not (T-6).
+  - `OptionChip` only reports the tap: clearing the selected answer is up to the form (C-7). Opening the
+    "Write your own" field in 200 ms and "Your plan" in 250 ms are of T-8, as is asking for the focus.
+  - To keep the field in use above the keyboard, the screens still need `imePadding` and to scroll to it
+    (T-6, T-8). The manifest alone does not do it with edge to edge.
+  - `HabitTrackerTextField` shows the counter while typing or with `errorMessage`. The screen decides when a
+    name is too long and passes `habit_form_name_too_long`.
+  - `HabitTrackerTextField` keeps `labelIconResId` only for the old screens (T-11 can remove it).
+  - `LargeFontTest` covers only the shared components. Habits and both steps of the form, which C-16 asks
+    for, have to be added when those screens exist.
+  - `characterCount` uses `java.text.BreakIterator`. On the phone it keeps an emoji of several parts whole. The
+    unit test on the computer only proves it for a simple emoji.
+- **Evidence:** `sh gradlew ktlintFormat`, `sh gradlew ktlintCheck testDebugUnitTest assembleDebug` and
+  `sh gradlew assembleDebugAndroidTest` passed. 20 unit tests ran, 0 failures, 6 of them new
+  (`CharacterLimitTest`, `UiEventsTest`), and `ContrastTest` has more pairs (C-27). `ChoicesAccessibilityTest`
+  (C-17) and `LargeFontTest` (C-16) compile and did **not** run, as the other emulator tests and the Maestro
+  flows. No component was seen on a screen: nothing was run on an emulator or a preview. The human review of
+  C-16 and C-27 still waits.
+- **Assumptions:** S-11, S-12
+
+## L-45 · Two rules of the spec were missing: the fade of the dialogs and the limit of the tab labels
+
+- **When:** 2026-12-29T01:05:54-03:00
+- **Type:** problem
+- **What happened:** T-4 ended without two rules. Dialogs kept the fade of Android, written down as an
+  assumption, when "Motion" gives 200 ms: it contradicted the spec. The labels of the tabs had no limit,
+  when "Touch, font and TalkBack" says they stop at 16. Both are fixed: `DialogWindowStyle` sets the scrim
+  and a window animation of 200 ms (`res/anim`, `Animation.HabitTracker.Dialog`), and `BottomBar` limits
+  its labels, with `BottomBarFontTest` at 200% and at 100%.
+- **Evidence:** `GenericDialog` and `TimePickerDialog` set no animation of their own, and `BottomBar` used
+  `bodySmall`, of 14 sp, which reaches 28 at 200%.
+- **Could have been caught by:** for the fade, the "Assume or stop" questions of the implementation, as the
+  answer to "does it contradict the spec?" was yes. For the tabs, the planning step: the plan has a test,
+  "Header and tabs at 200%", and gave the rule of the tabs to no task. The comparison of the diff with the
+  "Does" of the task could not show it.

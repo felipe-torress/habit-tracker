@@ -29,5 +29,16 @@ object CommonDialogResources {
             description = stringResource(R.string.dialog_delete_generic_description),
             positiveTitle = stringResource(R.string.dialog_text_delete),
             negativeTitle = stringResource(R.string.dialog_text_cancel),
+            isDestructive = true,
+        )
+
+    @Composable
+    fun discardDialog() =
+        DialogResources.BasicDialog(
+            title = stringResource(R.string.habit_form_discard_title),
+            description = stringResource(R.string.habit_form_discard_description),
+            positiveTitle = stringResource(R.string.habit_form_discard_confirm),
+            negativeTitle = stringResource(R.string.habit_form_discard_dismiss),
+            isDestructive = true,
         )
 }

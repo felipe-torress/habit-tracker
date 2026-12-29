@@ -3,6 +3,11 @@
 
     <style name="Theme.HabitTracker" parent="android:Theme.Material.Light.NoActionBar" />
 
+    <style name="Animation.HabitTracker.Dialog" parent="@android:style/Animation.Dialog">
+        <item name="android:windowEnterAnimation">@anim/dialog_fade_in</item>
+        <item name="android:windowExitAnimation">@anim/dialog_fade_out</item>
+    </style>
+
     <style name="Theme.App.Starting" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/background</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/animated_logo</item>
