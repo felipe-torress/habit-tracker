@@ -89,9 +89,9 @@ Then I see the suggestions for <group>
 
 Examples:
   | name              | group         |
-  | "Caminhar"        | walking       |
-  | "Beber agua"      | water         |
-  | "Tocar violão"    | anything else |
+  | "Go for a walk"   | walking       |
+  | "DRINK WATER"     | water         |
+  | "Play the guitar" | anything else |
 ```
 
 ### C-6 · I can write my own answer
@@ -423,14 +423,15 @@ accents and capital letters. The final words are approved with the design.
 
 | Group | Words in the name | Night before | 2-minute version |
 | --- | --- | --- | --- |
-| Walking | caminhar, caminhada, andar, walk | Shoes and clothes by the door · Charge headphones | Walk to the corner · Just put on shoes |
-| Meditating | meditar, meditação, meditate | Leave the cushion out · Choose the audio | Take three deep breaths · Sit for one minute |
-| Water | água, water | Fill the bottle · Leave a glass on the table | Drink one glass · Take one sip |
-| Reading | ler, leitura, livro, read | Book on the pillow · Charge the e-reader | Read one page · Open the book |
+| Walking | walk | Shoes and clothes by the door · Charge headphones | Walk to the corner · Just put on shoes |
+| Meditating | meditate | Leave the cushion out · Choose the audio | Take three deep breaths · Sit for one minute |
+| Water | water | Fill the bottle · Leave a glass on the table | Drink one glass · Take one sip |
+| Reading | read, book | Book on the pillow · Charge the e-reader | Read one page · Open the book |
 | Anything else | | Leave what you need in sight · Choose the place | Do it for two minutes · Do only the first step |
 
 The triggers are the same for every group: Brush my teeth · Have coffee · Wake up. Only whole
-words count, so "ler" does not match "acelerar".
+words count, so "read" does not match "bread". The words in Portuguese are in "App texts", and
+both languages always work.
 
 ### States
 
@@ -467,6 +468,10 @@ screens to be designed enter with the design approval.
 | `habit_easier_plan_title` | Your plan | Seu plano | 33:957 |
 | `habit_easier_save` | Save habit | Salvar hábito | 33:957 |
 | `habit_card_prep_label` | Night before | Na véspera | 9:987 |
+| Words for walking | walk | caminhar, caminhada, andar | 33:957 |
+| Words for meditating | meditate | meditar, meditação | 33:957 |
+| Words for water | water | água | 33:957 |
+| Words for reading | read, book | ler, leitura, livro | 33:957 |
 
 ## Out of scope
 
