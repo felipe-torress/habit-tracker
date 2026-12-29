@@ -3,7 +3,7 @@
   "branch": "feature/03-create-habit",
   "target_branch": "develop",
   "pull_request": null,
-  "updated_at": "2026-12-29T01:07:36-03:00",
+  "updated_at": "2026-12-29T01:21:19-03:00",
   "design_required": true,
   "phase": "implement",
   "status": "in_progress",
@@ -32,5 +32,5 @@
     "result": "passed"
   },
   "blocker": null,
-  "next_step": "T-6, T-7 and T-9 run at the same time, in the branches task/03-T-6, task/03-T-7 and task/03-T-9. Join them in this branch in that order, as parallel-tasks.md says, and then start T-8, which also fixes L-47. The next build is after T-11. Assumptions to confirm in the pull request: S-1 to S-8 and S-10 to S-12"
+  "next_step": "T-6, T-7 and T-9 run at the same time, in the branches task/03-T-6, task/03-T-7 and task/03-T-9. Join them in this branch in that order, as parallel-tasks.md says, and then start T-8, which also fixes L-47. Compile each task with its tests before joining it (L-48). Assumptions to confirm in the pull request: S-1 to S-8 and S-10 to S-12"
 }

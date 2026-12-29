@@ -219,7 +219,7 @@ and `room-testing`, already in the project, now also on the emulator.
 | The conversion loses habits or tasks | It is T-1, tested with data from version 1, including links and strange cases |
 | Version 1 is exported after the change, and the test proves nothing | T-1 exports it before touching any table, and the test starts from that file |
 | The change is big for one pull request | Each task is one commit, and can be reviewed alone. See the note below |
-| Only the linter runs from T-5 to T-10, so an error in the code can appear only after T-11 | The database and the shared base are built before the screens start, and each screen is its own commit, which shows where an error came from |
+| No screen is seen on an emulator from T-5 to T-10, so an error in how it works can appear only after T-11 | Each task is compiled before it is joined (L-48). The database and the shared base are built before the screens start, and each screen is its own commit, which shows where an error came from |
 | The new font has another height, and texts are cut | T-2 checks each style, and every screen is recorded at 100% and 200% |
 | The white icons of the status bar disappear over the light screen | The details change them as the content scrolls, and images are taken before and after scrolling |
 | The conversion is right, but the app does not run it | A test opens a file of version 1 with the same code that opens the database in the app. In the validation, the new version is installed over the one of `develop`, with habits saved |
@@ -259,9 +259,9 @@ flowchart LR
   T10 --> T11
 ```
 
-**Builds:** the app is built and the unit tests run three times: after T-1, after T-4, and after T-11,
-when every screen is done. Only the last one also opens the emulator, for the database, UI and Maestro
-tests. The other tasks run only the linter. The requester chose this over a build after each screen.
+**Builds:** the app is built and the unit tests run after T-1, after T-4 and after T-11, when every screen
+is done. Only the last one also opens the emulator, for the database, UI and Maestro tests. From T-6 on,
+each task is also compiled, with its tests, before it is joined: the requester added this in L-48.
 
 ### T-1 · Habits have their own days and time, and saved ones are converted
 

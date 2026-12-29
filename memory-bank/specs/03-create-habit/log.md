@@ -573,3 +573,14 @@ entry that names the old one.
   case. T-8, which works in the same folder, fixes it: remove the accents first, then split, with a test.
 - **Evidence:** read in `SuggestionGroupRule.kt`, `normalizedWords`. Not reproduced by a test yet
 - **Could have been caught by:** the tests of the plan for C-5, which ask for accents but not for this form of them
+
+## L-48 · Each remaining task is compiled before it is joined
+
+- **When:** 2026-12-29T01:21:19-03:00
+- **Type:** approval
+- **What happened:** the approved plan had no build between T-4 and T-11. Reading the code of T-6, T-7 and T-9
+  found errors that the linter does not see, such as missing imports. The agent suggested compiling each
+  remaining task before joining it, and the requester accepted. It covers T-6 to T-10, and "Builds" in
+  `plan.md` has it. The emulator tests still run only after T-11.
+- **Evidence:** in the chat, by voice. The first one, T-7 at `8c07d2c`: `sh gradlew assembleDebug
+  compileDebugAndroidTestKotlin` passed
