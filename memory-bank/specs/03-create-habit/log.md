@@ -1051,3 +1051,52 @@ entry that names the old one.
   - The lint text report says `dialog_text_save` is unused, but `AppTextsTest` needs it. Either the table of the spec is wrong about it, or the key is kept only for the test: the requester should decide.
   - `daysOfWeek_weekDays`, `daysOfWeek_allDays`, `toHabitTask`, the `TestTagState.appendTo*` helpers and the other raw palette colors were not used before this spec either, so they are not removed.
   - The check of the 40-character name in `03-every-screen.yaml` is the only one that goes to 200% with a long name. Frame 7b is not reachable in the app.
+
+## L-72 · First run on the emulator: the add button has no name for TalkBack
+
+- **When:** 2026-12-29T04:58:07-03:00
+- **Type:** problem
+- **What happened:** with no habits, "Add habit" is an extended button. Material hides the text of that button from TalkBack and
+  expects the name in the icon, which has none. Someone who uses TalkBack does not know what the button does.
+- **Evidence:** commit `df1ccc5`, Android 14, `HabitsListCardTest.noHabitsShowsTheInvitationAndTheAddButtonWithItsText` fails;
+  `FloatingActionButton.kt` of material3 1.3.1 uses `clearAndSetSemantics` on the text
+- **Could have been caught by:** running the UI tests of T-7 when it ended
+
+## L-73 · The time of the details gets smaller with a large font
+
+- **When:** 2026-12-29T04:58:07-03:00
+- **Type:** problem
+- **What happened:** the header divides the largest size by the scale of the font. Since Android 14 the scale is not the same for
+  every size, so at 200% the time has 37.5 dp, smaller than the 52 of the normal font, and not 57.
+- **Evidence:** `HabitDetailsHeaderTest.theTimeStopsAt57AndTheDaysAt24AtTwiceTheFontSize`, expected 149.6 px and got 98.4 px, at
+  2.625 px for each dp. The code is `capped` in `Header.kt`
+- **Could have been caught by:** running the UI tests of T-9 when it ended
+
+## L-74 · Enter on a physical keyboard also presses the arrow of the form
+
+- **When:** 2026-12-29T04:58:07-03:00
+- **Type:** problem
+- **What happened:** Enter in a field ends the typing, the focus goes to the arrow, and the same key presses it. The form asks to
+  discard, and the task screen may close. The keyboard of the screen does not send this key. The flows do, and stop there.
+- **Evidence:** the flows 03-discard, 03-closed-by-the-system and 03-everything-is-saved end with the arrow pressed and "Discard
+  changes?" open. 03-create-habit ends on the second step, without the task. The cause is read from the screens, not proven
+- **Could have been caught by:** running the flows of T-8 when it ended
+
+## L-75 · Five tests of large fonts say that whole texts are cut
+
+- **When:** 2026-12-29T04:58:07-03:00
+- **Type:** problem
+- **What happened:** `hasVisualOverflow`, read from the semantics, compares the width of the text with all the width it could use. So
+  every short text counts as cut.
+- **Evidence:** `LargeFontTest` (3) and `HabitsLargeFontTest` (2) fail on texts such as "Name". `ParagraphLayoutCache.kt` of foundation
+  1.7.6, in `slowCreateTextLayoutResultOrNull`
+- **Could have been caught by:** running the UI tests of each task when it ended
+
+## L-76 · What the first run shows about speed
+
+- **When:** 2026-12-29T04:58:07-03:00
+- **Type:** finding
+- **What happened:** 20 of 20 database tests and 54 of 61 UI tests passed at `df1ccc5`. The UI tests ran in a few minutes, and
+  found in one run what several readings of the code had not.
+- **For the retro:** evidence for the option in L-67
+- **Could have been caught by:** nothing to catch

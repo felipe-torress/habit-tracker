@@ -245,6 +245,7 @@ flowchart LR
   T10["T-10 · The pencil edits the habit in the same form"]
   T11["T-11 · Nothing of the old screens is left"]
   T12["T-12 · Every composable of this spec has a preview"]
+  T13["T-13 · The tests and the flows pass on the emulator"]
   T1 --> T2
   T2 --> T3
   T3 --> T4
@@ -260,6 +261,7 @@ flowchart LR
   T10 --> T11
   T12 --> T11
   T10 --> T12
+  T11 --> T13
 ```
 
 **Builds:** the app is built and the unit tests run after T-1, after T-4 and after T-11, when every screen
@@ -405,6 +407,15 @@ each task is also compiled, with its tests, before it is joined: the requester a
 - **Depends on:** T-10
 - **Touches:** `app/src/main/java/com/example/habittracker/ui`
 - **Proved by:** the build, and a list of each composable of the spec with the name of its preview
+
+### T-13 · The tests and the flows pass on the emulator
+
+- **Does:** fixes L-72 to L-75, and what else the emulator tests and the flows find until all of them pass
+- **Size:** large. It touches several screens, and is proved on the emulator
+- **Criteria:** C-1, C-3, C-8, C-9, C-10, C-12, C-16, C-17, C-20, C-22, C-24, C-30
+- **Depends on:** T-11
+- **Touches:** `app/src/main/java/com/example/habittracker/ui`, `app/src/androidTest`, `.maestro`
+- **Proved by:** the failing tests of L-72 and L-73 pass, a new test for Enter, and every UI test, database test and flow passes
 
 ## How each criterion is tested
 

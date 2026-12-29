@@ -3,7 +3,7 @@
   "branch": "feature/03-create-habit",
   "target_branch": "develop",
   "pull_request": null,
-  "updated_at": "2026-12-29T04:56:40-03:00",
+  "updated_at": "2026-12-29T04:58:07-03:00",
   "design_required": true,
   "phase": "implement",
   "status": "in_progress",
@@ -25,13 +25,14 @@
     "T-9": "done",
     "T-10": "done",
     "T-11": "done",
-    "T-12": "done"
+    "T-12": "done",
+    "T-13": "in_progress"
   },
   "last_check": {
-    "when": "2026-12-29T04:56:40-03:00",
-    "command": "sh gradlew ktlintFormat; sh gradlew ktlintCheck testDebugUnitTest assembleDebug assembleDebugAndroidTest :app:lintDebug",
+    "when": "2026-12-29T04:58:07-03:00",
+    "command": "sh gradlew ktlintCheck testDebugUnitTest assembleDebug assembleDebugAndroidTest",
     "result": "passed"
   },
   "blocker": null,
-  "next_step": "Run the emulator tests and the flows, then the review. Emulator tests not run yet: ThemeChangeTest, EditHabitStepTest, the new cases of LocalHabitsRepositoryTest, HabitDetailsAnswersTest, HabitDetailsHeaderTest, EnglishScreensTest (C-30), and the Maestro flows 03-edit-habit, 03-everything-is-saved, 03-every-screen (4 runs: light and dark, at 100% and 200%) and 03-update-from-version-1 (prepared by hand, see the header). Assumptions to confirm in the pull request: S-1 to S-8, S-10 to S-17, S-20 to S-29."
+  "next_step": "Finish T-13: every emulator test and flow passes. Then the independent review. Assumptions to confirm in the pull request: S-1 to S-8, S-10 to S-17 and S-20 to S-29"
 }
