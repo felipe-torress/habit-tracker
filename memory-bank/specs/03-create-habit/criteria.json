@@ -111,7 +111,7 @@
     },
     {
       "id": "C-13",
-      "title": "Saved habits keep everything",
+      "title": "Habits from the version before keep everything and get a time",
       "human_review_required": false,
       "tests": [],
       "result": "pending",
@@ -193,6 +193,15 @@
     {
       "id": "C-22",
       "title": "Editing a habit keeps its tasks",
+      "human_review_required": false,
+      "tests": [],
+      "result": "pending",
+      "evidence": null,
+      "commit": null
+    },
+    {
+      "id": "C-23",
+      "title": "The habit's time does not follow its tasks",
       "human_review_required": false,
       "tests": [],
       "result": "pending",

@@ -12,7 +12,8 @@ such as "Walk", created in seconds, with optional help to make it easier to keep
 
 ## What changes
 
-- A habit is one action, with its own days and time.
+- A habit is one action, with its own days and time. Every habit has a time, and it is the one
+  that counts. The times of its tasks never change it.
 - Tasks stay as they are today, each with its own name, days and time, but become optional. A
   habit works without any.
 - Creating a habit takes two steps: "New habit" (what and when) and "Make it easier"
@@ -23,7 +24,7 @@ such as "Walk", created in seconds, with optional help to make it easier to keep
   screen, and replaces the dialog that only changed the name.
 - Habits already saved keep their name, color and tasks. Their days are the days of their
   tasks, as the cards show today, or every day when there are no tasks. Their time is
-  the earliest one of their tasks. With no tasks, the time is asked for on the next edit.
+  the earliest one of their tasks, or 08:00 when there are no tasks. The person can change it.
 - The Habits screen gets new cards. The add button moves to the bottom right corner.
 - The details screen shows the days and time, and the tasks, which can be added, edited and deleted there as today. Delete stays.
 - The app's font becomes Plus Jakarta Sans on every screen.
@@ -143,7 +144,7 @@ When I edit it to be only on weekdays and save
 Then "Walk" appears once, on weekdays at 07:00, with the same trigger
 ```
 
-### C-13 · Saved habits keep everything
+### C-13 · Habits from the version before keep everything and get a time
 
 ```gherkin
 Given the version before has a blue habit "Health" with <tasks>
@@ -153,7 +154,7 @@ And its details show the same tasks, with the same days and times
 
 Examples:
   | tasks                                                  | when                            |
-  | no tasks                                               | for every day, with no time     |
+  | no tasks                                               | for every day at 08:00          |
   | "Walk" on Mondays at 07:00                             | on Mondays at 07:00             |
   | "Read" on Fridays at 21:00, "Walk" on Mondays at 07:00 | on Mondays and Fridays at 07:00 |
 ```
@@ -240,6 +241,14 @@ Then its details show "Walk" and "Read"
 Given "Health" has the tasks "Walk" and "Read"
 When I change the habit's name to "Wellness" and save
 Then the details of "Wellness" show "Walk" and "Read"
+```
+
+### C-23 · The habit's time does not follow its tasks
+
+```gherkin
+Given "Health" is saved at 07:00, with the task "Walk" at 07:00
+When I change the time of "Walk" to 18:00
+Then Habits still shows "Health" at 07:00
 ```
 
 ## Screens
@@ -423,11 +432,18 @@ screens to be designed enter with the design approval.
 
 ### Q-11 · Which time does a saved habit get?
 
-- **Answer:** The earliest time of its tasks. With no tasks, none until the person edits it.
-- **Answered by:** requester, accepting the agent's suggestion
+- **Answer:** The earliest time of its tasks. With no tasks, 08:00, so that every habit has a
+  time. Only habits from before this version need this.
+- **Answered by:** requester for every habit having a time. The agent chose the values, as the
+  requester left the conversion to it
 
 ### Q-12 · When is a habit with tasks done?
 
 - **Answer:** When all its tasks for that day are done. With no tasks that day, the person
   checks the habit itself. Nothing in this spec shows it: it is here for whoever builds it.
 - **Answered by:** requester, accepting the agent's suggestion
+
+### Q-13 · Which time counts, the one of the habit or the ones of its tasks?
+
+- **Answer:** The one of the habit. Tasks build on the habit and can have their own times.
+- **Answered by:** requester

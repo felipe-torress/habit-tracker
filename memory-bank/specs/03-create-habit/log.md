@@ -71,3 +71,12 @@ entry that names the old one.
   from the draft in Figma, without being asked as a question. The time is now required, which
   also follows guideline 2 of `product.md`. Only saved habits without tasks can be without one.
 - **Evidence:** in the chat
+
+## L-08 · Every habit has a time
+
+- **When:** 2026-12-28T23:03:53-03:00
+- **Type:** finding
+- **What happened:** reviewing C-13, the requester confirmed that the time of the habit is the
+  one that counts. This corrects the end of L-07: habits saved without tasks no longer stay
+  without a time.
+- **Evidence:** in the chat
