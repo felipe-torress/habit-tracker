@@ -479,7 +479,7 @@ both languages always work.
 | "Continue" not available | The button is disabled, and a line above it says what is missing (2a) |
 | Typing | The field gets an outline and a counter. The counter hides when the person leaves the field (2b) |
 | Name over the limit | Typing stops at 40. A saved longer name shows a message only when edited, and "Continue" waits until it fits (7b) |
-| Could not save | The form stays open with everything filled in. A solid red message appears above the button, with an error icon and "Try again" in an outline. It grows if the text needs more lines. It stays until the person tries again or changes something (3e) |
+| Could not save | The form stays open with everything filled in. A solid red message appears above the button, with an error icon and "Try again" in an outline. It has one line, and grows with a large font. It stays until the person tries again or changes something (3e) |
 | Could not load a habit | As today, with the texts of "App texts" |
 
 ### Details of each screen
@@ -657,7 +657,7 @@ The app shows both languages. The numbers are the ones of the frames in "Screens
 | `habit_easier_plan_time` | At: %s | Horário: %s | 3c |
 | `habit_easier_plan_hard_days` | On hard days: %s | Nos dias difíceis: %s | 3d |
 | `habit_easier_save` | Save habit | Salvar hábito | 3a, 7c |
-| `habit_form_save_failed` | The habit was not saved. Everything you filled in is still here. | O hábito não foi salvo. Tudo o que você preencheu continua aqui. | 3e |
+| `habit_form_save_failed` | The habit was not saved. | O hábito não foi salvo. | 3e |
 
 ### Task and habit details
 

@@ -288,3 +288,11 @@ entry that names the old one.
   `Fixed/Error`. Only points 1 and 2 of L-20 are open: the approval of the 30 screens and texts,
   and the change of the spec for "Make it easier" in the details, with C-31.
 - **Evidence:** the links in "Screens" of `spec.md`
+
+## L-28 · A shorter message for a failed save
+
+- **When:** 2026-12-29T00:15:41-03:00
+- **Type:** finding
+- **What happened:** the requester found the message of a failed save too long. It becomes only "The
+  habit was not saved.", with "Try again". In Portuguese, "O hábito não foi salvo."
+- **Evidence:** in the chat
