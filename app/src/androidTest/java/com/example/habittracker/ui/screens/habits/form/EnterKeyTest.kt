@@ -1,6 +1,7 @@
 package com.example.habittracker.ui.screens.habits.form
 
 import android.view.KeyEvent
+import android.view.Window
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotFocused
 import androidx.compose.ui.test.assertIsSelected
@@ -18,6 +19,7 @@ import com.example.habittracker.MainActivity
 import com.example.habittracker.R
 import org.junit.Rule
 import org.junit.Test
+import java.util.concurrent.CountDownLatch
 
 // C-1, C-6 and C-20: Enter on a physical keyboard ends the typing and does nothing else. It does not reach the arrow
 // of the screen, which would ask to discard what was typed, or leave. The key is sent to the window, as a keyboard does
@@ -74,7 +76,29 @@ class EnterKeyTest {
         app.onNodeWithTag(fieldTag).performClick()
         app.typeIn(fieldTag, text)
         app.onNodeWithTag(fieldTag).assertIsFocused()
+        pressEnterAndWaitForItsRelease()
+    }
+
+    // The key passes by the keyboard app before it reaches the window, so it can arrive after it was sent. The check
+    // waits for the release, because that is what presses the button that has the focus
+    private fun pressEnterAndWaitForItsRelease() {
+        val released = CountDownLatch(1)
+        app.runOnUiThread {
+            val window = app.activity.window
+            val original = window.callback
+            window.callback = object : Window.Callback by original {
+                override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+                    val handled = original.dispatchKeyEvent(event)
+                    val isRelease = event.keyCode == KeyEvent.KEYCODE_ENTER && event.action == KeyEvent.ACTION_UP
+                    if (isRelease) released.countDown()
+                    return handled
+                }
+            }
+        }
+
         InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(KeyEvent.KEYCODE_ENTER)
+
+        app.waitUntil(TIMEOUT_MILLIS) { released.count == 0L }
         app.waitForIdle()
     }
 
@@ -85,5 +109,9 @@ class EnterKeyTest {
         app.onNodeWithText(appString(R.string.habit_form_discard_title)).assertDoesNotExist()
         app.onNodeWithTag(fieldTag).assertIsNotFocused()
         app.onNodeWithText(text).assertExists()
+    }
+
+    private companion object {
+        const val TIMEOUT_MILLIS = 5_000L
     }
 }
