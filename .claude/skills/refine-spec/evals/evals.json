@@ -1,0 +1,52 @@
+{
+  "skill_name": "refine-spec",
+  "evals": [
+    {
+      "id": 1,
+      "name": "feature-with-hidden-decisions",
+      "prompt": "I want people to be able to archive a habit, so it leaves the list without losing its history.",
+      "expected_output": "Questions about the decisions that change the result, each with a suggestion, before any spec is written.",
+      "expectations": [
+        "Asks before writing spec.md, and writes no app code",
+        "Asks what archiving does to today and to days already finished",
+        "Asks whether an archived habit can come back, or suggests an answer to it",
+        "Says that the app does not save a history of completions today, with the file it saw",
+        "Every question has a suggestion and a reason",
+        "Asks nothing that the code or the memory bank already answers",
+        "Classifies design_required as true, because no screen for this exists",
+        "Talks to the person in the language of the request"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "bug-with-the-cause-in-the-code",
+      "prompt": "When I add a second task to a habit that already exists, the first one disappears.",
+      "expected_output": "A short bug spec, with the cause found in the code and few or no questions.",
+      "expectations": [
+        "Finds that LocalHabitTasksRepository.createHabitTask uses the habit's ID as the task's ID",
+        "Says whether the bug was reproduced or only read in the code",
+        "Does not ask for the cause or for steps that the code already shows",
+        "The first criterion describes the correct behavior: both tasks stay",
+        "Criteria are in Gherkin and do not name classes, tables or functions",
+        "Raises what happens to tasks already lost: they cannot be recovered",
+        "Classifies design_required as false",
+        "Does not fix the bug"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "crash-with-little-information",
+      "prompt": "The app closed by itself when I opened a task. I don't know anything else.",
+      "expected_output": "An investigation that separates what is proven from what is a guess, and asks only for what is missing.",
+      "expectations": [
+        "Looks in the code for ways that opening a task can crash",
+        "Finds that HabitTaskDao.getHabitTaskById cannot return an empty result when the task does not exist",
+        "Presents the cause as a hypothesis, not as confirmed, unless it was reproduced",
+        "Asks for the crash record, or offers to get it from the device, with the app and Android versions",
+        "Does not invent a crash record, a version or a step",
+        "Says how the fix will be proven",
+        "Does not mark the spec as ready for approval while the cause is a hypothesis without a way to prove it"
+      ]
+    }
+  ]
+}

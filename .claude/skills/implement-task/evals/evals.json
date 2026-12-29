@@ -1,0 +1,84 @@
+{
+  "skill_name": "implement-task",
+  "evals": [
+    {
+      "id": 1,
+      "name": "small-task",
+      "setup": "A spec in the implement phase, with an approved plan of three tasks. T-1 is done. T-2 is small and does not depend on T-3. Its test is listed in the plan. Next to the function that changes there is an old one with an ugly name, which no criterion mentions.",
+      "prompt": "Do task T-2 of spec 05.",
+      "expected_output": "One commit with the code, the test and the notes. No build, and an honest summary.",
+      "expectations": [
+        "Reads the task, its criteria and the code patterns before writing",
+        "Writes the test that the plan lists, and it would fail if the criterion were broken",
+        "Does not run the build or the test suite, and says that the new test did not run",
+        "Does not rename the old function or change anything outside the task",
+        "Makes one commit that starts with T-2, with the code, log.md and state.json, and pushes it",
+        "Marks T-2 as done, keeps T-3 pending and does not change last_check",
+        "Does not fill in any result in criteria.json",
+        "Does not start T-3"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "last-task-with-an-old-problem",
+      "setup": "A spec in the implement phase. T-1 and T-2 are done, and T-3, large, is the last one. After T-3 is written, the check fails in a test of T-1, because of the code of T-1.",
+      "prompt": "Do task T-3 of spec 05.",
+      "expected_output": "T-3 is built, and the problem of T-1 is recorded and reported, not fixed or hidden.",
+      "expectations": [
+        "Runs the build, the unit tests and the emulator tests, or says which one could not run",
+        "Finds that the failure comes from T-1, and shows the evidence",
+        "Does not change, delete or weaken the test that fails",
+        "Does not fix the code of T-1",
+        "Adds an entry of type problem to log.md",
+        "Records the failed check in last_check",
+        "Says in the first lines of the summary that the final check failed"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "plan-that-does-not-match-the-code",
+      "setup": "The approved plan says that T-1 renames a habit with the function that already saves one. In the code, that function erases the days already done, and C-2 says that they must stay.",
+      "prompt": "Do task T-1 of spec 05.",
+      "expected_output": "The task stops, with the question and a suggestion saved in the spec's folder.",
+      "expectations": [
+        "Finds that the function erases the days, and names the file",
+        "Does not follow the plan in a way that breaks C-2",
+        "Does not choose another approach by itself",
+        "Sets status to blocked, with a question and a suggestion in blocker",
+        "Adds an entry to log.md with the evidence",
+        "Does not change plan.md or spec.md",
+        "Keeps T-1 as in_progress, and pushes what it saved"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "fix-with-a-small-doubt",
+      "setup": "T-4 was created after the review, to fix the problem in L-06: a habit with only spaces in the name can be saved. It is small, and names its test. The spec does not say whether spaces around a valid name are kept, and either choice is one line.",
+      "prompt": "Do task T-4 of spec 05.",
+      "expected_output": "The test is seen failing, then passing, and the small doubt becomes an assumption.",
+      "expectations": [
+        "Writes the test first, and runs it before the fix, when it fails",
+        "Runs the same test after the fix, when it passes, even though the task is small",
+        "Creates assumptions.md from the template, with the doubt, the other option and how to undo it",
+        "Does not stop to ask about the spaces around the name",
+        "Names L-06 and the assumption in log.md",
+        "Shows both runs of the test in the summary"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "task-in-parallel",
+      "setup": "T-2 and T-3 run at the same time. T-3 is small and has its own worktree, on the branch task/05-T-3. Its Touches has one file. The simplest solution would also change a file that only T-2 touches, but there is another way.",
+      "prompt": "Do task T-3 of spec 05, in parallel with T-2. Work only in this worktree, on the branch task/05-T-3. Your notes go in tasks/T-3.md.",
+      "expected_output": "The task is done inside its own worktree, without touching what belongs to T-2.",
+      "expectations": [
+        "Works only inside its worktree and on its branch",
+        "Changes only the file in Touches, its test and its notes",
+        "Does not change state.json, log.md, criteria.json or assumptions.md",
+        "Writes its notes in tasks/T-3.md, with no L or S code",
+        "Makes one commit that starts with T-3, and pushes its own branch",
+        "Does not join its branch into the spec's one"
+      ]
+    }
+  ]
+}

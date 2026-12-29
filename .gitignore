@@ -93,3 +93,12 @@ crashlytics.properties
 
 # Exclude generated API documentation
 doc/api/
+
+# Local reference books (paid content, never commit)
+/books/
+
+# Copies of the project where agents work
+/.claude/worktrees/
+
+# Images and videos of the tests. They go to the pull request as attachments
+/.evidence/

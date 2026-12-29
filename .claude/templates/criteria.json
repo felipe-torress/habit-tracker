@@ -1,0 +1,14 @@
+{
+  "spec": "NN-name",
+  "criteria": [
+    {
+      "id": "C-1",
+      "title": "Title with the result",
+      "human_review_required": false,
+      "tests": [],
+      "result": "pending",
+      "evidence": null,
+      "commit": null
+    }
+  ]
+}

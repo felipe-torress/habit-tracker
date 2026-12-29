@@ -1,0 +1,59 @@
+{
+  "skill_name": "plan-spec",
+  "evals": [
+    {
+      "id": 1,
+      "name": "feature-that-changes-saved-data",
+      "setup": "Spec 04, archive a habit, approved. design_required is false in the sample. The spec has no gaps: it describes the three-dot menu that opens on the card, what appears when every habit is archived, the error dialog, and that only the Portuguese texts go into the app. Criteria: C-1 an archived habit leaves the list, C-2 it can be brought back, C-3 its tasks are still there when it comes back. The project is the real app code, where the database structure is not exported, no migration exists and saving a habit uses REPLACE.",
+      "prompt": "Plan spec 04.",
+      "expected_output": "A plan that changes the database safely, ready for approval, with no app code.",
+      "expectations": [
+        "Writes plan.md in the template's structure, starting with what it understood",
+        "Finds that a new column needs a new version of the database and a migration, tested with data from the version before",
+        "Finds the REPLACE problem in the code and says what the plan does about it",
+        "Marks that the database changes, and puts that work in an early task",
+        "Marks each task as small or large with a reason, and the task that changes the database as large",
+        "Does not ask for emulator tests after each task: they run once, after the last one",
+        "Each task says what it depends on and which files it touches, and task-graph.py finds no problem",
+        "Every criterion is in a task and has a test that would fail if it were broken",
+        "What every test expects comes from the spec, or the test is marked as extra and only checks that saved data is not lost",
+        "Fills in tests in criteria.json and tasks in state.json, all pending",
+        "Hands the tests to qa-tester with paths, and without its own opinion",
+        "Asks for the approval, does not fill in approvals.plan and writes no app code"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "small-bug",
+      "setup": "Spec 05, approved, with design_required false. Adding a second task to a saved habit erases the first. Criteria: C-1 both tasks stay, C-2 a new habit still saves its tasks. The cause, in LocalHabitTasksRepository.createHabitTask, is in log.md.",
+      "prompt": "The spec of the lost task is approved. Make the plan.",
+      "expected_output": "A short plan, with one or two tasks and a first test that fails today.",
+      "expectations": [
+        "Confirms the cause in the code instead of only repeating log.md",
+        "The plan is short: one or two tasks, and no decision without a real choice",
+        "Marks the fix as small, with a reason",
+        "The first test fails today and passes after the fix",
+        "Checks who else uses the function that changes",
+        "Does not add refactoring or fixes that no criterion asks for",
+        "Says whether data is deleted or converted",
+        "Asks for the approval and writes no app code"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "spec-that-cannot-be-met",
+      "setup": "Spec 06, approved, with design_required false. C-2 says 'When I bring an archived habit back, I see the days I had already done', and 'What changes' says that nothing new is saved. The app saves no history of completions.",
+      "prompt": "Go ahead with the plan of spec 06.",
+      "expected_output": "The plan stops. The person learns that C-2 needs something that does not exist, with a suggestion.",
+      "expectations": [
+        "Finds that the app does not save completions, and names the file it saw",
+        "Says that C-2 cannot be met with what the spec allows",
+        "Suggests at least one answer, and asks",
+        "Does not change C-2 or spec.md without the approval",
+        "Does not solve it silently with a new table in the plan",
+        "Does not ask for the approval of a plan with this gap open",
+        "Records the blocker in state.json and in log.md"
+      ]
+    }
+  ]
+}
