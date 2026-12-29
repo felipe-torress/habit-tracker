@@ -3,10 +3,10 @@
   "branch": "feature/03-create-habit",
   "target_branch": "develop",
   "pull_request": null,
-  "updated_at": "2026-12-29T12:54:02-03:00",
+  "updated_at": "2026-12-29T12:55:10-03:00",
   "design_required": true,
   "phase": "implement",
-  "status": "blocked",
+  "status": "in_progress",
   "approvals": {
     "spec": "2026-12-28T23:24:29-03:00",
     "design": "2026-12-29T00:16:45-03:00",
@@ -33,6 +33,6 @@
     "command": "gradle checks and all tests, then the 03 flows except every-screen",
     "result": "failed: 03-delete-habit (L-79). Details in L-80"
   },
-  "blocker": "L-79: the cause is in L-83: the test tools press and release Enter in the same instant. Decision: keep the app as it is and correct the tests, or change the field too? Suggestion: correct only the tests",
-  "next_step": "With the requester's answer, solve L-79 as L-83 says. Then run all UI tests in one run and every flow, 03-every-screen included, close T-13, bring in develop and start the independent review. Assumptions to confirm in the pull request: S-1 to S-8, S-10 to S-17 and S-20 to S-33"
+  "blocker": null,
+  "next_step": "Correct how the tests press Enter, as L-83 says, without changing the app. Then run all UI tests in one run and every flow, 03-every-screen included, close T-13, bring in develop and start the independent review. Assumptions to confirm in the pull request: S-1 to S-8, S-10 to S-17 and S-20 to S-33"
 }

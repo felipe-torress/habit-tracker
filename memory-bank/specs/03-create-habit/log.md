@@ -1216,3 +1216,9 @@ entry that names the old one.
 - **Suggestion:** keep the app as it is, and make the tests press as a person does: `EnterKeyTest` holds the key for 80 ms, and the
   flows tap the key of the keyboard on the screen, which is what most people use. It has to be tried that Maestro reaches that key.
   The other option is that the field ends the typing with whichever arrives first, the press or the release.
+
+## L-84 · Decision: only the tests change for Enter
+
+- **When:** 2026-12-29T12:55:10-03:00
+- **Type:** decision
+- **What happened:** the requester chose, in chat, to keep the app as it is and correct only the tests (L-79, L-83). T-13 goes on.
