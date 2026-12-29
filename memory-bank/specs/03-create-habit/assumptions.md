@@ -375,3 +375,47 @@ request. Doubts with a high impact are not here: they stop the work.
 - **Affects:** T-13, the 8 flows of `.maestro` that type
 - **To undo:** change the selector in those flows
 - **Answer:** none yet
+
+## S-35 · A text typed and not confirmed stays as an option when another one is tapped
+
+- **Status:** waiting
+- **When:** 2026-12-29T14:25:13-03:00
+- **Question:** the field of a question is open with a text, and the person taps or clears an option of that question. What happens to the text?
+- **Why this answer:** the spec only says what happens on a save and on a back. The tap is the later choice, and the text is not lost without a sign, as in S-17. It is the one own answer of that question, so it replaces the one written before.
+- **Other option:** discard the typed text and keep the earlier own answer
+- **Affects:** T-14, `HabitFormViewModel.onAnswerClick`
+- **To undo:** keep `written` as it was
+- **Answer:** none yet
+
+## S-36 · The arrow and the back of the phone wait for the save
+
+- **Status:** waiting
+- **When:** 2026-12-29T14:25:13-03:00
+- **Question:** what do they do while the habit is saved?
+- **Why this answer:** on the second step they changed the draft that was being saved. The save ends quickly and leaves by itself, and a failed one frees them again.
+- **Other option:** let them leave the form while the save goes on
+- **Affects:** T-14, `HabitFormViewModel.onBackClick`
+- **To undo:** remove the check of `_isSaving`
+- **Answer:** none yet
+
+## S-37 · A task confirmed during a save is kept in the draft
+
+- **Status:** waiting
+- **When:** 2026-12-29T14:25:13-03:00
+- **Question:** a task screen opened just before the save confirms a task. Is it written?
+- **Why this answer:** if the save fails, nothing is lost (C-19). If it succeeds, the form leaves and that task is not saved. It takes two taps at almost the same time.
+- **Other option:** ignore it, so that the draft never changes during a save
+- **Affects:** T-14, `addTask`, `editTask` and `deleteTask`
+- **To undo:** call `updateDraft` in them
+- **Answer:** none yet
+
+## S-38 · TalkBack calls a suggestion a check box
+
+- **Status:** waiting
+- **When:** 2026-12-29T14:25:13-03:00
+- **Question:** which role keeps a selected option tappable?
+- **Why this answer:** it is the one of the days, and it keeps the name and the "selected" state. Only one option of a question can be selected, which this role does not say.
+- **Other option:** a button, or a radio button with its own click action for the accessibility services
+- **Affects:** T-14, `OptionChip.kt`
+- **To undo:** change the role
+- **Answer:** none yet

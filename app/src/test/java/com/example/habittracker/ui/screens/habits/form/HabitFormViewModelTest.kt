@@ -7,6 +7,7 @@ import com.example.data.model.HabitColor
 import com.example.data.model.HabitTask
 import com.example.data.repositories.HabitsRepository
 import com.example.habittracker.ui.screens.habits.form.suggestions.HabitSuggestions
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -241,6 +242,69 @@ class HabitFormViewModelTest {
     }
     //endregion
 
+    // C-6 and C-7: a suggestion tapped after a text that was not confirmed wins, on the save, the back and the next field.
+    // The typed text stays as the person's own option (S-35)
+    @Test
+    fun anOptionTappedWithTheFieldOpenIsWhatIsSaved() {
+        val repository = FakeHabitsRepository()
+        val viewModel = onTheSecondStep(repository)
+        typeOwn(viewModel, HabitQuestion.TRIGGER, "Stretch")
+
+        viewModel.onAnswerClick(HabitQuestion.TRIGGER, "Wake up")
+
+        assertNull(viewModel.draft.value.ownField)
+        assertEquals(HabitAnswer(selected = "Wake up", written = "Stretch"), viewModel.draft.value.trigger)
+        viewModel.onSaveClick()
+        assertEquals("Wake up", awaitSaved(repository).trigger)
+    }
+
+    @Test
+    fun anOptionTappedWithTheFieldOpenStaysWhenGoingBackOrOpeningAnotherField() {
+        val back = onTheSecondStep()
+        typeOwn(back, HabitQuestion.TRIGGER, "Stretch")
+        back.onAnswerClick(HabitQuestion.TRIGGER, "Wake up")
+        back.onBackClick()
+        assertEquals("Wake up", back.draft.value.trigger.selected)
+
+        val another = onTheSecondStep()
+        typeOwn(another, HabitQuestion.TRIGGER, "Stretch")
+        another.onAnswerClick(HabitQuestion.TRIGGER, "Wake up")
+        another.onWriteOwnClick(HabitQuestion.PREPARATION)
+        assertEquals("Wake up", another.draft.value.trigger.selected)
+    }
+
+    // C-7: clearing the selected answer while its field is open leaves it cleared
+    @Test
+    fun anAnswerClearedWithItsFieldOpenStaysCleared() {
+        val repository = FakeHabitsRepository()
+        val viewModel = onTheSecondStep(repository)
+        typeOwn(viewModel, HabitQuestion.TRIGGER, "Feed the cat")
+        viewModel.onOwnConfirm()
+        viewModel.onWriteOwnClick(HabitQuestion.TRIGGER)
+
+        viewModel.onAnswerClick(HabitQuestion.TRIGGER, "Feed the cat")
+        viewModel.onSaveClick()
+
+        assertNull(awaitSaved(repository).trigger)
+        assertEquals("Feed the cat", viewModel.draft.value.trigger.written)
+    }
+
+    // C-6: the field of another question is not lost by the tap
+    @Test
+    fun anOptionTappedKeepsTheFieldOpenForAnotherQuestion() {
+        val repository = FakeHabitsRepository()
+        val viewModel = onTheSecondStep(repository)
+        typeOwn(viewModel, HabitQuestion.TWO_MINUTE_VERSION, "Read one page")
+
+        viewModel.onAnswerClick(HabitQuestion.TRIGGER, "Wake up")
+
+        assertEquals(OwnAnswerEdit(HabitQuestion.TWO_MINUTE_VERSION, "Read one page"), viewModel.draft.value.ownField)
+        viewModel.onSaveClick()
+        val habit = awaitSaved(repository)
+        assertEquals("Wake up", habit.trigger)
+        assertEquals("Read one page", habit.twoMinuteVersion)
+    }
+
     //region --- Going back and leaving ---
     // C-8: going back a step keeps the answers and the tasks
     @Test
@@ -377,6 +441,59 @@ class HabitFormViewModelTest {
         viewModel.updateGoal("x")
 
         assertFalse(viewModel.isSaveFailed.value)
+    }
+
+    // C-20: while a save runs, no task screen opens
+    @Test
+    fun noTaskOpensWhileASaveRuns() {
+        val repository = FakeHabitsRepository()
+        val viewModel = onTheSecondStep(repository)
+        viewModel.addTask("Walk", LocalTime.of(7, 0))
+        val gate = repository.holdWrites()
+        viewModel.onSaveClick()
+
+        viewModel.onAddTaskClick()
+        viewModel.onTaskClick(viewModel.draft.value.tasks.single().id)
+
+        gate.complete(Unit)
+        awaitEvent(viewModel)
+        assertEquals(listOf(HabitFormViewModel.HabitFormEvent.NavigateBack), recordedEvents(viewModel))
+    }
+
+    // What is on the screen is what is being saved: nothing in the form changes it until the save ends
+    @Test
+    fun nothingInTheFormChangesTheDraftWhileASaveRuns() {
+        val repository = FakeHabitsRepository()
+        val viewModel = onTheSecondStep(repository)
+        val gate = repository.holdWrites()
+        viewModel.onSaveClick()
+        val saving = viewModel.draft.value
+
+        viewModel.onAnswerClick(HabitQuestion.TRIGGER, "Wake up")
+        viewModel.onWriteOwnClick(HabitQuestion.PREPARATION)
+        viewModel.updateName("Run")
+        viewModel.onBackClick()
+
+        assertEquals(saving, viewModel.draft.value)
+        assertFalse(viewModel.isDiscardVisible.value)
+        gate.complete(Unit)
+        awaitEvent(viewModel)
+        assertEquals(listOf(HabitFormViewModel.HabitFormEvent.NavigateBack), recordedEvents(viewModel))
+    }
+
+    // C-19: a task confirmed on a task screen that was already open is not lost when the save fails
+    @Test
+    fun aTaskConfirmedDuringASaveThatFailsIsKept() {
+        val repository = FakeHabitsRepository().apply { failWrites = true }
+        val viewModel = onTheSecondStep(repository)
+        val gate = repository.holdWrites()
+        viewModel.onSaveClick()
+
+        viewModel.addTask("Walk", LocalTime.of(7, 0))
+        gate.complete(Unit)
+
+        assertTrue(awaitValue(viewModel.isSaveFailed) { it })
+        assertEquals(listOf("Walk"), viewModel.draft.value.tasks.map { it.name })
     }
 
     // The tasks of the form are saved with the habit, in the order they were added
@@ -735,6 +852,24 @@ class HabitFormViewModelTest {
     //endregion
 
     //region --- Helpers ---
+    // A new habit with a name and a time, on the second step
+    private fun onTheSecondStep(repository: FakeHabitsRepository = FakeHabitsRepository()): HabitFormViewModel {
+        val viewModel = viewModel(repository)
+        viewModel.updateName("Walk")
+        viewModel.onTimePickerConfirm(LocalTime.of(7, 0))
+        viewModel.onContinueClick()
+        return viewModel
+    }
+
+    private fun typeOwn(
+        viewModel: HabitFormViewModel,
+        question: HabitQuestion,
+        text: String,
+    ) {
+        viewModel.onWriteOwnClick(question)
+        viewModel.onOwnTextChange(text)
+    }
+
     private fun editViewModel(
         repository: FakeHabitsRepository,
         expectReady: Boolean = true,
@@ -804,7 +939,14 @@ class HabitFormViewModelTest {
         @Volatile
         var hangReads = false
 
+        @Volatile
+        private var writeGate: CompletableDeferred<Unit>? = null
+
+        // The next saves wait until the gate is completed
+        fun holdWrites(): CompletableDeferred<Unit> = CompletableDeferred<Unit>().also { writeGate = it }
+
         override suspend fun saveHabit(habit: Habit) {
+            writeGate?.await()
             if (failWrites) throw IllegalStateException("write failed")
             saved += habit
             rows.removeAll { it.id == habit.id }

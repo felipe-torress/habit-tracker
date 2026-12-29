@@ -1398,3 +1398,36 @@ entry that names the old one.
   - The details have the same dead "Cancel" in their dialog, and "Edit task" opens empty if the task cannot be loaded.
   - Errors of the database flows are not caught in the list and in the details. The debug log is active in every build.
 - **Also from the review:** L-81, the header under the status bar, is medium and goes to the requester in the pull request
+
+## L-100 · T-14 done: the last choice is kept, a selected option can be tapped, and a save does not leave the form stuck
+
+- **When:** 2026-12-29T14:25:13-03:00
+- **Type:** task done
+- **What happened:**
+  - L-90: an option tapped, or cleared, with the field of its question open now wins. The field closes, and the typed text
+    stays as the person's own option, not selected (S-35). A field open for another question stays open.
+  - L-91: the options use `Role.Checkbox`. In Compose 1.7.6, `AndroidComposeViewAccessibilityDelegateCompat` takes the tap away
+    only from a selected radio button or tab. The state ("selected" or "not selected") comes from `selected` for any role
+    but tab, so it is still said once, and the role is now "check box" (S-38). The colors keep `RadioButton`.
+  - L-92: while a save runs, the form does not change the draft, does not open a task and ignores the arrow and the back of
+    the phone (S-36). A task confirmed on a task screen that was already open is still kept, if the save fails (S-37).
+    `popBackStackIfCurrent` no longer drops the back of a covered screen: it pops when that screen is resumed again. This
+    also holds for the details and the task screen, which use the same function.
+  - A step at the end of `03-create-habit` types an answer, does not confirm it, taps a suggestion, saves and reads the
+    details.
+  - `ChoicesAccessibilityTest` has a new test that reads the `AccessibilityNodeInfo` of a selected option. It did not check
+    the old role, so nothing else changed there.
+- **Evidence:**
+  - Failed before the fix and pass now: `anOptionTappedWithTheFieldOpenIsWhatIsSaved`,
+    `anOptionTappedWithTheFieldOpenStaysWhenGoingBackOrOpeningAnotherField`, `anAnswerClearedWithItsFieldOpenStaysCleared`,
+    `noTaskOpensWhileASaveRuns`, `nothingInTheFormChangesTheDraftWhileASaveRuns` and
+    `aBackFromACoveredScreenPopsWhenItIsShownAgain`. For the last one the old rule was first moved, unchanged, into
+    `popWhenCurrent`. Three other new tests are guards and passed before too
+  - `uiautomator dump` on emulator-5580, with "Have coffee" selected: `clickable=false` before the fix, `clickable=true` after,
+    with `checkable=true` and `checked=true`
+  - On the committed code: `ktlintFormat` (no change) and `ktlintCheck testDebugUnitTest assembleDebug assembleDebugAndroidTest`
+    passed, 125 unit tests, 0 failures
+  - Flows on emulator-5580, seconds: `03-create-habit` 121, `03-discard` 43, `03-closed-by-the-system` 79, `03-everything-is-saved` 146, `03-edit-habit` 189, `03-delete-habit` 131, `03-tasks-from-details` 131; all passed, with an empty crash log. The last four passed on a second run. In the first run each failed at its first assertion, in 20 to 25 s: `clearState` removed the earlier task, Maestro started the app within the second Android gives that removal, and the system killed the new process (`Destroy timeout of remove-task` in the device log of each). In the second run the app was stopped, with a wait of 4 s, before each flow; no flow or code changed. A candidate for `memory-bank/emulator.md`, not edited
+  - Not run: the UI tests, the new one included, and the database tests (L-86). The other flows run in the validation. The
+    case of a save that ends under the task screen was not produced on a device
+- **Assumptions:** S-35 to S-38

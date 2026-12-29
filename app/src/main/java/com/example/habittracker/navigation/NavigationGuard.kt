@@ -1,6 +1,8 @@
 package com.example.habittracker.navigation
 
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.LifecycleOwner
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavController
 import androidx.navigation.NavOptions
@@ -30,12 +32,36 @@ fun NavController.navigateOnce(
 }
 
 /**
- * Pops the screen that asked, and only while it is still the one on top. A back that arrives after another
- * screen was already closed pops nothing, so it never closes two screens. A back is never dropped for a screen
- * that is not resumed: the event waits until the screen is shown again.
+ * Pops the screen that asked, and only while it is the one on top, so it never closes two screens. A back from
+ * a screen that another one covers, such as a save that ends under the task screen, waits until that screen is
+ * shown again. A screen that was already closed is never shown again, so its back pops nothing.
  */
 fun NavController.popBackStackIfCurrent(asking: NavBackStackEntry) {
-    if (isStillCurrent(currentBackStackEntry, asking)) popBackStack()
+    popWhenCurrent(asking.lifecycle, isCurrent = { isStillCurrent(currentBackStackEntry, asking) }, pop = { popBackStack() })
+}
+
+/** Runs [pop] now when [isCurrent], and otherwise the next time [screen] is resumed. */
+internal fun popWhenCurrent(
+    screen: Lifecycle,
+    isCurrent: () -> Boolean,
+    pop: () -> Unit,
+) {
+    if (isCurrent()) {
+        pop()
+        return
+    }
+    screen.addObserver(
+        object : LifecycleEventObserver {
+            override fun onStateChanged(
+                source: LifecycleOwner,
+                event: Lifecycle.Event,
+            ) {
+                if (event != Lifecycle.Event.ON_RESUME) return
+                screen.removeObserver(this)
+                if (isCurrent()) pop()
+            }
+        },
+    )
 }
 
 /** True when [asking] is the entry on top of the stack. Kept apart from NavController so the rule can be tested. */

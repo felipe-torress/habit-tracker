@@ -4,6 +4,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.ViewRootForTest
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -21,6 +22,7 @@ import com.example.habittracker.ui.theme.HabitTrackerTheme
 import com.example.habittracker.ui.utils.datetime.localeOf
 import com.example.habittracker.ui.utils.datetime.toFullName
 import com.example.habittracker.ui.utils.testTags.TestTagState
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import java.time.DayOfWeek
@@ -90,5 +92,22 @@ class ChoicesAccessibilityTest {
         }
         composeTestRule.onNodeWithText("Have coffee").assertIsSelected()
         composeTestRule.onNodeWithText("Wake up").assertIsNotSelected()
+    }
+
+    // C-7 through TalkBack: the selected suggestion can still be tapped, to clear it
+    @Test
+    fun aSelectedSuggestionCanBeTappedByAnAccessibilityService() {
+        composeTestRule.setContent {
+            HabitTrackerTheme {
+                OptionChip("Have coffee", true, {}, ColorUI.PURPLE, TestTagState("Test", index = "0"))
+            }
+        }
+        val node = composeTestRule.onNodeWithText("Have coffee").fetchSemanticsNode()
+        composeTestRule.runOnIdle {
+            val view = (node.root as ViewRootForTest).view
+            val info = view.accessibilityNodeProvider.createAccessibilityNodeInfo(node.id)!!
+            assertTrue(info.isClickable)
+            assertTrue(info.isChecked)
+        }
     }
 }

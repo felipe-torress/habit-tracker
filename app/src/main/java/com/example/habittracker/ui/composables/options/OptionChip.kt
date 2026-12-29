@@ -82,7 +82,8 @@ fun OptionChip(
                 selected = isSelected,
                 interactionSource = interactionSource,
                 indication = null,
-                role = Role.RadioButton,
+                // Not RadioButton: the accessibility services cannot tap a selected one, and a second tap clears it
+                role = Role.Checkbox,
                 onClick = onClick,
             )
             .heightIn(min = 48.dp),
