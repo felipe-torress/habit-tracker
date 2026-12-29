@@ -355,15 +355,17 @@ All of them are on one page of the Figma file, [03 · Create a habit](https://ww
 | 4c · Edit task | [111:3680](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=111-3680) | [112:3765](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=112-3765) |
 | 4d · Delete task, asking first | [111:3784](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=111-3784) | [112:3782](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=112-3782) |
 | 5a · Discard warning, for a new habit and for an edit | [111:3896](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=111-3896) | [112:3804](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=112-3804) |
-| 6a · Habit details, with tasks. Spec 04 replaces it later | [111:4002](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=111-4002) | [112:3844](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=112-3844) |
-| 6b · Habit details, no tasks | [111:4109](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=111-4109) | [112:3862](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=112-3862) |
-| 6c · Delete habit, asking first | [111:4206](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=111-4206) | [112:3878](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=112-3878) |
+| 6a · Habit details, with answers and tasks. Spec 04 replaces it later | [118:4702](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=118-4702) | [118:5203](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=118-5203) |
+| 6b · Habit details, no answers and no tasks | [118:4840](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=118-4840) | [118:5248](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=118-5248) |
+| 6c · Delete habit, asking first | [118:4936](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=118-4936) | [118:5284](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=118-5284) |
+| 6d · Habit details, answers and no tasks | [118:5083](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=118-5083) | [118:5338](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=118-5338) |
 | 7a · Edit habit, first step | [111:4322](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=111-4322) | [112:3901](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=112-3901) |
 | 7b · Edit habit, saved name too long | [111:4419](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=111-4419) | [112:3936](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=112-3936) |
 | 7c · Edit habit, second step | [111:4520](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=111-4520) | [112:3971](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=112-3971) |
 | 8a · Habits, 200% font | [111:4654](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=111-4654) | [112:4021](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=112-4021) |
 | 8b · New habit, 200% font | [111:4800](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=111-4800) | [112:4031](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=112-4031) |
 | 8c · Make it easier, 200% font | [111:4897](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=111-4897) | [112:4066](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=112-4066) |
+| 8d · Habit details, long name and 200% font | [119:7319](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=119-7319) | [119:7399](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=119-7399) |
 
 Frames taller than a phone show the whole content of a screen that scrolls. The main button stays
 fixed at the bottom of the phone. Home, Progress and Profile are still empty screens: they only
@@ -513,8 +515,22 @@ both languages always work.
 
 **Details**
 
-- The header keeps the wash of colors of today's design, with the color of the habit. Its deep color
-  goes behind all the text, and the header grows with a longer name or list of days.
+- The gradient behind the header is the one of today's design (10:869, and 66:2399 in dark), with
+  no change: 412 x 430 from the top of the screen, and it scrolls with the content. In dark, only
+  its last color changes, because it is `surface`. It never grows with the text.
+- Over it, in white and centered: the name (44), the time as the large number (52), and the days
+  below it (18, bold). There is no week, count or progress bar, because the app does not record
+  that yet.
+- A name that does not fit in one line goes to 32, in two lines. At 200%, the time stops at 57 and
+  the days at 24, so that the header does not reach the part where the gradient fades out (8d).
+- "Make it easier" has a row for each answer: "Night before", "After" and "2-minute version", with
+  the moon, the link and the bolt. Only the answers filled in show. With none, the section hides, and
+  "Tasks" takes its place (6b).
+- "Tasks" has the same rows, with a clock, and the time as the label. "Add task" is below them. With
+  no tasks, a line says so (6b, 6d).
+- The rows only show the answers. The pencil at the top edits them, with the rest of the habit. The
+  pencil of a task opens that task, and so does a tap anywhere on its row.
+- "Delete habit" is the last item of the content, and scrolls with it.
 
 **Touch, font and TalkBack**
 
@@ -561,8 +577,8 @@ The app shows both languages. The numbers are the ones of the frames in "Screens
 | `habits_add` | Add habit | Adicionar hábito | 1a, and TalkBack in 1b |
 | `habits_empty_title` | Start with one small habit | Comece com um hábito pequeno | 1a |
 | `habits_empty_description` | One simple action, such as a short walk. You can make it easier along the way. | Uma ação simples, como uma caminhada curta. Você pode deixar mais fácil ao longo do caminho. | 1a |
-| `habit_card_prep_label` | Night before | Na véspera | 1b |
-| `habit_card_trigger_label` | After | Depois de | 1b |
+| `habit_card_prep_label` | Night before | Na véspera | 1b, 6a |
+| `habit_card_trigger_label` | After | Depois de | 1b, 6a |
 | `habit_card_tasks (one)` | %d task | %d tarefa | 1b |
 | `habit_card_tasks (other)` | %d tasks | %d tarefas | 1b |
 | `days_every_day` | Every day | Todos os dias | 1b, 2d |
@@ -595,7 +611,7 @@ The app shows both languages. The numbers are the ones of the frames in "Screens
 
 | Key | English | Portuguese | Screen |
 | --- | --- | --- | --- |
-| `habit_easier_title` | Make it easier | Deixe mais fácil | 3a |
+| `habit_easier_title` | Make it easier | Deixe mais fácil | 3a, 6a |
 | `habit_easier_prep_question` | What can you set up the night before? | O que deixar pronto na véspera? | 3a |
 | `habit_easier_trigger_question` | After which moment? | Depois de qual momento? | 3a |
 | `habit_easier_hard_days_question` | What about hard days? | E nos dias difíceis? | 3a |
@@ -613,10 +629,11 @@ The app shows both languages. The numbers are the ones of the frames in "Screens
 
 ### Task and habit details
 
-The ones that start with `task_entry_`, `habit_details_` or `dialog_` are "Today".
+The ones that start with `task_entry_`, `habit_details_screen_` or `dialog_` are "Today".
 
 | Key | English | Portuguese | Screen |
 | --- | --- | --- | --- |
+| `habit_details_two_minute` | 2-minute version | Versão de 2 minutos | 6a |
 | `task_entry_screen_toolbar_title_add` | Add task | Adicionar tarefa | 4a |
 | `task_entry_screen_toolbar_title_edit` | Edit task | Editar tarefa | 4c |
 | `task_form_same_days` | It happens on the same days as the habit. | Acontece nos mesmos dias do hábito. | 4a |
@@ -626,7 +643,7 @@ The ones that start with `task_entry_`, `habit_details_` or `dialog_` are "Today
 | `task_entry_screen_delete_task_button_title` | Delete task | Excluir tarefa | 4c |
 | `task_delete_title` | Delete task? | Excluir tarefa? | 4d |
 | `task_entry_screen_delete_task_dialog_description` | This cannot be undone. | Esta ação não pode ser desfeita. | 4d |
-| `habit_details_tasks_empty` | No tasks yet. If small steps help, add the first one. | Nenhuma tarefa ainda. Se pequenos passos ajudarem, adicione a primeira. | 6b |
+| `habit_details_tasks_empty` | No tasks yet. If small steps help, add the first one. | Nenhuma tarefa ainda. Se pequenos passos ajudarem, adicione a primeira. | 6b, 6d |
 | `habit_details_screen_delete_button_title` | Delete habit | Excluir hábito | 6a |
 | `habit_details_screen_delete_habit_dialog_title` | Delete habit? | Excluir hábito? | 6c |
 | `habit_details_screen_delete_habit_dialog_description` | Its tasks are deleted too. This cannot be undone. | As tarefas dele também serão excluídas. Esta ação não pode ser desfeita. | 6c |

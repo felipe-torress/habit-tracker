@@ -181,3 +181,37 @@ entry that names the old one.
   the layout. The white check on the blue circle, in dark, has a contrast of 2.8:1, below the
   3:1 for icons. It comes from the current design.
 - **Evidence:** the links in "Screens" of `spec.md`
+
+## L-19 · The habit details were not accepted
+
+- **When:** 2026-12-29T00:00:23-03:00
+- **Type:** finding
+- **What happened:** the requester did not like the new habit details, and asked to rely heavily
+  on the current design, in "Screens" and "Screens · Dark": its gradient and its "Make it easier"
+  section. The current screens are 10:868 and 66:2398. This makes the details show the
+  preparation step, the trigger and the 2-minute version, which the approved spec did not have:
+  that part of the spec needs the approval of the requester, together with the design. The week
+  and the count of that screen stay out, because the app does not record what was done each day
+  yet (spec 04).
+- **Evidence:** in the chat
+
+## L-20 · Habit details reworked, waiting for approval
+
+- **When:** 2026-12-29T00:06:23-03:00
+- **Type:** finding
+- **What happened:** the details were rebuilt from the current design, and the sizes of the other
+  screens went back to the current ones. The design has 28 screens, each in light and dark. The
+  gradient of the ten new frames has the same properties as the original of its theme. The
+  requester still has to decide:
+  1. The design, with the texts in both languages.
+  2. A change of the approved spec. In "What changes", the details also show the preparation step,
+     the trigger and the 2-minute version. A new criterion, C-31: given "Walk" has a preparation
+     step and a trigger, and no 2-minute version, when I open its details, then I see the
+     preparation step and the trigger, and nothing about a 2-minute version.
+  3. The gradient of green and purple habits. Only blue is drawn. Suggested: the color of the
+     habit, with the colors of the Gradient guide.
+  4. The contrast of the time and the days over the gradient, in white: 2.35 to 2.81, below 3:1. It
+     is close to the current design (2.17 to 2.62). Suggested: accept it, as the gradient must not
+     change.
+  5. Whether `app_name` becomes "Todia". Suggested: yes.
+- **Evidence:** the links in "Screens" of `spec.md`
