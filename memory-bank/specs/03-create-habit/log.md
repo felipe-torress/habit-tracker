@@ -347,3 +347,14 @@ entry that names the old one.
   with 2.8:1 in dark, and that a phone with several languages uses the first one the app has. They are
   Q-21 to Q-24 of `spec.md`. Three smaller points wait for the approval of the plan.
 - **Evidence:** in the chat
+
+## L-34 · Fewer builds
+
+- **When:** 2026-12-29T00:33:45-03:00
+- **Type:** finding
+- **What happened:** the requester found that the plan had too many large tasks, as each one means a
+  build. The screens are now small, and are checked together when all of them are done. Only T-1 and T-4
+  are large, so there are three builds, and not nine. T-6, T-7 and T-9
+  can also run at the same time, and creating a habit is now T-8. For \`retro\`: \`task-size.md\` says that a rewritten screen is always large, which
+  led to this. The rule was not changed here. The plan still waits for the approval.
+- **Evidence:** in the chat, by voice

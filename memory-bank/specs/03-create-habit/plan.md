@@ -219,6 +219,7 @@ and `room-testing`, already in the project, now also on the emulator.
 | The conversion loses habits or tasks | It is T-1, tested with data from version 1, including links and strange cases |
 | Version 1 is exported after the change, and the test proves nothing | T-1 exports it before touching any table, and the test starts from that file |
 | The change is big for one pull request | Each task is one commit, and can be reviewed alone. See the note below |
+| Only the linter runs from T-5 to T-10, so an error in the code can appear only after T-11 | The database and the shared base are built before the screens start, and each screen is its own commit, which shows where an error came from |
 | The new font has another height, and texts are cut | T-2 checks each style, and every screen is recorded at 100% and 200% |
 | The white icons of the status bar disappear over the light screen | The details change them as the content scrolls, and images are taken before and after scrolling |
 | The conversion is right, but the app does not run it | A test opens a file of version 1 with the same code that opens the database in the app. In the validation, the new version is installed over the one of `develop`, with habits saved |
@@ -247,8 +248,8 @@ flowchart LR
   T4["T-4 · The shared components follow the new design"]
   T5["T-5 · Suggestions follow the name"]
   T6["T-6 · A task asks only for a name and a time"]
-  T7["T-7 · A habit is created in two steps"]
-  T8["T-8 · Habits shows the new cards"]
+  T7["T-7 · Habits shows the new cards"]
+  T8["T-8 · A habit is created in two steps"]
   T9["T-9 · The details show the plan of the habit"]
   T10["T-10 · The pencil edits the habit in the same form"]
   T11["T-11 · Nothing of the old screens is left"]
@@ -257,19 +258,26 @@ flowchart LR
   T3 --> T4
   T3 --> T5
   T4 --> T6
-  T5 --> T7
-  T6 --> T7
+  T4 --> T7
+  T5 --> T8
+  T6 --> T8
   T7 --> T8
-  T8 --> T9
+  T4 --> T9
+  T8 --> T10
   T9 --> T10
   T10 --> T11
 ```
+
+**Builds:** the app is built and the unit tests run three times: after T-1, after T-4, and after T-11,
+when every screen is done. Only the last one also opens the emulator, for the database, UI and Maestro
+tests. The other tasks run only the linter. The requester chose this over a build after each screen.
 
 ### T-1 · Habits have their own days and time, and saved ones are converted
 
 - **Does:** the export of version 1, version 2 with its migration, saving in one transaction, IDs of
   new tasks and the clock. The current screens get only what they need to keep working: the task form
-  loses its days, and the cards read the days of the habit.
+  loses its days, and the cards read the days of the habit. The data that the screens receive
+  already has every new field.
 - **Size:** large. Changes the database and converts saved data
 - **Criteria:** C-3, C-11, C-12, C-13, C-20, C-21, C-22, C-23
 - **Depends on:** nothing
@@ -281,7 +289,7 @@ flowchart LR
 ### T-2 · The app has the new font and a dark theme
 
 - **Does:** the tokens for both themes, the font, the opening screen and the icons of the status bar.
-- **Size:** large. Every screen uses the theme
+- **Size:** small. Built together with T-4, which comes two tasks later
 - **Criteria:** C-18, C-25, C-27
 - **Depends on:** T-1
 - **Touches:** `app/src/main/java/com/example/habittracker/ui`,
@@ -295,7 +303,7 @@ flowchart LR
 
 - **Does:** every text of "App texts" in both languages, the name Todia, the days of the week, and the
   label "Every day", "Weekdays", "Weekends" or the list. The old texts stay until T-11.
-- **Size:** large. Changes the texts of every screen, and how the app is built
+- **Size:** small. Built together with T-4, the next task
 - **Criteria:** C-29, C-30
 - **Depends on:** T-2
 - **Touches:** `app/src/main/res/values`, `app/src/main/res/values-pt`, `app/build.gradle.kts`,
@@ -307,7 +315,7 @@ flowchart LR
 - **Does:** buttons, "Add task", text field with counter and message, options, colors, days, time
   field and picker, rows with an icon, the message of a failed save, dialogs, icons from Figma, the
   events and the bar of tabs only on main screens.
-- **Size:** large. Shared components and navigation, used on every screen
+- **Size:** large. The base of every screen. This build also covers T-2 and T-3
 - **Criteria:** C-16, C-17, C-27
 - **Depends on:** T-3
 - **Touches:** `app/src/main/java/com/example/habittracker/ui/composables`,
@@ -329,43 +337,46 @@ flowchart LR
 
 - **Does:** the task screen from the details: adding, editing and deleting, and what appears when it
   fails.
-- **Size:** large. The whole screen is rewritten
+- **Size:** small. One of the screens, all checked together after T-11
 - **Criteria:** C-21, C-23, C-28
 - **Depends on:** T-4
 - **Touches:** `app/src/main/java/com/example/habittracker/ui/screens/habits/add/task`,
-  `app/src/main/java/com/example/habittracker/ui/screens/habits/model`,
+  `app/src/main/java/com/example/habittracker/ui/screens/habits/model/TaskEntryUIData.kt`,
   `app/src/main/java/com/example/habittracker/navigation`,
   `.maestro/03-tasks-from-details.yaml`
 
-### T-7 · A habit is created in two steps
+### T-7 · Habits shows the new cards
+
+- **Does:** the cards, the invitation when there are no habits, and the add button in the corner.
+- **Size:** small. One of the screens, all checked together after T-11
+- **Criteria:** C-1, C-14
+- **Depends on:** T-4
+- **Touches:** `app/src/main/java/com/example/habittracker/ui/screens/habits/list`,
+  `app/src/main/java/com/example/habittracker/ui/composables/cards`
+
+### T-8 · A habit is created in two steps
 
 - **Does:** the form, with "Your plan", tasks, discarding, saving, a failed save, and what survives the
   app being closed. The old screen and `TemporaryHabitRepository` are deleted.
-- **Size:** large. A whole new screen, with two steps
+- **Size:** small. One of the screens, all checked together after T-11
 - **Criteria:** C-1, C-2, C-3, C-4, C-5, C-6, C-7, C-8, C-9, C-10, C-11, C-19, C-20, C-24, C-26
-- **Depends on:** T-5, T-6
-- **Touches:** `app/src/main/java/com/example/habittracker/ui/screens/habits`,
+- **Depends on:** T-5, T-6, T-7
+- **Touches:** `app/src/main/java/com/example/habittracker/ui/screens/habits/form`,
+  `app/src/main/java/com/example/habittracker/ui/screens/habits/add`,
+  `app/src/main/java/com/example/habittracker/ui/screens/habits/model`,
+  `app/src/main/java/com/example/habittracker/ui/screens/habits/list/navigation`,
   `app/src/main/java/com/example/habittracker/navigation`,
   `data/src/main/java/com/example/data/repositories`, `data/src/main/java/com/example/data/di`,
   `.maestro/03-create-habit.yaml`, `.maestro/03-everything-is-saved.yaml`,
   `.maestro/03-discard.yaml`, `.maestro/03-closed-by-the-system.yaml`
 
-### T-8 · Habits shows the new cards
-
-- **Does:** the cards, the invitation when there are no habits, and the add button in the corner.
-- **Size:** large. The whole screen is rewritten
-- **Criteria:** C-1, C-14
-- **Depends on:** T-7
-- **Touches:** `app/src/main/java/com/example/habittracker/ui/screens/habits/list`,
-  `app/src/main/java/com/example/habittracker/ui/composables/cards`
-
 ### T-9 · The details show the plan of the habit
 
 - **Does:** the gradient of the three colors, the answers filled in, the tasks and deleting, with what
   appears when it fails. The pencil still opens the old dialog.
-- **Size:** large. The whole screen is rewritten
+- **Size:** small. One of the screens, all checked together after T-11
 - **Criteria:** C-15, C-31
-- **Depends on:** T-8
+- **Depends on:** T-4
 - **Touches:** `app/src/main/java/com/example/habittracker/ui/screens/habits/details`,
   `app/src/main/java/com/example/habittracker/ui/composables/topbar`,
   `.maestro/03-delete-habit.yaml`
@@ -376,7 +387,7 @@ flowchart LR
   the details. The dialog that renamed is deleted.
 - **Size:** small. The screens exist, and only how the form opens and saves changes
 - **Criteria:** C-3, C-9, C-12, C-22
-- **Depends on:** T-9
+- **Depends on:** T-8, T-9
 - **Touches:** `app/src/main/java/com/example/habittracker/ui/screens/habits`,
   `app/src/main/java/com/example/habittracker/ui/composables/dialogs`,
   `.maestro/03-edit-habit.yaml`
