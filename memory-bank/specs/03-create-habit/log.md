@@ -42,3 +42,12 @@ entry that names the old one.
 - **What happened:** the draft in Figma says the current form writes the typed name to the log.
   The new form must not. Confirmed by reading the code.
 - **Evidence:** `TaskEntryUIData.kt`, and draft 3 in Figma, "Build notes"
+
+## L-05 · Subtasks entered the scope
+
+- **When:** 2026-12-28T22:38:08-03:00
+- **Type:** finding
+- **What happened:** before approving the spec, the requester asked for optional subtasks in it.
+  This settles the doubt in L-03 about whether they are wanted. It can change the conversion of
+  saved habits (Q-2, C-13), so that has to be confirmed again.
+- **Evidence:** in the chat

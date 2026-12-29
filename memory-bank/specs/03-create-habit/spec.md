@@ -2,7 +2,7 @@
 
 **Design required:** yes. The empty Habits screen, the "Write your own" field, clearing a
 time, the discard warning, the edit version of the form, a card with nothing below its title,
-and the details screen without tasks are not in Figma. "Your plan" and the cards also change.
+subtasks, and the details screen without tasks are not in Figma. "Your plan" and the cards also change.
 
 ## Why
 
@@ -17,6 +17,7 @@ such as "Walk", created in seconds, with optional help to make it easier to keep
   (optional).
 - Only the name is required.
 - The person can add a daily goal, a preparation step, a trigger and a 2-minute version.
+- A habit can have subtasks. They are optional. Their details are still being refined.
 - The same form, already filled in, edits a habit. It opens from the pencil on the details
   screen, and replaces the dialog that only changed the name.
 - Habits already saved are converted: each task becomes a habit with the task's name, days and
@@ -225,6 +226,7 @@ And the form still has everything I filled in
 | New habit: nothing filled in, no time, and clearing a time | To be designed |
 | "Write your own": the open field | To be designed |
 | "Your plan" as lines | To be designed. It replaces the sentence in 33:957 |
+| Subtasks | To be designed |
 | Discard warning | To be designed |
 | The form when editing | To be designed |
 | The form when saving fails | To be designed |
@@ -326,7 +328,6 @@ screens to be designed enter with the design approval.
   exist before Home (05) can check habits off.
 - Dark theme: spec 04. The switch to choose it comes with Profile, which is built last.
 - The app in English: a spec of its own.
-- Subtasks inside a habit. They have no spec yet.
 - A deadline, such as "by 18:00". Every time means "at".
 - The light that spreads when a card is tapped: spec 05, which builds that effect.
 - The new details screen, with week and history: spec 04.
@@ -369,3 +370,8 @@ screens to be designed enter with the design approval.
 
 - **Answer:** It becomes a habit for every day, with no time.
 - **Answered by:** agent, from the draft of this spec in Figma
+
+### Q-8 · Can a habit have subtasks?
+
+- **Answer:** Yes, in this spec, and they are optional.
+- **Answered by:** requester

@@ -3,10 +3,10 @@
   "branch": "feature/03-create-habit",
   "target_branch": "develop",
   "pull_request": null,
-  "updated_at": "2026-12-28T22:37:17-03:00",
+  "updated_at": "2026-12-28T22:38:08-03:00",
   "design_required": true,
   "phase": "refine",
-  "status": "waiting_approval",
+  "status": "in_progress",
   "approvals": {
     "spec": null,
     "design": null,
@@ -16,5 +16,5 @@
   "tasks": {},
   "last_check": null,
   "blocker": null,
-  "next_step": "The requester approves the spec. Then the missing screens are designed"
+  "next_step": "Finish refining subtasks with the requester, one question at a time: what a subtask holds, whether a saved group still becomes separate habits (Q-2), how subtasks relate to completing the habit, and where they are added. Then write their criteria and ask for the approval"
 }
