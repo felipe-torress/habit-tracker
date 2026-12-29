@@ -360,6 +360,8 @@ All of them are on one page of the Figma file, [03 · Create a habit](https://ww
 | 6b · Habit details, no answers and no tasks | [118:4840](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=118-4840) | [118:5248](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=118-5248) |
 | 6c · Delete habit, asking first | [118:4936](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=118-4936) | [118:5284](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=118-5284) |
 | 6d · Habit details, answers and no tasks | [118:5083](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=118-5083) | [118:5338](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=118-5338) |
+| 6e · Habit details, green | [123:5006](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=123-5006) | [123:5125](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=123-5125) |
+| 6f · Habit details, purple | [123:5171](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=123-5171) | [123:5290](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=123-5290) |
 | 7a · Edit habit, first step | [111:4322](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=111-4322) | [112:3901](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=112-3901) |
 | 7b · Edit habit, saved name too long | [111:4419](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=111-4419) | [112:3936](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=112-3936) |
 | 7c · Edit habit, second step | [111:4520](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=111-4520) | [112:3971](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=112-3971) |
@@ -519,9 +521,25 @@ both languages always work.
 
 **Details**
 
-- The gradient behind the header is the one of today's design (10:869, and 66:2399 in dark), with
-  no change: 412 x 430 from the top of the screen, and it scrolls with the content. In dark, only
-  its last color changes, because it is `surface`. It never grows with the text.
+- The gradient behind the header has the color of the habit (6a, 6e, 6f). Blue is the one of today's
+  design (10:869, and 66:2399 in dark), with no change. Green and purple are the same gradient with
+  the colors of the "Gradient guide" page. It is 412 x 430 from the top of the screen, scrolls with
+  the content, and never grows with the text.
+- It is radial, with the center above the screen, in the middle (206, -65), and a radius of 474 across and
+  495 down. The stops are in the same places for the three colors, and all of them are opaque:
+
+  | Stop | Blue | Green | Purple |
+  | --- | --- | --- | --- |
+  | 0% | `#1457C8` | `#007F78` | `#6C0A8C` |
+  | 30% | `#2E8BFF` | `#00A991` | `#A100A9` |
+  | 55% | `#6F96FF` | `#35C6C4` | `#D63FB4` |
+  | 78% | `#B3A7FF` | `#7FDBFF` | `#FF8CC8` |
+  | 100%, light | `#FAFCFF` | `#FAFCFF` | `#FAFCFF` |
+  | 100%, dark | `#111315` | `#111315` | `#111315` |
+
+  The last stop is `surface`, and is the only one that changes with the theme.
+- The icons and labels of the rows, and "Add task", also take the color of the habit: the pairs are in
+  "Colors".
 - Over it, in white and centered: the name (44), the time as the large number (52), and the days
   below it (18, bold). There is no week, count or progress bar, because the app does not record
   that yet.
@@ -557,11 +575,12 @@ both languages always work.
 
 `error` changes in light, from `#F00024`, which does not reach a contrast of 4.5:1 for text.
 
-"Add task" uses colors that already exist, one pair for each habit:
+"Add task", and the icons and labels of the rows in the details, use colors that already exist, one
+pair for each habit:
 
 | Figma | Light | Dark | Use |
 | --- | --- | --- | --- |
-| `Habit/blue container`, `Habit/on blue` | `#B3DDFF`, `#0B4F8A` | `#0B4F8A`, `#B3DDFF` | Button, and its text and icon |
+| `Habit/blue container`, `Habit/on blue` | `#B3DDFF`, `#0B4F8A` | `#0B4F8A`, `#B3DDFF` | Button or circle of the icon, and what is over it. The label of a row uses the second one |
 | `Habit/green container`, `Habit/on green` | `#A3EEDF`, `#00574B` | `#00574B`, `#8FE8D5` | The same |
 | `Habit/purple container`, `Habit/on purple` | `#F4BDF8`, `#720078` | `#6A0070`, `#F4BDF8` | The same |
 

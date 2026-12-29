@@ -244,3 +244,25 @@ entry that names the old one.
   This settles point 5 of L-20. It changes `app_name`, and no name in the code. Points 1 to 4
   are still open.
 - **Evidence:** in the chat
+
+## L-24 · Green and purple have their own gradients
+
+- **When:** 2026-12-29T00:09:41-03:00
+- **Type:** finding
+- **What happened:** the requester decided that the details of a green or purple habit use a
+  gradient of its own color, and asked to add them to the designs. This settles point 3 of L-20.
+  Points 1, 2 and 4 are still open.
+- **Evidence:** in the chat
+
+## L-25 · Green and purple details drawn, green is hard to read
+
+- **When:** 2026-12-29T00:11:48-03:00
+- **Type:** finding
+- **What happened:** the details exist in green (6e) and purple (6f), in light and dark. The design
+  has 30 screens. The gradients have the same shape and stops as the blue one, with the colors of
+  the Gradient guide. White over purple is easier to read than over blue. White over green is
+  harder: 2.16 to 2.67 for the name, 1.85 to 2.10 for the time and 1.73 to 1.82 for the days, where
+  3:1 is the target. This adds to point 4 of L-20. Suggested: near-black text and icons in the
+  header of green habits, which gives at least 5.2:1, with the gradient unchanged, and white in
+  blue and purple.
+- **Evidence:** the links in "Screens" of `spec.md`
