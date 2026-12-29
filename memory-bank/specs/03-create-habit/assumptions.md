@@ -320,3 +320,47 @@ request. Doubts with a high impact are not here: they stop the work.
 - **Affects:** `HabitTrackerColors.kt`, `HabitTrackerTokens.kt`
 - **To undo:** add the four constants back, and add `containerStrong` to `HabitColorTokens` and to both palettes with the old values
 - **Answer:** none yet
+
+## S-30 · Enter from a physical keyboard acts when the key is released
+
+- **Status:** waiting
+- **When:** 2026-12-29T06:43:58-03:00
+- **Question:** Should Enter end the typing on the release of the key?
+- **Why this answer:** On the press, the focus went to the back arrow and the release pressed it (L-74). L-79 is open and may change this.
+- **Other option:** act on the press and stop the arrow from taking the focus
+- **Affects:** T-13, `TextField.kt`
+- **To undo:** remove `onPreviewKeyEvent` from the field
+- **Answer:** none yet
+
+## S-31 · Each option chip has 6 dp above and below
+
+- **Status:** waiting
+- **When:** 2026-12-29T06:43:58-03:00
+- **Question:** Frame 8c shows the rows apart at 200%. How much?
+- **Why this answer:** It leaves the 100% look as it was, 36 + 12 = 48 dp, and keeps the rows apart when the chips grow.
+- **Other option:** a larger gap between the rows of the group
+- **Affects:** T-13, `OptionChip.kt`
+- **To undo:** remove the padding
+- **Answer:** none yet
+
+## S-32 · The long name of `03-every-screen` is another one
+
+- **Status:** waiting
+- **When:** 2026-12-29T06:43:58-03:00
+- **Question:** Which 40-character name can the flow type?
+- **Why this answer:** The keyboard app corrected a word of the name in S-28. The new one is "Go for a walk around the lake after work".
+- **Other option:** turn off the correction on the emulator
+- **Affects:** T-13, `.maestro/03-every-screen.yaml`
+- **To undo:** put the old name back
+- **Answer:** none yet
+
+## S-33 · The English walk accepts the texts of Material and deletes its habit
+
+- **Status:** waiting
+- **When:** 2026-12-29T06:43:58-03:00
+- **Question:** Are the texts of the time picker, which come from Material, English texts of the app for C-30? Should the test confirm the deletion?
+- **Why this answer:** They are on a screen of the app and Android translates them. The habit left behind made a later test find two habits.
+- **Other option:** check only the texts of the app; clear the data between tests
+- **Affects:** T-13, `EnglishScreensTest.kt`
+- **To undo:** revert those lines
+- **Answer:** none yet

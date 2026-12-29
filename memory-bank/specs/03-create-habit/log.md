@@ -1134,3 +1134,50 @@ entry that names the old one.
 - **What cost the most:** repeating flows and classes after test-side mistakes (`EnglishScreensTest`, `selected` against
   `checked`, scrolling at 200%), and preparing by hand the old version's data and the languages of the phone.
 - **For the retro:** a script that prepares those two, and running each class when its task ends.
+
+## L-79 · Enter from a physical keyboard sometimes does nothing in "Write your own"
+
+- **When:** 2026-12-29T06:43:58-03:00
+- **Type:** problem
+- **What happened:** after the fix of L-74, the same check failed twice on the final code. The field stays open with the typed
+  text. In the flow it was still open many seconds later, so it is not only a late check.
+- **Evidence:** `EnterKeyTest.enterInTheOwnAnswerOnlySelectsIt` failed in one full run of the UI tests, at `1e7fc82`, before the
+  test waited for the release of the key; it passed in the runs after. `03-delete-habit` failed at `c0d6b24`: "Dinner" stays in
+  the field after `pressKey: Enter`, and "Save habit" never shows. The same flow had passed earlier in T-13. No crash.
+- **Not proven:** the cause. Two hypotheses: the keyboard app keeps the key to itself (it is still composing the word), or the
+  field gets the press and not the release, and the fix of L-74 acts only on the release.
+- **Could have been caught by:** repeating the flows with own answers several times when L-74 was fixed
+
+## L-80 · T-13 stopped: the same check failed twice after a fix
+
+- **When:** 2026-12-29T06:43:58-03:00
+- **Type:** blocked
+- **What happened:** stopped on L-79, with no further change to the app. Tried: the fix of L-74 in `TextField.kt`, then a test
+  that waits for the release of the key.
+- **Missing decision:** whether to go on with the fix of Enter. Suggestion: log the key events of the field, repeat
+  `03-delete-habit` until it fails, and see which event arrives. If only the press arrives, act on the press and keep the focus
+  from moving to the arrow.
+- **Results:** `ktlintCheck`, 115 unit tests (0 failures), `assembleDebug`, `assembleDebugAndroidTest`: passed. 20 database
+  tests: passed. UI tests: 70 of 71 in the last full run, at `e7fdf88`; the one that failed, in `ThemeChangeTest`, scrolled while
+  the keyboard came up, and its class passed twice after the test was changed, at `c0d6b24`. No full run after that change.
+- **Flows at `c0d6b24`:** passed `03-create-habit` (115 s), `03-discard` (46 s), `03-closed-by-the-system` (82 s),
+  `03-everything-is-saved` (132 s), `03-edit-habit` (172 s), `03-tasks-from-details` (126 s), `03-opening` light (16 s) and dark
+  (17 s). Failed `03-delete-habit` (135 s).
+- **Flows run before it, after the app's last change, not repeated:** `03-update-from-version-1` and `03-app-language` in
+  English, Portuguese and Spanish (the only language of the phone; with Portuguese second in the list, Android shows Portuguese).
+- **Not run on the final code:** `03-every-screen`. Its four runs passed before the fix of L-77, so no image shows that fix.
+- **Time:** all checks and tests in one Gradle run, about 5 minutes; all UI tests, about 3.5 minutes; `ThemeChangeTest` with
+  `--rerun-tasks`, 2 minutes. What cost the most: repeating runs after tests that depend on timing or on data left by another
+  test, and the flows one after the other, about 14 minutes without `03-every-screen`.
+- **Also learned:** `android layout` leaves a helper running that can keep the UI tests from connecting. One full run lost five
+  tests to this; they passed after `am force-stop com.android.cli.interact.instrumentation`.
+
+## L-81 · The header of the details passes under the status bar when scrolled a little
+
+- **When:** 2026-12-29T06:43:58-03:00
+- **Type:** problem
+- **What happened:** at 200%, with the details scrolled a little, the time and the days go behind the clock and the icons of the
+  status bar, and the white icons sit on the pale end of the gradient. The bar gets a background only after the gradient no
+  longer reaches it. Not changed: it would change a screen.
+- **Evidence:** the last image of the details of `03-every-screen` at 200%
+- **Could have been caught by:** a frame or a criterion for the scrolled state of the details

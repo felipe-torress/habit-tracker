@@ -3,10 +3,10 @@
   "branch": "feature/03-create-habit",
   "target_branch": "develop",
   "pull_request": null,
-  "updated_at": "2026-12-29T06:02:47-03:00",
+  "updated_at": "2026-12-29T06:43:58-03:00",
   "design_required": true,
   "phase": "implement",
-  "status": "in_progress",
+  "status": "blocked",
   "approvals": {
     "spec": "2026-12-28T23:24:29-03:00",
     "design": "2026-12-29T00:16:45-03:00",
@@ -29,10 +29,10 @@
     "T-13": "in_progress"
   },
   "last_check": {
-    "when": "2026-12-29T06:01:16-03:00",
-    "command": "sh gradlew ktlintCheck testDebugUnitTest assembleDebug assembleDebugAndroidTest",
-    "result": "passed"
+    "when": "2026-12-29T06:43:58-03:00",
+    "command": "gradle checks and all tests, then the 03 flows except every-screen",
+    "result": "failed: 03-delete-habit (L-79). Details in L-80"
   },
-  "blocker": null,
-  "next_step": "Finish T-13: run all UI tests in one run and the flows again on the final code (see L-78). Then bring in develop and the independent review"
+  "blocker": "L-79: Enter from a physical keyboard sometimes does nothing in 'Write your own'. The same check failed twice after a fix.",
+  "next_step": "Decide how to go on with L-79 (see L-80). Then run 03-delete-habit, 03-every-screen in its four runs and all UI tests in one run, close T-13, bring in develop and the independent review. Assumptions to confirm in the pull request: S-1 to S-8, S-10 to S-17 and S-20 to S-33"
 }
