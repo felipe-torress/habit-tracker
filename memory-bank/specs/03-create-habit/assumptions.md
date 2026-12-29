@@ -198,7 +198,7 @@ request. Doubts with a high impact are not here: they stop the work.
 ## S-17 · A text typed for one question is confirmed when another question opens
 
 - **Status:** waiting
-- **When:** {now}
+- **When:** 2026-12-29T02:09:32-03:00
 - **Question:** the spec says a typed text becomes the answer when the person saves or goes back a step. Does it also
   become the answer when "Write your own" opens for another question?
 - **Why this answer:** otherwise the text is lost without a sign, which is what the review reports. The text is confirmed
@@ -206,28 +206,4 @@ request. Doubts with a high impact are not here: they stop the work.
 - **Other option:** keep the text and ask the person again, or discard it
 - **Affects:** `HabitFormViewModel.onWriteOwnClick`
 - **To undo:** drop the confirmation and keep the field open for one question only
-- **Answer:** none yet
-
-## S-18 · The keyboard reaches the content through the insets, not a window resize
-
-- **Status:** waiting
-- **When:** {now}
-- **Question:** the manifest sets `adjustResize`, and the activity calls `enableEdgeToEdge`. Which one moves the content above the keyboard?
-- **Why this answer:** with edge-to-edge the window does not resize. The Scaffold padding carries the IME inset, and the steps
-  hide the button while the keyboard is open. The manifest is not changed.
-- **Other option:** change the manifest or the activity; not done, because the plan does not say so
-- **Affects:** `HabitFormScreen.kt`, `MainActivity.kt`, `AndroidManifest.xml`
-- **To undo:** `imePadding` on each step, and a resize mode in the manifest
-- **Answer:** none yet. To check on the emulator after T-11
-
-## S-19 · The plan card uses the habit's container, not its surface
-
-- **Status:** waiting
-- **When:** {now}
-- **Question:** the review asks for the `surface` token. The frame 3d has #B3DDFF, which is `container` (vividBlue100) at full
-  opacity; `surface` is #E6F4FF.
-- **Why this answer:** the frame is the design; the measure says `container`.
-- **Other option:** `surface`, as the review wrote it
-- **Affects:** `MakeItEasierStep.kt`, the `YourPlan` background
-- **To undo:** use `color.tokens.surface`
 - **Answer:** none yet

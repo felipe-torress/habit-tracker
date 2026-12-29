@@ -779,9 +779,9 @@ entry that names the old one.
   task; joining each task as soon as it is ready; the measures of the frames written in the plan
 - **Could have been caught by:** the size of each task in the plan
 
-## L-63 · task done: T-8 follow-up of the review (L-60), the form in two steps
+## L-63 · T-8 follow-up of the review (L-60), the form in two steps
 
-- **When:** 2026-12-29T02:09:32-0300
+- **When:** 2026-12-29T02:09:32-03:00
 - **Type:** task done
 - **What happened:** the items of the review are done, in the code and the tests, not on an emulator.
   1. Back: the form, the task and the details pop only the screen that asked, and only while it is the current one
@@ -837,3 +837,22 @@ entry that names the old one.
   the database test in `data`) and the four Maestro flows: they run after T-11, on the emulator. The tags of the text
   fields (`NewHabitNameTextField`) follow the field rule, which the tests have not checked on a device.
 - **Could have been caught by:** the tests above on the emulator, after T-11
+
+## L-64 · The second version of T-8 still lets the keyboard cover the field, and some of its tests cannot pass
+
+- **When:** 2026-12-29T02:11:04-03:00
+- **Type:** problem
+- **What happened:** the full check passes, and reading commit `8d26b4b` shows what it does not catch:
+  - the keyboard: the padding of the `Scaffold` has only the bars of the system, and not the keyboard. With `imePadding`
+    removed, the keyboard covers the field in use on both steps. S-18 said the opposite, and was removed
+  - a suggestion already selected disappears from the options when the name changes. The plan says that the options are the
+    suggestions, the selected answer and the written one. The UI test of C-5 expects the wrong behavior
+  - "Your plan" uses the wrong color. The pixels of frames 3d and 3e are `#E6F4FF`, the `surface` of the habit. The value
+    `#B3DDFF` is of the button "Add task", above it. S-19 was removed
+  - the test of C-26 keeps the draft outside the theme, so it cannot fail. The plan asks for the real theme of the phone
+  - some UI tests scroll to buttons that are outside the part that scrolls, or look for texts that the sample data does not
+    have, so they would fail on the emulator. The flow of C-3 chooses the color and the days on the second step
+- **Decision:** it is the second time that the keyboard is wrong after a fix, so the rest of T-8 goes once to a stronger model
+- **Evidence:** `Scaffold.kt` and `SystemBarsDefaultInsets.android.kt` of material3 1.3.1, where `contentWindowInsets` is
+  `systemBars`; the pixels of the frames; the code. The full check run again: passed, 91 unit tests, 0 failures
+- **Could have been caught by:** running the UI tests of the task on an emulator, which the plan leaves for after T-11
