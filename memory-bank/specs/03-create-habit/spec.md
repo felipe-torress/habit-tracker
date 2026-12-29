@@ -34,6 +34,7 @@ such as "Walk", created in seconds, with optional help to make it easier to keep
 - The details screen shows the days and time, and the tasks, which can be added, edited and
   deleted there as today. Deleting the habit stays there too.
 - The app's font becomes Plus Jakarta Sans on every screen.
+- The name under the app's icon becomes "Todia". Names in the code do not change.
 - The whole app is in English and Portuguese. It follows the phone: Portuguese on a phone in
   Portuguese, and English on any other.
 - The whole app gets a dark theme. It follows the phone's setting. Until Profile is built, there
@@ -665,6 +666,7 @@ The ones that start with `task_entry_`, `habit_details_screen_` or `dialog_` are
 
 | Key | English | Portuguese | Screen |
 | --- | --- | --- | --- |
+| `app_name` | Todia | Todia | Under the app's icon. Today it is "Habit Tracker" |
 | `home_tab_title` | Home | Início | 1a |
 | `habits_tab_title` | Habits | Hábitos | 1a, title and tab |
 | `progress_tab_title` | Progress | Progresso | 1a |

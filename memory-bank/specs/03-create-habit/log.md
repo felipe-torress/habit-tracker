@@ -235,3 +235,12 @@ entry that names the old one.
   its text is 5.88:1. The gradient of the details is still identical to the original. The design
   waits for the approval, with the points of L-20.
 - **Evidence:** the links in "Screens" of `spec.md`
+
+## L-23 · The app's name is Todia
+
+- **When:** 2026-12-29T00:08:56-03:00
+- **Type:** finding
+- **What happened:** the requester decided that the name of the app is "Todia", in both languages.
+  This settles point 5 of L-20. It changes `app_name`, and no name in the code. Points 1 to 4
+  are still open.
+- **Evidence:** in the chat
