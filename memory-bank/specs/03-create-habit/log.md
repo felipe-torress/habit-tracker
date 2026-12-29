@@ -327,3 +327,23 @@ entry that names the old one.
   the migration inside the app, and any code of the plan. The fix that was not committed, from L-02,
   was read and is written again in T-1.
 - **Evidence:** `plan.md`, `criteria.json`
+
+## L-32 · The tests of the plan were checked, and fixed
+
+- **When:** 2026-12-29T00:30:12-03:00
+- **Type:** finding
+- **What happened:** `qa-tester` found that some tests would pass with the criterion broken. The most
+  serious: no test proved that the app runs the conversion, C-13 used one blue habit at a time, and
+  leaving after the system closed the app was not tested. Many rules of "States and details" had no
+  test. The section of tests was written again. It was not checked a second time.
+- **Evidence:** `plan.md`, "How each criterion is tested"
+
+## L-33 · Four more points of the spec, answered
+
+- **When:** 2026-12-29T00:30:12-03:00
+- **Type:** finding
+- **What happened:** the requester decided that text not confirmed in "Write your own" becomes the
+  answer, that the task screen asks before discarding, that the check on the selected blue color stays
+  with 2.8:1 in dark, and that a phone with several languages uses the first one the app has. They are
+  Q-21 to Q-24 of `spec.md`. Three smaller points wait for the approval of the plan.
+- **Evidence:** in the chat

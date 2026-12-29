@@ -36,7 +36,8 @@ such as "Walk", created in seconds, with optional help to make it easier to keep
 - The app's font becomes Plus Jakarta Sans on every screen.
 - The name under the app's icon becomes "Todia". Names in the code do not change.
 - The whole app is in English and Portuguese. It follows the phone: Portuguese on a phone in
-  Portuguese, and English on any other.
+  Portuguese, and English on any other. With more than one language on the phone, Android uses the
+  first one of them that the app has.
 - The whole app gets a dark theme. It follows the phone's setting. Until Profile is built, there
   is no switch in the app.
 
@@ -514,6 +515,8 @@ both languages always work.
   button and the key of the keyboard both confirm. The answer becomes a selected option.
 - Tapping "Write your own" again opens the field with that text, to change it. Confirming an empty
   field changes nothing.
+- Text typed there and not confirmed becomes the answer when the person taps "Save habit" or goes back a
+  step.
 - The person has one answer of their own for each question. If they clear it, it stays as an option
   until they leave the form.
 - "Your plan" has the name and the goal, and then "Night before", "After", "At" and "On hard days",
@@ -528,6 +531,8 @@ both languages always work.
 - The same screen adds and edits. Editing also has "Delete task", which asks first, as today.
 - The name has up to 40 characters, as the name of a habit. A longer one already saved is kept.
 - Tapping a task opens it. The whole row is the touch area.
+- Leaving with something typed or changed shows the same discard warning as the form (5a). With no
+  change, it leaves at once.
 
 **Details**
 
@@ -583,6 +588,9 @@ both languages always work.
 | `Action/On Disabled Container` | `onDisabledContainer` | `#686868` | `#8C929A` | Its text |
 | `Fixed/Error` | new | `#DA0021` | `#DA0021` | Background of the message of a failed save. The text, the icon and the outline on it are white (`Fixed/White`) |
 | `Schemes/Scrim` | new | `#000000` | `#000000` | Behind dialogs, at 40% |
+
+Two contrasts below the target are accepted: the white text and icons over the gradient of the details,
+and the white check over the selected blue color in dark, with 2.8:1.
 
 `error` changes in light, from `#F00024`, which does not reach a contrast of 4.5:1 for text.
 
@@ -911,4 +919,25 @@ These leave with the screens they belonged to: every `add_habit_screen_*`, every
 
 - **Answer:** Everything changes at once. Android turns off every animation with that setting, so an
   earlier answer, a fade of 150 ms, no longer applies.
+- **Answered by:** requester, accepting the agent's suggestion
+
+### Q-21 · What happens to an answer typed in "Write your own" and not confirmed?
+
+- **Answer:** It becomes the answer when the person saves or goes back a step.
+- **Answered by:** requester, accepting the agent's suggestion
+
+### Q-22 · Does the task screen ask before discarding what was typed?
+
+- **Answer:** Yes, with the same warning as the form.
+- **Answered by:** requester
+
+### Q-23 · Is the contrast of the check on the selected blue color accepted in dark?
+
+- **Answer:** Yes, 2.8:1, as it comes from the current design.
+- **Answered by:** requester, accepting the agent's suggestion
+
+### Q-24 · Which language shows on a phone with more than one?
+
+- **Answer:** The first one on the phone that the app has. A phone in Spanish, with Portuguese second,
+  shows Portuguese. With neither, English, as in Q-18.
 - **Answered by:** requester, accepting the agent's suggestion

@@ -3,10 +3,10 @@
   "branch": "feature/03-create-habit",
   "target_branch": "develop",
   "pull_request": null,
-  "updated_at": "2026-12-29T00:25:35-03:00",
+  "updated_at": "2026-12-29T00:30:12-03:00",
   "design_required": true,
   "phase": "plan",
-  "status": "in_progress",
+  "status": "waiting_approval",
   "approvals": {
     "spec": "2026-12-28T23:24:29-03:00",
     "design": "2026-12-29T00:16:45-03:00",
@@ -28,5 +28,5 @@
   },
   "last_check": null,
   "blocker": null,
-  "next_step": "Have qa-tester check the tests of plan.md, fix what it finds, and ask the requester to approve the plan. No app code before that"
+  "next_step": "The requester approves plan.md, with its three points of \"To confirm with the approval\". Then record the approval, write the three points in spec.md, and start T-1 in a new session. No app code before that"
 }

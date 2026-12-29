@@ -18,7 +18,8 @@
       "title": "\"Continue\" waits for a name and a time",
       "human_review_required": false,
       "tests": [
-        { "type": "unit", "file": "HabitFormViewModelTest.kt" }
+        { "type": "unit", "file": "HabitFormViewModelTest.kt" },
+        { "type": "ui", "file": "NewHabitStepTest.kt" }
       ],
       "result": "pending",
       "evidence": null,
@@ -52,7 +53,8 @@
       "title": "Suggestions follow the name",
       "human_review_required": false,
       "tests": [
-        { "type": "unit", "file": "HabitSuggestionsTest.kt" }
+        { "type": "unit", "file": "HabitSuggestionsTest.kt" },
+        { "type": "ui", "file": "MakeItEasierStepTest.kt" }
       ],
       "result": "pending",
       "evidence": null,
@@ -148,7 +150,9 @@
       "title": "Habits from the version before keep their tasks and get days and a time",
       "human_review_required": false,
       "tests": [
-        { "type": "database", "file": "Migration1To2Test.kt" }
+        { "type": "database", "file": "Migration1To2Test.kt" },
+        { "type": "database", "file": "DatabaseUpgradeTest.kt" },
+        { "type": "maestro", "file": "03-update-from-version-1.yaml", "records": "images" }
       ],
       "result": "pending",
       "evidence": null,
@@ -159,7 +163,8 @@
       "title": "Cards show the preparation step, or the trigger",
       "human_review_required": false,
       "tests": [
-        { "type": "ui", "file": "HabitCardTest.kt" }
+        { "type": "ui", "file": "HabitCardTest.kt" },
+        { "type": "maestro", "file": "03-everything-is-saved.yaml" }
       ],
       "result": "pending",
       "evidence": null,
@@ -289,7 +294,7 @@
       "human_review_required": false,
       "tests": [
         { "type": "ui", "file": "ThemeTest.kt" },
-        { "type": "maestro", "file": "03-every-screen.yaml", "records": "images" }
+        { "type": "maestro", "file": "03-opening.yaml", "records": "video" }
       ],
       "result": "pending",
       "evidence": null,
@@ -335,7 +340,8 @@
       "title": "The app follows the phone's language",
       "human_review_required": false,
       "tests": [
-        { "type": "ui", "file": "AppLanguageTest.kt" }
+        { "type": "ui", "file": "AppLanguageTest.kt" },
+        { "type": "maestro", "file": "03-app-language.yaml", "records": "images" }
       ],
       "result": "pending",
       "evidence": null,
@@ -346,8 +352,9 @@
       "title": "No screen mixes the two languages",
       "human_review_required": false,
       "tests": [
-        { "type": "unit", "file": "AppTextsTest.kt" },
-        { "type": "unit", "file": "DaysTextTest.kt" },
+        { "type": "ui", "file": "AppTextsTest.kt" },
+        { "type": "ui", "file": "DaysTextTest.kt" },
+        { "type": "ui", "file": "EnglishScreensTest.kt" },
         { "type": "maestro", "file": "03-every-screen.yaml", "records": "images" }
       ],
       "result": "pending",
@@ -359,7 +366,8 @@
       "title": "The details show only the answers filled in",
       "human_review_required": false,
       "tests": [
-        { "type": "ui", "file": "HabitDetailsScreenTest.kt" }
+        { "type": "ui", "file": "HabitDetailsScreenTest.kt" },
+        { "type": "maestro", "file": "03-everything-is-saved.yaml" }
       ],
       "result": "pending",
       "evidence": null,
