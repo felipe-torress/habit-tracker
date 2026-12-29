@@ -39,6 +39,7 @@ import com.example.habittracker.ui.theme.HabitColorTokens
 import com.example.habittracker.ui.theme.HabitTrackerTokens
 import com.example.habittracker.ui.theme.HabitTrackerTypography
 import com.example.habittracker.ui.utils.compose.rememberInteractionsSource
+import com.example.habittracker.ui.utils.datetime.appLocale
 import com.example.habittracker.ui.utils.datetime.toDaysOfWeekText
 import com.example.habittracker.ui.utils.datetime.toLocalizedTime
 import com.example.habittracker.ui.utils.previews.MockConstants
@@ -155,7 +156,7 @@ private fun RepeatInfo(
             tint = colors.onContainer,
         )
         Text(
-            text = daysOfWeek.toDaysOfWeekText(),
+            text = daysOfWeek.toDaysOfWeekText(appLocale()),
             style = HabitTrackerTypography.bodySmall,
             fontWeight = FontWeight.Normal,
             color = HabitTrackerTokens.onSurface,

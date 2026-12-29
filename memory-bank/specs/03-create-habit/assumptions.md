@@ -83,3 +83,42 @@ request. Doubts with a high impact are not here: they stop the work.
 - **Affects:** `HabitDetailsScreen.kt`, `MainActivity.kt`, `MainActivityViewModel.kt`, `HabitTrackerApp.kt`
 - **To undo:** restore the effect from commit 76d122e
 - **Answer:** none yet
+
+## S-7 · The days of the week get the language from the app, through three composables outside the touches of T-3
+
+- **Status:** waiting
+- **When:** 2026-12-29T00:55:00-03:00
+- **Question:** is it accepted that `HabitCard.kt`, `screens/habits/details/composables/HabitTaskCard.kt` and
+  `DayOfWeekPicker.kt` now pass `appLocale()` to the day functions? They are not in "Touches" of T-3.
+- **Why this answer:** the day functions had a fixed Portuguese locale, and C-30 needs the days in English on
+  an English phone. The functions have no context, so the locale must come from the composable that calls
+  them. The change is one line in each.
+- **Other option:** keep the days in Portuguese until T-6 to T-9 rebuild those screens
+- **Affects:** the three files above, and `ui/utils/datetime/DateUtils.kt`, which now has `localeOf` and `appLocale()`
+- **To undo:** restore the fixed `Locale("pt", "BR")` in `DateUtils.kt` and remove the argument in the three files
+- **Answer:** none yet
+
+## S-8 · The old texts that the spec does not replace stay in Portuguese, in the default and in `values-pt`
+
+- **Status:** waiting
+- **When:** 2026-12-29T00:55:00-03:00
+- **Question:** on an English phone, 23 old texts still show Portuguese until T-11 removes their screens. Is that accepted?
+- **Why this answer:** these names are in "No longer used" or in the old screens, and the spec gives no English for them.
+  Writing English would invent texts. Removing them now would crash the old screens on an English phone.
+- **Other option:** the requester gives English texts for these 23 names, and they go in `values/strings.xml`
+- **Affects:** the old screens until T-11: `add_habit_screen_*`, `rename_habit_*`, `task_entry_screen_*` names not replaced,
+  `habit_details_screen_toolbar_title`, `habit_details_screen_task_card_weekly_goal` and a few more
+- **To undo:** none needed: T-11 removes them
+- **Answer:** none yet
+
+## S-9 · The suggestions have no keys in the table, so their texts are not in the strings files
+
+- **Status:** waiting
+- **When:** 2026-12-29T00:55:00-03:00
+- **Question:** the Suggestions table of "App texts" gives 23 texts in two languages and no name for each one. Which names
+  do they get, and which task adds them?
+- **Why this answer:** I did not choose names myself. A suggestion's text is shown by T-5 or later, so the names can wait.
+- **Other option:** I name them now, such as `suggestion_walking_night_1`, in both `strings.xml` files, and T-5 uses them
+- **Affects:** T-5 (`suggestion_words.xml` and the suggestions package), and T-6 or T-8, where the screens show them
+- **To undo:** add the 23 strings, or rename them, in both strings files
+- **Answer:** none yet

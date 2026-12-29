@@ -30,6 +30,7 @@ import com.example.habittracker.ui.screens.habits.model.HabitTaskUIData
 import com.example.habittracker.ui.screens.habits.model.tokens
 import com.example.habittracker.ui.theme.HabitTrackerTokens
 import com.example.habittracker.ui.theme.HabitTrackerTypography
+import com.example.habittracker.ui.utils.datetime.appLocale
 import com.example.habittracker.ui.utils.datetime.toDaysOfWeekText
 import com.example.habittracker.ui.utils.datetime.toLocalizedTime
 import com.example.habittracker.ui.utils.previews.MockConstants
@@ -164,7 +165,7 @@ private fun DateTimeInfo(
         )
 
         DateTimeInfoItem(
-            text = daysOfWeek.toDaysOfWeekText(),
+            text = daysOfWeek.toDaysOfWeekText(appLocale()),
             iconResId = R.drawable.ic_repeat_16dp,
             color = color,
             testTagState = testTagState.type("DaysOfWeek"),

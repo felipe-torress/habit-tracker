@@ -1,40 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Habit Tracker</string>
+    <!-- The language of the app. Not shown: the days of the week use it. -->
+    <string name="app_language">en</string>
 
-    <!--region Dialogs -->
-    <string name="time_picker_dialog_title">Selecione uma hora</string>
-    <string name="dialog_generic_title">Ops, algo deu errado</string>
-    <string name="dialog_generic_description">Sentimos muito, tivemos um problema :(</string>
-    <string name="dialog_delete_generic_title">Deletar</string>
-    <string name="dialog_delete_generic_description">Quer mesmo deletar? Esta ação não poderá ser desfeita.</string>
-    <string name="dialog_generic_try_again_description">Sentimos muito, tivemos um problema. Tente novamente mais tarde.</string>
-    <string name="dialog_text_cancel">Cancelar</string>
-    <string name="dialog_text_ok">OK</string>
-    <string name="dialog_text_save">Salvar</string>
-    <string name="dialog_text_try_again">Tentar de novo</string>
-    <string name="dialog_text_delete">Deletar</string>
-
-    <string name="rename_habit_dialog_title">Renomear Hábito</string>
-    <string name="rename_habit_dialog_placeholder">Nome do Hábito</string>
-    <!--endregion-->
-
-    <!--region Home Tab -->
+    <!-- Texts of the App texts table of spec 03. The comment above each one says where it appears. -->
+    <!-- Screen: 1a, and TalkBack in 1b -->
+    <string name="habits_add">Add habit</string>
+    <!-- Screen: 1a -->
+    <string name="habits_empty_title">Start with one small habit</string>
+    <!-- Screen: 1a -->
+    <string name="habits_empty_description">One simple action, such as a short walk. You can make it easier along the way.</string>
+    <!-- Screen: 1b, 6a -->
+    <string name="habit_card_prep_label">Night before</string>
+    <!-- Screen: 1b, 6a -->
+    <string name="habit_card_trigger_label">After</string>
+    <!-- Screen: 1b, 2d -->
+    <string name="days_every_day">Every day</string>
+    <!-- Screen: 1b, 7a -->
+    <string name="days_weekdays">Weekdays</string>
+    <!-- Screen: 2e -->
+    <string name="days_weekends">Weekends</string>
+    <!-- Screen: 2a -->
+    <string name="habit_form_title_new">New habit</string>
+    <!-- Screen: 7a, and TalkBack on the pencil in 6a -->
+    <string name="habit_form_title_edit">Edit habit</string>
+    <!-- Screen: 2a, 4a -->
+    <string name="habit_form_name_label">Name</string>
+    <!-- Screen: 2a, 4a -->
+    <string name="habit_form_name_placeholder">What do you want to do?</string>
+    <!-- Screen: 7b -->
+    <string name="habit_form_name_too_long">Use up to %d characters.</string>
+    <!-- Screen: 2a -->
+    <string name="habit_form_goal_label">Daily goal</string>
+    <!-- Screen: 2a -->
+    <string name="habit_form_goal_placeholder">Optional, like 20 min in the park</string>
+    <!-- Screen: 2a -->
+    <string name="habit_form_color_title">Color</string>
+    <!-- Screen: 2a -->
+    <string name="habit_form_days_title">Days</string>
+    <!-- Screen: 2a, 4a -->
+    <string name="habit_form_time_title">Time</string>
+    <!-- Screen: 2a, 4a -->
+    <string name="habit_form_time_placeholder">Choose a time</string>
+    <!-- Screen: 2a -->
+    <string name="habit_form_missing">Fill in the name and the time to continue.</string>
+    <!-- Screen: 2a -->
+    <string name="habit_form_continue">Continue</string>
+    <!-- Screen: 5a -->
+    <string name="habit_form_discard_title">Discard changes?</string>
+    <!-- Screen: 5a -->
+    <string name="habit_form_discard_description">What you changed here will not be saved.</string>
+    <!-- Screen: 5a -->
+    <string name="habit_form_discard_confirm">Discard</string>
+    <!-- Screen: 5a -->
+    <string name="habit_form_discard_dismiss">Keep editing</string>
+    <!-- Screen: 3a, 6a -->
+    <string name="habit_easier_title">Make it easier</string>
+    <!-- Screen: 3a -->
+    <string name="habit_easier_prep_question">What can you set up the night before?</string>
+    <!-- Screen: 3a -->
+    <string name="habit_easier_trigger_question">After which moment?</string>
+    <!-- Screen: 3a -->
+    <string name="habit_easier_hard_days_question">What about hard days?</string>
+    <!-- Screen: 3a -->
+    <string name="habit_easier_hard_days_hint">A 2-minute version keeps the habit alive.</string>
+    <!-- Screen: 3a, 3b -->
+    <string name="habit_easier_write_own">Write your own</string>
+    <!-- Screen: 3a, 6a -->
+    <string name="habit_easier_tasks_title">Tasks</string>
+    <!-- Screen: 3a -->
+    <string name="habit_easier_tasks_hint">Optional. Small steps, each with its own time.</string>
+    <!-- Screen: 3c -->
+    <string name="habit_easier_plan_title">Your plan</string>
+    <!-- Screen: 3d -->
+    <string name="habit_easier_plan_prep">Night before: %s</string>
+    <!-- Screen: 3c -->
+    <string name="habit_easier_plan_trigger">After: %s</string>
+    <!-- Screen: 3c -->
+    <string name="habit_easier_plan_time">At: %s</string>
+    <!-- Screen: 3d -->
+    <string name="habit_easier_plan_hard_days">On hard days: %s</string>
+    <!-- Screen: 3a, 7c -->
+    <string name="habit_easier_save">Save habit</string>
+    <!-- Screen: 3e -->
+    <string name="habit_form_save_failed">The habit was not saved.</string>
+    <!-- Screen: 6a -->
+    <string name="habit_details_two_minute">2-minute version</string>
+    <!-- Screen: 4a -->
+    <string name="task_entry_screen_toolbar_title_add">Add task</string>
+    <!-- Screen: 4c -->
+    <string name="task_entry_screen_toolbar_title_edit">Edit task</string>
+    <!-- Screen: 4a -->
+    <string name="task_form_same_days">It happens on the same days as the habit.</string>
+    <!-- Screen: 4a -->
+    <string name="task_form_missing">Fill in the name and the time to add it.</string>
+    <!-- Screen: 3a, 4a, 6a -->
+    <string name="task_entry_screen_confirm_add_task_button_title_add">Add task</string>
+    <!-- Screen: 4c -->
+    <string name="task_entry_screen_confirm_add_task_button_title_edit">Save task</string>
+    <!-- Screen: 4c -->
+    <string name="task_entry_screen_delete_task_button_title">Delete task</string>
+    <!-- Screen: 4d -->
+    <string name="task_delete_title">Delete task?</string>
+    <!-- Screen: 4d -->
+    <string name="task_entry_screen_delete_task_dialog_description">This cannot be undone.</string>
+    <!-- Screen: 6b, 6d -->
+    <string name="habit_details_tasks_empty">No tasks yet. If small steps help, add the first one.</string>
+    <!-- Screen: 6a -->
+    <string name="habit_details_screen_delete_button_title">Delete habit</string>
+    <!-- Screen: 6c -->
+    <string name="habit_details_screen_delete_habit_dialog_title">Delete habit?</string>
+    <!-- Screen: 6c -->
+    <string name="habit_details_screen_delete_habit_dialog_description">Its tasks are deleted too. This cannot be undone.</string>
+    <!-- Screen: As today -->
+    <string name="habit_details_screen_load_habit_failed_dialog_title">This habit could not be opened</string>
+    <!-- Screen: As today -->
+    <string name="habit_details_screen_load_habit_failed_dialog_description">Try again in a moment.</string>
+    <!-- Screen: Under the app's icon. Today it is "Habit Tracker" -->
+    <string name="app_name">Todia</string>
+    <!-- Screen: 1a -->
     <string name="home_tab_title">Home</string>
-    <string name="home_screen_toolbar_title">Olá, %s</string>
-    <!--endregion-->
-
-    <!--region Habits Tab -->
-
-    <string name="habits_tab_title">Hábitos</string>
-    <plurals name="habit_card_tasks_header_title">
-        <item quantity="one">Tarefa</item>
-        <item quantity="other">Tarefas</item>
+    <!-- Screen: 1a, title and tab -->
+    <string name="habits_tab_title">Habits</string>
+    <!-- Screen: 1a -->
+    <string name="progress_tab_title">Progress</string>
+    <!-- Screen: 1a -->
+    <string name="profile_tab_title">Profile</string>
+    <!-- Screen: Home -->
+    <string name="home_screen_toolbar_title">Hello, %s</string>
+    <!-- Screen: Progress -->
+    <string name="progress_screen_toolbar_title">Your progress</string>
+    <!-- Screen: As today -->
+    <string name="progress_indicator_text">%1$s/%2$s</string>
+    <!-- Screen: 2c -->
+    <string name="time_picker_dialog_title">Choose a time</string>
+    <!-- Screen: As today -->
+    <string name="dialog_generic_title">Something went wrong</string>
+    <!-- Screen: As today -->
+    <string name="dialog_generic_description">It was not possible to do this now.</string>
+    <!-- Screen: As today -->
+    <string name="dialog_generic_try_again_description">It was not possible to do this now. Try again in a moment.</string>
+    <!-- Screen: As today -->
+    <string name="dialog_delete_generic_title">Delete?</string>
+    <!-- Screen: As today -->
+    <string name="dialog_delete_generic_description">This cannot be undone.</string>
+    <!-- Screen: 2c, 4d, 6c -->
+    <string name="dialog_text_cancel">Cancel</string>
+    <!-- Screen: 2c -->
+    <string name="dialog_text_ok">OK</string>
+    <!-- Screen: As today -->
+    <string name="dialog_text_save">Save</string>
+    <!-- Screen: 3e -->
+    <string name="dialog_text_try_again">Try again</string>
+    <!-- Screen: 4d, 6c -->
+    <string name="dialog_text_delete">Delete</string>
+    <!-- Screen: 2a, 3a, 4a -->
+    <string name="a11y_back">Back</string>
+    <!-- Screen: 6a -->
+    <string name="a11y_close">Close</string>
+    <!-- Screen: 2a -->
+    <string name="a11y_color_blue">Blue</string>
+    <!-- Screen: 2a -->
+    <string name="a11y_color_green">Green</string>
+    <!-- Screen: 2a -->
+    <string name="a11y_color_purple">Purple</string>
+    <!-- Screen: 3b -->
+    <string name="a11y_use_answer">Use this answer</string>
+    <!-- Screen: 3d, 6a -->
+    <string name="a11y_edit_item">Edit %s</string>
+    <!-- Screen: 2b -->
+    <string name="a11y_counter">%1$d of %2$d characters</string>
+    <!-- Screen: 2c -->
+    <string name="a11y_time_typing">Type the time</string>
+    <!-- Screen: 2c -->
+    <string name="a11y_time_clock">Choose on the clock</string>
+    <!-- Screen: 1b -->
+    <plurals name="habit_card_tasks">
+        <item quantity="one">%d task</item>
+        <item quantity="other">%d tasks</item>
     </plurals>
 
+    <!-- Old texts, still used by the screens that T-11 removes. Not in the spec, so they keep the Portuguese. -->
+    <string name="rename_habit_dialog_title">Renomear Hábito</string>
+    <string name="rename_habit_dialog_placeholder">Nome do Hábito</string>
     <string name="habit_list_screen_no_habits_placeholder_title">Parece que você ainda não tem hábitos :(</string>
     <string name="habit_list_screen_no_tasks_for_habit_warning_message">Você não tem tarefas para esse hábito</string>
-
-    <!--region Add Habit Screen -->
     <string name="add_habit_screen_toolbar_title">Adicionar Hábito</string>
     <string name="add_habit_screen_habit_text_field_label">Hábito</string>
     <string name="add_habit_screen_habit_text_field_placeholder">Digite o nome do hábito</string>
@@ -44,43 +194,18 @@
     <string name="add_habit_screen_add_task_button_title">Adicionar Tarefa</string>
     <string name="add_habit_screen_add_habit_button_title">Adicionar Hábito</string>
     <string name="add_habit_screen_ready_to_start_section_title">Pronto para começar?</string>
-    <!--endregion-->
-
-    <!--region Task Entry Screen -->
-    <string name="task_entry_screen_toolbar_title_add">Adicionar Tarefa</string>
-    <string name="task_entry_screen_toolbar_title_edit">Editar Tarefa</string>
     <string name="task_entry_screen_task_name_text_field_label">Tarefa</string>
     <string name="task_entry_screen_task_name_text_field_placeholder">Digite o nome da tarefa</string>
     <string name="task_entry_screen_days_of_week_section_title">Repete às/aos</string>
     <string name="task_entry_screen_time_picker_label">Hora</string>
     <string name="task_entry_screen_time_picker_placeholder">Selecione uma hora</string>
-    <string name="task_entry_screen_confirm_add_task_button_title_add">Adicionar Tarefa</string>
-    <string name="task_entry_screen_confirm_add_task_button_title_edit">Editar Tarefa</string>
-    <string name="task_entry_screen_delete_task_button_title">Deletar Tarefa</string>
-    <string name="task_entry_screen_delete_task_dialog_description">Tem certeza que deseja deletar esta tarefa? Esta ação não poderá ser desfeita.</string>
-    <!--endregion-->
-
-    <!--region Habit Details Screen -->
     <string name="habit_details_screen_toolbar_title">Hábito</string>
-    <string name="habit_details_screen_load_habit_failed_dialog_title">Erro ao carregar o hábito</string>
-    <string name="habit_details_screen_load_habit_failed_dialog_description">Tivemos um problema ao carregar o hábito. Tente novamente mais tarde</string>
-    <string name="habit_details_screen_delete_habit_dialog_title">Deletar Hábito</string>
-    <string name="habit_details_screen_delete_habit_dialog_description">Quer mesmo deletar este hábito? Esta ação não poderá ser desfeita.</string>
-    <string name="habit_details_screen_delete_button_title">Deletar</string>
     <string name="habit_details_screen_tasks_section_title">Tarefas</string>
     <string name="habit_details_screen_tasks_section_description">Crie pequenas tarefas associadas a este hábito. Dessa maneira, você será capaz de gerenciar tarefas mais facilmente, e ter uma melhor percepção de avanço</string>
     <string name="habit_details_screen_task_card_weekly_goal">Meta semanal</string>
-    <!--endregion-->
-
-    <!--endregion-->
-
-    <!--region Progress Tab -->
-    <string name="progress_tab_title">Progresso</string>
-    <string name="progress_screen_toolbar_title">Seu Progresso</string>
-    <string name="progress_indicator_text">%1$s/%2$s</string>
-    <!--endregion-->
-
-    <!--region Profile Tab -->
-    <string name="profile_tab_title">Perfil</string>
-    <!--endregion-->
+    <plurals name="habit_card_tasks_header_title">
+        <item quantity="one">Tarefa</item>
+        <item quantity="other">Tarefas</item>
+    
+    </plurals>
 </resources>

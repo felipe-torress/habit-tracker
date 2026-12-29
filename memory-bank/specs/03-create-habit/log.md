@@ -428,3 +428,24 @@ entry that names the old one.
   (`ratio >= 2.8`). No test was run, so the failure was not seen.
 - **Could have been caught by:** the Check step of implement-task (step 4). A small task runs no test, and
   the computed ratio was not compared with the threshold written in the test before the commit.
+
+## L-39 · T-3 done
+
+- **When:** 2026-12-29T00:55:00-03:00
+- **Type:** task done
+- **What happened:** the app has its texts in English (`values/`) and Portuguese (`values-pt/`). Every row
+  of the App texts table is in both, with the plural `habit_card_tasks`, the name Todia and the key
+  `app_language` (`en` or `pt`). The days of the week use `app_language` through `appLocale()`, so a phone
+  in Spanish gets English days. `resourceConfigurations` keeps only English and Portuguese from the
+  libraries. The texts that the spec does not replace stay as they were, in Portuguese, in `values/` and
+  `values-pt/`, until T-11 removes their screens (S-8). The suggestion words are not in this task (T-5).
+  The suggestions table has no keys, so its texts are not in the files (S-9).
+- **Evidence:** `sh gradlew ktlintFormat` ran and reformatted the new Kotlin test files, then
+  `sh gradlew ktlintCheck` passed (BUILD SUCCESSFUL). A script compared both strings files with the
+  App texts table of spec.md: 87 rows, 0 differences, the same keys in English and Portuguese, the same
+  placeholders (`%d`, `%s`, `%1$s`) in both languages. A second script checked that the 85 rows of
+  `AppTextsTest.kt` equal the table. Nothing was compiled and no test was run: the build runs after T-4.
+  Tests written, not run: `AppLanguageTest.kt` (UI, C-29), `AppTextsTest.kt` (UI, C-30), `DaysTextTest.kt`
+  (UI, C-30), `.maestro/03-app-language.yaml` (Maestro, C-29, images). `EnglishScreensTest.kt` (C-30, UI)
+  is not written: it needs every screen of the new design, which exist after T-8 to T-11.
+- **Assumptions:** S-7, S-8, S-9

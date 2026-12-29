@@ -22,6 +22,7 @@ import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.dp
 import com.example.habittracker.ui.theme.HabitTrackerTokens
 import com.example.habittracker.ui.theme.HabitTrackerTypography
+import com.example.habittracker.ui.utils.datetime.appLocale
 import com.example.habittracker.ui.utils.datetime.toDayOfWeekInitial
 import java.time.DayOfWeek
 
@@ -70,7 +71,7 @@ fun DayOfWeekItem(
             .padding(8.dp),
     ) {
         Text(
-            text = dayOfWeek.toDayOfWeekInitial(),
+            text = dayOfWeek.toDayOfWeekInitial(appLocale()),
             style = HabitTrackerTypography.bodySmall,
             fontWeight = FontWeight.Bold,
             color = textColor,

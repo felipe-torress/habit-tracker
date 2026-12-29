@@ -21,6 +21,9 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        // Keeps English and Portuguese from the libraries, so the time picker does not speak another language
+        resourceConfigurations += listOf("en", "pt")
     }
 
     buildTypes {

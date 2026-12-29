@@ -3,7 +3,7 @@
   "branch": "feature/03-create-habit",
   "target_branch": "develop",
   "pull_request": null,
-  "updated_at": "2026-12-29T01:00:00-03:00",
+  "updated_at": "2026-12-29T00:55:00-03:00",
   "design_required": true,
   "phase": "implement",
   "status": "in_progress",
@@ -16,7 +16,7 @@
   "tasks": {
     "T-1": "done",
     "T-2": "done",
-    "T-3": "pending",
+    "T-3": "done",
     "T-4": "pending",
     "T-5": "pending",
     "T-6": "pending",
@@ -32,5 +32,5 @@
     "result": "passed"
   },
   "blocker": null,
-  "next_step": "Start T-3 of plan.md. T-2 is written and linted, not compiled: the build runs after T-4. Assumptions S-3 to S-6 are to confirm in the pull request"
+  "next_step": "Start T-4 of plan.md, the shared components. The first build of the spec runs after T-4. Assumptions S-3 to S-9 are to confirm in the pull request; S-7 and S-9 touch other tasks."
 }
