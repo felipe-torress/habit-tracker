@@ -229,15 +229,6 @@ and `room-testing`, already in the project, now also on the emulator.
 **Size:** the font, the dark theme and the languages (T-2 and T-3) could be a spec of their own. The
 requester chose to have them here, in L-11, L-13 and Q-17, so the plan keeps them.
 
-## To confirm with the approval
-
-Three small points that the spec does not say. Approving the plan approves them, and they go to the spec:
-
-1. Two quick taps on "Add task" or "Save task" save one task, as with a habit.
-2. Tasks appear in the order they were added, as today. Editing one does not move it.
-3. A name that matches two groups of suggestions, such as "Read about water", uses the first group in
-   the table of the spec: here, water.
-
 ## Tasks
 
 ```mermaid

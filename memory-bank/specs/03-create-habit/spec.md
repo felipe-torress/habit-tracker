@@ -477,7 +477,8 @@ accents and capital letters. The final words, in both languages, are in "App tex
 | Anything else | | Leave what you need in sight · Choose the place | Do it for two minutes · Do only the first step |
 
 The triggers are the same for every group: Brush my teeth · Have coffee · Wake up. Only whole
-words count, so "read" does not match "bread". The words in Portuguese are in "App texts", and
+words count, so "read" does not match "bread". A name that matches two groups uses the first one in
+the table. The words in Portuguese are in "App texts", and
 both languages always work.
 
 ### States
@@ -531,6 +532,8 @@ both languages always work.
 - The same screen adds and edits. Editing also has "Delete task", which asks first, as today.
 - The name has up to 40 characters, as the name of a habit. A longer one already saved is kept.
 - Tapping a task opens it. The whole row is the touch area.
+- Two quick taps on "Add task" or "Save task" save one task.
+- Tasks appear in the order they were added. Editing one does not move it.
 - Leaving with something typed or changed shows the same discard warning as the form (5a). With no
   change, it leaves at once.
 

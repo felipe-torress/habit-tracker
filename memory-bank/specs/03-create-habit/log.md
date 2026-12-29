@@ -358,3 +358,13 @@ entry that names the old one.
   can also run at the same time, and creating a habit is now T-8. For \`retro\`: \`task-size.md\` says that a rewritten screen is always large, which
   led to this. The rule was not changed here. The plan still waits for the approval.
 - **Evidence:** in the chat, by voice
+
+## L-35 · Plan approved
+
+- **When:** 2026-12-29T00:35:04-03:00
+- **Type:** approval
+- **What happened:** the requester approved the plan, with three builds, and the download of the font
+  Plus Jakarta Sans and its license from the `google/fonts` repository. The approval includes three
+  points, now in `spec.md`: two quick taps save one task, tasks keep the order they were added, and a
+  name that matches two groups of suggestions uses the first one in the table.
+- **Evidence:** in the chat, by voice, for the version of the commit `35c803c`
