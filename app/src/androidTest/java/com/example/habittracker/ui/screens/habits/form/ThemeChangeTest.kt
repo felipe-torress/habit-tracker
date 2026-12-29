@@ -74,7 +74,7 @@ class ThemeChangeTest {
         assertTrue("The form is in dark", backgroundLuminance() < 0.5f)
 
         app.onNodeWithTag("MakeItEasyOwnAnswerTextField").performScrollTo().assertTextContains("Feed the cat")
-        app.onNodeWithText("Stretch").performScrollTo().assertIsDisplayed()
+        scrollToAndSee("Stretch")
         app.onNodeWithText(nightBefore).performScrollTo().assertIsSelected()
         app.onNodeWithText(planLineOf(nightBefore)).performScrollTo().assertIsDisplayed()
 
@@ -107,7 +107,7 @@ class ThemeChangeTest {
 
         app.waitFor(hasText(nightBefore))
         app.onNodeWithText(nightBefore).performScrollTo().assertIsSelected()
-        app.onNodeWithText("Stretch").performScrollTo().assertIsDisplayed()
+        scrollToAndSee("Stretch")
         assertTrue("The edit starts in light", backgroundLuminance() > 0.5f)
         typeOwnAnswer("Feed the cat")
 
@@ -116,7 +116,7 @@ class ThemeChangeTest {
         app.onNodeWithTag("MakeItEasyOwnAnswerTextField").performScrollTo().assertTextContains("Feed the cat")
         app.onNodeWithText(nightBefore).performScrollTo().assertIsSelected()
         app.onNodeWithText(planLineOf(nightBefore)).performScrollTo().assertIsDisplayed()
-        app.onNodeWithText("Stretch").performScrollTo().assertIsDisplayed()
+        scrollToAndSee("Stretch")
 
         app.onNodeWithContentDescription(appString(R.string.a11y_back)).performClick()
         app.waitFor(hasTestTag("NewHabitNameTextField"))
@@ -186,6 +186,12 @@ class ThemeChangeTest {
             activity !== before && night == Configuration.UI_MODE_NIGHT_YES
         }
         app.waitFor(hasTestTag("MakeItEasyOwnAnswerTextField"))
+    }
+
+    // The new activity opens the keyboard again while the field has the focus. A scroll made while it comes up can
+    // be left short, so it is made again until the text shows
+    private fun scrollToAndSee(text: String) {
+        app.waitUntil(10_000L) { runCatching { app.onNodeWithText(text).performScrollTo().assertIsDisplayed() }.isSuccess }
     }
 
     private fun timeShown(): String =
