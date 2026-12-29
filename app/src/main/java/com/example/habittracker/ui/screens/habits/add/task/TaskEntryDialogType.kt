@@ -11,11 +11,17 @@ sealed interface TaskEntryDialogType {
         data object Delete : Confirmation()
     }
 
+    /** Leaving with something typed or changed */
+    data object Discard : TaskEntryDialogType
+
+    /** Adding, changing or deleting a task failed. "OK" only closes it, and what was typed stays */
+    data object Failed : TaskEntryDialogType
+
     companion object {
         @Composable
         fun deleteTaskDialog(): DialogResources.BasicDialog {
             return CommonDialogResources.deleteDialog().copy(
-                title = stringResource(R.string.task_entry_screen_delete_task_button_title),
+                title = stringResource(R.string.task_delete_title),
                 description = stringResource(R.string.task_entry_screen_delete_task_dialog_description),
             )
         }
@@ -25,6 +31,8 @@ sealed interface TaskEntryDialogType {
     fun getDialogResources(dialogType: TaskEntryDialogType): DialogResources {
         return when (dialogType) {
             Confirmation.Delete -> deleteTaskDialog()
+            Discard -> CommonDialogResources.discardDialog()
+            Failed -> CommonDialogResources.genericDialog()
         }
     }
 }

@@ -1,0 +1,56 @@
+# C-21: two tasks added to a saved habit are both kept
+# C-23: the time of a task does not change the time of its habit
+# C-28: a task asks only for a name and a time, and not for days
+# The picker is used with "Type the time" (a11y_time_typing). The way a habit is created is checked with T-8.
+appId: com.example.habittracker
+---
+- launchApp:
+    clearState: true
+- tapOn: "Add habit"
+- tapOn: "What do you want to do?"
+- inputText: "Health"
+- tapOn: "Choose a time"
+- tapOn: "Type the time"
+- inputText: "0700"
+- tapOn: "OK"
+- tapOn: "Continue"
+- tapOn: "Save habit"
+- tapOn: "Health"
+- tapOn: "Add task"
+- assertVisible: "It happens on the same days as the habit."
+- assertNotVisible: "Days"
+- tapOn:
+    id: "TaskEntryScreenTaskNameTextField"
+- inputText: "Walk"
+- tapOn:
+    id: "TaskEntryScreenTimeField"
+- tapOn: "Type the time"
+- inputText: "1800"
+- tapOn: "OK"
+- tapOn:
+    id: "TaskEntryScreenConfirmTaskEntryButton"
+- assertVisible: "Walk"
+- tapOn: "Add task"
+- tapOn:
+    id: "TaskEntryScreenTaskNameTextField"
+- inputText: "Read"
+- tapOn:
+    id: "TaskEntryScreenTimeField"
+- tapOn: "Type the time"
+- inputText: "2100"
+- tapOn: "OK"
+- tapOn:
+    id: "TaskEntryScreenConfirmTaskEntryButton"
+- assertVisible: "Walk"
+- assertVisible: "Read"
+- tapOn: "Walk"
+- assertVisible: "Edit task"
+- tapOn:
+    id: "TaskEntryScreenDeleteTaskButton"
+- assertVisible: "Delete task?"
+- tapOn: "Cancel"
+- assertVisible: "Walk"
+- pressKey: Back
+- pressKey: Back
+- assertVisible: "07:00"
+- assertNotVisible: "18:00"

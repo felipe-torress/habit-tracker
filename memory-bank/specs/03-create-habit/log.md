@@ -584,3 +584,46 @@ entry that names the old one.
   `plan.md` has it. The emulator tests still run only after T-11.
 - **Evidence:** in the chat, by voice. The first one, T-7 at `8c07d2c`: `sh gradlew assembleDebug
   compileDebugAndroidTestKotlin` passed
+
+## L-49 · T-6 done
+
+- **When:** 2026-12-29T01:34:55-03:00
+- **Type:** task done
+- **What happened:** a task asks only for a name and a time, as in frames 4a and 4c. Spaces are removed when saving, a
+  longer name saved before is kept while it is not edited, two quick taps save one task, and leaving with a change asks
+  first. A failure shows the dialog and keeps what was typed. What is typed survives the screen being recreated. The old
+  form still opens this screen, until T-8. `kotlinx-coroutines-test` 1.7.3, approved in the plan, is in the build for tests.
+- **Evidence:** after joining, `sh gradlew ktlintCheck testDebugUnitTest assembleDebug assembleDebugAndroidTest` passed, with 47 unit
+  tests and 0 failures. New: `TaskEntryViewModelTest` (15) and `TaskEntryUIDataTest` (4). `TaskEntryScreenTest` (C-28)
+  compiles and did not run, as `03-tasks-from-details.yaml` (C-21, C-23, C-28). The steps of the flow that type the time
+  are not verified. The screen was not seen on an emulator.
+
+## L-50 · T-6 broke rules of the spec and the frames
+
+- **When:** 2026-12-29T01:34:55-03:00
+- **Type:** problem
+- **What happened:** the first version saved the spaces around the name, refused a longer name saved before even with only
+  the time changed, and had the title and the buttons in other places than frames 4a and 4c. The second one could go back
+  twice with two taps on the arrow, which closed the details too, and showed a cancelled save as a failed one. All fixed,
+  the ones of behavior with tests, except the cancellation, which has none.
+- **Evidence:** commits `04d85fe` and `dc38409` of the branch of the task, fixed in `f2cc1db`
+- **Could have been caught by:** opening the frames before writing the screen, and writing the tests that the plan lists for
+  "Limits and spaces" and "Tasks" together with the code. The plan has no test for two taps on the arrow.
+
+## L-51 · T-6 was committed without compiling, and five tests failed on the first run
+
+- **When:** 2026-12-29T01:34:55-03:00
+- **Type:** problem
+- **What happened:** the first build of T-6 failed in an experimental function without its opt-in, and then 5 of 46 unit
+  tests failed. The view model changed its state on the IO thread. Now only the repository runs there.
+- **Evidence:** the build before `f2cc1db`. It runs because of L-48
+- **Could have been caught by:** a build in the task. The plan asked only for the linter
+
+## L-52 · The library for the view model tests belonged to no task
+
+- **When:** 2026-12-29T01:34:55-03:00
+- **Type:** problem
+- **What happened:** the plan approves `kotlinx-coroutines-test`, but no task had it in "Touches", and T-6, T-7 and T-9 all
+  needed it. T-6 stopped first, and then added it. T-7 and T-9 could not compile their unit tests before the join.
+- **Evidence:** "New library, permission or outside service" in `plan.md`, and the "Touches" of each task
+- **Could have been caught by:** the plan, when the tasks were split: each new library needs a task

@@ -3,7 +3,7 @@
   "branch": "feature/03-create-habit",
   "target_branch": "develop",
   "pull_request": null,
-  "updated_at": "2026-12-29T01:21:19-03:00",
+  "updated_at": "2026-12-29T01:34:55-03:00",
   "design_required": true,
   "phase": "implement",
   "status": "in_progress",
@@ -19,7 +19,7 @@
     "T-3": "done",
     "T-4": "done",
     "T-5": "done",
-    "T-6": "in_progress",
+    "T-6": "done",
     "T-7": "in_progress",
     "T-8": "pending",
     "T-9": "in_progress",
@@ -27,10 +27,10 @@
     "T-11": "pending"
   },
   "last_check": {
-    "when": "2026-12-29T01:07:36-03:00",
+    "when": "2026-12-29T01:34:55-03:00",
     "command": "sh gradlew ktlintCheck testDebugUnitTest assembleDebug assembleDebugAndroidTest",
     "result": "passed"
   },
   "blocker": null,
-  "next_step": "T-6, T-7 and T-9 run at the same time, in the branches task/03-T-6, task/03-T-7 and task/03-T-9. Join them in this branch in that order, as parallel-tasks.md says, and then start T-8, which also fixes L-47. Compile each task with its tests before joining it (L-48). Assumptions to confirm in the pull request: S-1 to S-8 and S-10 to S-12"
+  "next_step": "Join task/03-T-7 and then task/03-T-9 in this branch, as parallel-tasks.md says, with the full check after each one (L-48). Then start T-8."
 }
