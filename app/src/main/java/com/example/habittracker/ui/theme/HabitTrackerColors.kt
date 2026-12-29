@@ -9,6 +9,7 @@ import androidx.compose.ui.graphics.Color
 object HabitTrackerColors {
     // Neutral
     val white = Color(0xFFFFFFFF)
+    val black = Color(0xFF000000)
     val neutral50 = Color(0xFFF3F6FA)
     val neutral100 = Color(0xFFEDF1F6)
     val neutral200 = Color(0xFFE7ECF2)

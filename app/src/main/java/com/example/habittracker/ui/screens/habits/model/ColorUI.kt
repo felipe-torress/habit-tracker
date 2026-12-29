@@ -1,5 +1,7 @@
 package com.example.habittracker.ui.screens.habits.model
 
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import com.example.data.model.HabitColor
 import com.example.habittracker.ui.theme.HabitColorTokens
 import com.example.habittracker.ui.theme.HabitTrackerTokens
@@ -11,7 +13,7 @@ enum class ColorUI {
 }
 
 val ColorUI.tokens: HabitColorTokens
-    get() =
+    @Composable @ReadOnlyComposable get() =
         when (this) {
             ColorUI.GREEN -> HabitTrackerTokens.habitGreen
             ColorUI.BLUE -> HabitTrackerTokens.habitBlue

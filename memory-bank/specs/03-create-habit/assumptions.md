@@ -29,3 +29,57 @@ request. Doubts with a high impact are not here: they stop the work.
 - **Affects:** T-1, `HabitCard` and the task card of the details
 - **To undo:** delete the indicator from both cards
 - **Answer:** none yet
+
+## S-3 · Colors not in Figma for dark take the nearest value that the spec already uses
+
+- **Status:** waiting
+- **When:** 2026-12-29T00:52:00-03:00
+- **Question:** three dark colors have no value in Figma: `primarySurface`, and `containerStrong` of each
+  habit. Which values does the app use in dark?
+- **Why this answer:** `primarySurface` is the light green surface of a habit, which is the same role in
+  light, so the dark green surface `#0B2A25` is used. `containerStrong` leaves with the old header of the
+  details in T-9, so its dark value is the dark `container` of each habit until then.
+- **Other option:** ask Figma for the values, and change the two tables of the palette.
+- **Affects:** T-2, `HabitTrackerTokens.kt`, and the screens that use `primarySurface` until T-4 and T-7
+- **To undo:** change the values in `darkHabitTrackerPalette`
+- **Answer:** none yet
+
+## S-4 · The Black weight of the old font is Plus Jakarta Sans 800, and the `onAccent` of dark is white
+
+- **Status:** waiting
+- **When:** 2026-12-29T00:52:00-03:00
+- **Question:** Plus Jakarta Sans goes up to 800, and Figma does not give the weights of the text styles
+  here. Which weight does the headline use, and is white the text over a habit color in dark?
+- **Why this answer:** the old headline used Black (900), the highest weight of Plus Jakarta Sans is
+  800 (ExtraBold). The text over a habit color is white in light, and the dark table of the spec does
+  not change it.
+- **Other option:** a weight of the spec's "Sizes and weights" in Figma, when they are checked
+- **Affects:** `Type.kt`, `headline4`, and `onAccent` in `darkHabitTrackerPalette`
+- **To undo:** change the weight in `Type.kt`, and the palette value
+- **Answer:** none yet
+
+## S-5 · The OFL license of the font lives in `licenses/`
+
+- **Status:** waiting
+- **When:** 2026-12-29T00:52:00-03:00
+- **Question:** where does the license of the font go in the repository?
+- **Why this answer:** the font is in `res/font`, where only font files may be. A folder at the root keeps
+  the license out of the app. Nothing in the repository had one before.
+- **Other option:** `app/src/main/assets/licenses/`, which goes into the app
+- **Affects:** `licenses/PlusJakartaSans-OFL.txt`
+- **To undo:** move the file
+- **Answer:** none yet
+
+## S-6 · The status bar color of the details is removed now, and comes back with T-9
+
+- **Status:** waiting
+- **When:** 2026-12-29T00:52:00-03:00
+- **Question:** T-2 deletes the color of the status bar kept in `MainActivityViewModel`. It was set by the
+  details screen, which is not in the touched files of T-2. Can the details screen lose that effect until
+  T-9, so the build keeps compiling?
+- **Why this answer:** the effect reads the token of a habit, which no longer works outside a composable.
+  T-9 rebuilds the details header and sets the icons of the status bar again, as the spec says.
+- **Other option:** keep the color in the view model with a fixed value until T-9
+- **Affects:** `HabitDetailsScreen.kt`, `MainActivity.kt`, `MainActivityViewModel.kt`, `HabitTrackerApp.kt`
+- **To undo:** restore the effect from commit of this task
+- **Answer:** none yet

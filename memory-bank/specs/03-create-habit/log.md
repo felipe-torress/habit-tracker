@@ -390,3 +390,27 @@ entry that names the old one.
   built from `1.json`: the rows were as expected, and columns and links equal to `2.json`. That was
   not the SQLite of Android, and Room did not validate it. The app was not opened.
 - **Assumptions:** S-1, S-2
+
+## L-37 · T-2 done
+
+- **When:** 2026-12-29T00:52:00-03:00
+- **Type:** task done
+- **What happened:** the font Plus Jakarta Sans is the only font of the app, from one variable file
+  with five weights (400, 500, 600, 700, 800), which Compose sets on the `wght` axis. Satoshi and Fira
+  Mono are deleted: no screen used Fira. The Material styles keep their size and use the new font.
+  The colors of each theme are in two palettes, `lightHabitTrackerPalette` and `darkHabitTrackerPalette`,
+  read by the tokens, which are now composable getters. `HabitTrackerTheme` follows the phone, and
+  `values-night` gives the splash a dark background and the studio name a light color. The status bar
+  icons follow the theme, so the forced dark icons, the animated color of the app and the color kept in
+  `MainActivityViewModel` are deleted. The details screen loses its status bar effect until T-9 (S-6).
+  `error` in light is now `#DA0021`, as the spec says.
+- **Evidence:** the font is the `PlusJakartaSans[wght].ttf` of `google/fonts`, 176288 bytes, checked as a
+  TrueType font, with its OFL license kept in `licenses/`. `sh gradlew ktlintFormat` and
+  `sh gradlew ktlintCheck` passed. Nothing was compiled: the build runs after T-4, as the plan says.
+  Tests written, none run: `TypographyTest.kt` (unit, C-18), `ContrastTest.kt` (unit, C-27),
+  `ThemeTest.kt` (UI on the emulator, C-25), `.maestro/03-opening.yaml` (C-25, video) and
+  `.maestro/03-every-screen.yaml` (C-18 and C-27). The Maestro flow covers only the screens that exist now,
+  and must be completed after T-11 with every screen and dialog. The contrast of the palette, computed
+  for this log and not run as a test: every dark text pair is at least 4.5:1, and the white check over the
+  blue is 2.79:1, the accepted exception. Human review of the font and the images still waits.
+- **Assumptions:** S-3, S-4, S-5, S-6

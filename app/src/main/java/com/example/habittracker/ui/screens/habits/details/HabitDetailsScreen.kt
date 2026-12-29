@@ -11,7 +11,6 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -23,7 +22,6 @@ import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.example.habittracker.MainActivityViewModel
 import com.example.habittracker.R
 import com.example.habittracker.ui.composables.buttons.BasicButton
 import com.example.habittracker.ui.composables.buttons.NegativeButton
@@ -38,14 +36,12 @@ import com.example.habittracker.ui.screens.habits.details.composables.Header
 import com.example.habittracker.ui.screens.habits.details.sections.tasksSection
 import com.example.habittracker.ui.screens.habits.model.HabitUIData
 import com.example.habittracker.ui.screens.habits.model.tokens
-import com.example.habittracker.ui.utils.di.activityHiltViewModel
 import com.example.habittracker.ui.utils.previews.Mocks
 import com.example.habittracker.ui.utils.testTags.TestTagState
 
 @Composable
 fun HabitDetailsRoute(
     viewModel: HabitDetailsViewModel = hiltViewModel(),
-    mainActivityViewModel: MainActivityViewModel = activityHiltViewModel(),
     habitId: String,
     navigateBack: () -> Unit,
     navigateToTaskEntry: (taskEntryFlow: TaskEntryFlow) -> Unit,
@@ -71,20 +67,6 @@ fun HabitDetailsRoute(
             }
 
             else -> {}
-        }
-    }
-
-    DisposableEffect(habitUIState) {
-        // Set custom Status Bar color
-        if (habitUIState is HabitDetailsUIState.Success) {
-            val habit = (habitUIState as HabitDetailsUIState.Success).habit
-            val color = habit.color.tokens.containerStrong
-            mainActivityViewModel.updateStatusBarColor(color)
-        }
-
-        // Reset to default Status Bar color when leaving the screen
-        onDispose {
-            mainActivityViewModel.resetStatusBarColor()
         }
     }
 

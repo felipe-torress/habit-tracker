@@ -1,0 +1,12 @@
+# C-25: the opening screen and the app follow the theme of the phone.
+# Set the theme before the flow: `adb shell cmd uimode night yes` for dark, `... night no` for light.
+# The video is recorded with `maestro record` once for each theme.
+appId: com.example.habittracker
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "HabitTrackerBottomBar"
+    timeout: 10000
+- takeScreenshot: 03-opening-app

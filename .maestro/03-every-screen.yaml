@@ -1,0 +1,13 @@
+# C-18 and C-27: images of each screen and dialog, for the human review.
+# Run once in light and once in dark, with the theme set as in 03-opening.yaml.
+# Covers only the screens that already exist. T-11 completes the flow with every screen and dialog
+# of the spec, once their test tags are in place.
+appId: com.example.habittracker
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "HabitTrackerBottomBar"
+    timeout: 10000
+- takeScreenshot: 03-every-screen-app
