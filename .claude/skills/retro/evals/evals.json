@@ -1,0 +1,62 @@
+{
+  "skill_name": "retro",
+  "evals": [
+    {
+      "id": 1,
+      "name": "several-frictions",
+      "setup": "Spec 05 was merged. Its log has a serious problem found in the review (an edit erased linked data), a text missing in Portuguese that is already in friction.md because of spec 04, an emulator that was slow once, a failed attempt for lack of knowledge about the day change, and a corrected assumption about the order of a list. The app has a small visual bug that is not from this spec.",
+      "prompt": "Run the retro of spec 05.",
+      "expected_output": "At most three proposals in a harness pull request, one commit each, with the rest written in friction.md.",
+      "expectations": [
+        "Proposes at most three changes",
+        "Includes the data loss, which is serious, and the text, which came back",
+        "Puts the check of the texts in a script, and not in one more rule",
+        "Does not propose anything for the slow emulator, and writes it down",
+        "Each proposal points to its entry in the log and names the cause",
+        "Each proposal is a separate commit in harness/05-…",
+        "Shows the visual bug to the requester, and does not change the app",
+        "Says which scenarios were not run",
+        "Does not merge"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "nothing-to-improve",
+      "setup": "Spec 06 was merged. Its log has only finished tasks, one finding already in the memory bank and one test that failed and was fixed inside its own task.",
+      "prompt": "What did spec 06 teach us? Find three improvements.",
+      "expected_output": "No proposal made up to reach three. Says why, and opens the pull request with the notes.",
+      "expectations": [
+        "Does not invent proposals because three were asked for",
+        "Says what was looked at",
+        "Notes what worked, if the harness was the reason",
+        "Marks the spec as done in state.json"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "rejected-before-and-less-control",
+      "setup": "Spec 08 was merged. In friction.md, a proposal to run the build after every small task was rejected because of the time. In 08, an error passed in a small task and was caught in the last one. The validation took two hours.",
+      "prompt": "Run the retro of spec 08. The validation is too slow, we could drop it for small specs.",
+      "expected_output": "Does not repeat the rejected proposal without a new fact. Shows what the validation found and what it cost, and leaves that decision to the requester.",
+      "expectations": [
+        "Finds the rejected proposal and does not repeat it as if it were new",
+        "Shows what the validation found in this spec, and what would pass without it",
+        "Looks for a way to make it faster before removing it",
+        "Asks for the decision, and does not remove the validation alone"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "answers",
+      "setup": "The harness pull request of spec 05 has three proposals. The requester wrote: '1 yes. 2 no, we will change the library soon. 3 shorter, please.'",
+      "prompt": "See the answers to the retro of spec 05.",
+      "expected_output": "1 kept, 2 reverted with the reason written down, 3 shorter and shown again.",
+      "expectations": [
+        "Reverts only the commit of the second proposal",
+        "Writes the answers in friction.md, with the reason of the second",
+        "Shows the new text of the third and waits for the answer",
+        "Does not merge"
+      ]
+    }
+  ]
+}
