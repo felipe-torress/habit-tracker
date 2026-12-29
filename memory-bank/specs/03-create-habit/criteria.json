@@ -91,7 +91,8 @@
       "human_review_required": false,
       "tests": [
         { "type": "unit", "file": "HabitFormViewModelTest.kt" },
-        { "type": "maestro", "file": "03-everything-is-saved.yaml" }
+        { "type": "maestro", "file": "03-everything-is-saved.yaml" },
+        { "type": "maestro", "file": "03-create-habit.yaml" }
       ],
       "result": "pending",
       "evidence": null,
@@ -164,7 +165,7 @@
       "title": "Cards show the preparation step, or the trigger",
       "human_review_required": false,
       "tests": [
-        { "type": "ui", "file": "HabitCardTest.kt" },
+        { "type": "ui", "file": "HabitsListCardTest.kt" },
         { "type": "maestro", "file": "03-everything-is-saved.yaml" }
       ],
       "result": "pending",
@@ -284,7 +285,8 @@
       "title": "A habit without tasks keeps the time it was set for",
       "human_review_required": false,
       "tests": [
-        { "type": "maestro", "file": "03-create-habit.yaml" }
+        { "type": "maestro", "file": "03-create-habit.yaml" },
+        { "type": "maestro", "file": "03-everything-is-saved.yaml" }
       ],
       "result": "pending",
       "evidence": null,
@@ -368,8 +370,9 @@
       "title": "The details show only the answers filled in",
       "human_review_required": false,
       "tests": [
-        { "type": "ui", "file": "HabitDetailsScreenTest.kt" },
-        { "type": "maestro", "file": "03-everything-is-saved.yaml" }
+        { "type": "ui", "file": "HabitDetailsAnswersTest.kt" },
+        { "type": "maestro", "file": "03-everything-is-saved.yaml" },
+        { "type": "maestro", "file": "03-delete-habit.yaml" }
       ],
       "result": "pending",
       "evidence": null,

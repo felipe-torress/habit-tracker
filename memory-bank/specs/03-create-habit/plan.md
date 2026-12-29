@@ -246,6 +246,7 @@ flowchart LR
   T11["T-11 · Nothing of the old screens is left"]
   T12["T-12 · Every composable of this spec has a preview"]
   T13["T-13 · The tests and the flows pass on the emulator"]
+  T14["T-14 · The form keeps the last choice, can be used with TalkBack and never gets stuck"]
   T1 --> T2
   T2 --> T3
   T3 --> T4
@@ -262,6 +263,7 @@ flowchart LR
   T12 --> T11
   T10 --> T12
   T11 --> T13
+  T13 --> T14
 ```
 
 **Builds:** the app is built and the unit tests run after T-1, after T-4 and after T-11, when every screen
@@ -416,6 +418,16 @@ each task is also compiled, with its tests, before it is joined: the requester a
 - **Depends on:** T-11
 - **Touches:** `app/src/main/java/com/example/habittracker/ui`, `app/src/androidTest`, `.maestro`
 - **Proved by:** the failing tests of L-72 and L-73 pass, a new test for Enter, and every UI test, database test and flow passes
+
+### T-14 · The form keeps the last choice, can be used with TalkBack and never gets stuck
+
+- **Does:** fixes L-90, L-91 and L-92
+- **Size:** large. It touches the state of the form and what is saved
+- **Criteria:** C-6, C-7, C-17, C-20
+- **Depends on:** T-13
+- **Touches:** `HabitFormViewModel.kt`, `OptionChip.kt`, `HabitFormScreen.kt` and their tests
+- **Proved by:** unit tests that fail before the fix: an option tapped, or cleared, with the field open is what is saved; nothing opens a
+  task during a save. A selected option is clickable for the accessibility services, read on the emulator
 
 ## How each criterion is tested
 

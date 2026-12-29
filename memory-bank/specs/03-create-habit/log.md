@@ -1287,3 +1287,114 @@ entry that names the old one.
   `adb -s <device> shell am force-stop com.android.cli.interact.instrumentation` clears it. In this task it was run before each
   flow. A candidate for `memory-bank/emulator.md`, which was not edited.
 - **Could have been caught by:** nothing to catch
+
+## L-89 · First independent review: 3 serious problems, 7 medium
+
+- **When:** 2026-12-29T14:00:46-03:00
+- **Type:** review
+- **What happened:** the whole change was reviewed at `aec58d1` against `origin/develop`, only by reading. Nothing was run. The
+  conductor confirmed the three serious ones: the first and the third in the code, the second also on the emulator.
+- **No problem found in:** the migration, saving, restoring after the system closes the app, the texts of both languages, security.
+- **Not read with care:** the vector drawables, the font files and their license, `Mocks.kt`, the previews at the end of some files,
+  the end of `03-every-screen.yaml`, the last rows of `AppTextsTest.kt`. Not compared with Figma.
+- **Criteria the tests do not fully prove:** C-7 with the field open or through TalkBack, C-13 with long names, C-16 in the details, C-17
+  in what the accessibility service gets, C-25 and C-29 with weak images (L-87), C-26 without a run on this commit, C-27 over the gradient
+
+## L-90 · An open "Write your own" text replaces the option chosen after it
+
+- **When:** 2026-12-29T14:00:46-03:00
+- **Type:** problem
+- **Rating:** serious. Criteria C-6 and C-7
+- **What happened:** the person types an answer without confirming it, then taps a suggestion. The suggestion is selected and in "Your
+  plan", but going on saves the typed text. Clearing an answer while its field is open also brings it back.
+- **Evidence:** `HabitFormViewModel.onAnswerClick` leaves `ownField` open, and `confirmOpenOwnField` writes over the choice on save,
+  on back and when another field opens
+- **Could have been caught by:** the tests of C-6 and C-7 in the plan
+
+## L-91 · A selected answer cannot be cleared through TalkBack
+
+- **When:** 2026-12-29T14:00:46-03:00
+- **Type:** problem
+- **Rating:** serious. Criterion C-7
+- **What happened:** Compose does not offer the tap of a radio button that is already selected, because it cannot be selected
+  again. In the options, the second tap clears the answer.
+- **Evidence:** on the emulator, `uiautomator dump` with "Wake up" selected shows `clickable=false` for it, and `true` for the
+  others. `OptionChip.kt` uses `Role.RadioButton`
+- **Could have been caught by:** the plan, where C-17 checks only what is announced
+
+## L-92 · The form can get stuck when a task is opened during the save
+
+- **When:** 2026-12-29T14:00:46-03:00
+- **Type:** problem
+- **Rating:** serious. Criterion C-20 and the way out of the form
+- **What happened:** "Add task" or a task still opens while the habit is saved. If the save ends under the task screen, its back
+  is dropped, and the form never leaves nor saves again.
+- **Evidence:** `popBackStackIfCurrent` drops the back, `hasLeft` is already true and `_isSaving` stays true. `onAddTaskClick` and
+  `onTaskClick` do not check the save. The timing was not seen on a device
+- **Could have been caught by:** the review of T-8, which added `popBackStackIfCurrent`
+
+## L-93 · A long name pushes the days out of the details header
+
+- **When:** 2026-12-29T14:00:46-03:00
+- **Type:** problem
+- **Rating:** medium
+- **What happened:** the header has a fixed height. By the measures of the reviewer, a name of 40 characters in three lines at 200%, or a
+  longer one from version 1 in four lines, cuts the days, and in the second case the time too.
+- **Evidence:** `Header.kt`, `HEADER_HEIGHT`. Not seen on a device
+- **Could have been caught by:** a test with a name of three lines
+
+## L-94 · A double tap on "Continue" may save without showing the second step
+
+- **When:** 2026-12-29T14:00:46-03:00
+- **Type:** problem
+- **Rating:** medium
+- **What happened:** "Save habit" slides to the place of "Continue" in 300 ms, and takes taps during the slide.
+- **Evidence:** `HabitFormScreen.kt`, the transition of the steps. Not seen on a device
+- **Could have been caught by:** the review of T-8
+
+## L-95 · The status bar icons may turn dark over the gradient after a change
+
+- **When:** 2026-12-29T14:00:46-03:00
+- **Type:** problem
+- **Rating:** medium
+- **What happened:** in the light theme, when the details change to the new version of a habit, the old content leaves after the new one
+  set the white icons, and puts the dark ones back.
+- **Evidence:** `HabitDetailsScreen.kt`, the effect inside `AnimatedContent`. Not seen on a device
+- **Could have been caught by:** the review of T-9
+
+## L-96 · The dialog of a habit that could not be opened has a "Cancel" that does nothing
+
+- **When:** 2026-12-29T14:00:46-03:00
+- **Type:** problem
+- **Rating:** medium
+- **What happened:** in the edit form, "Cancel" does nothing and "Try again" leaves. The back of the phone closes it.
+- **Evidence:** `HabitFormScreen.kt`, `genericTryAgainDialog()` without `onNegativeAction`
+- **Could have been caught by:** a UI test that taps each button
+
+## L-97 · Pasting a text with a line break joins the words
+
+- **When:** 2026-12-29T14:00:46-03:00
+- **Type:** problem
+- **Rating:** medium
+- **What happened:** "Read", a line break and "10 pages" become "Read10 pages", and the typing ends.
+- **Evidence:** `TextField.kt`, `typed.replace("\n", "")`
+- **Could have been caught by:** a test that pastes two lines
+
+## L-98 · Two test names and three flows were wrong in criteria.json
+
+- **When:** 2026-12-29T14:00:46-03:00
+- **Type:** problem
+- **Rating:** medium. Corrected with this entry
+- **What happened:** C-14 and C-31 named tests that do not exist, and C-8, C-24 and C-31 did not name the flow that proves them.
+- **Evidence:** `criteria.json`
+- **Could have been caught by:** a script that checks if each file exists
+
+## L-99 · Problems that were there before this spec
+
+- **When:** 2026-12-29T14:00:46-03:00
+- **Type:** finding
+- **What happened:** the review found, already on `develop`:
+  - Leaving the task screen while a task of a saved habit is being saved can cancel the save, with no message. It can lose a task.
+  - The details have the same dead "Cancel" in their dialog, and "Edit task" opens empty if the task cannot be loaded.
+  - Errors of the database flows are not caught in the list and in the details. The debug log is active in every build.
+- **Also from the review:** L-81, the header under the status bar, is medium and goes to the requester in the pull request
