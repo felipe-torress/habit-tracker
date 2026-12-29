@@ -337,6 +337,45 @@ still empty screens: they only take the dark colors.
 Where Figma differs from this spec, the spec wins: the cards have no count or bar, no "by
 18:00", and always "Night before" as the label of the preparation step.
 
+### Flow
+
+Solid boxes have a screen in Figma. Dashed boxes are still to be designed.
+
+```mermaid
+flowchart TD
+  empty["Habits, with no habits yet"]
+  habits["Habits<br/>9:987"]
+  new["New habit<br/>name, goal, color, days, time<br/>48:1496"]
+  easier["Make it easier<br/>preparation, trigger, 2-minute version, tasks<br/>33:957"]
+  discard["Discard warning"]
+  task["Task<br/>name and time"]
+  details["Habit details<br/>days, time and tasks"]
+  edit["The same two steps,<br/>already filled in"]
+  confirm["Delete confirmation<br/>as today"]
+
+  empty -->|"add"| new
+  habits -->|"add"| new
+  new -->|"Continue"| easier
+  easier -->|"back"| new
+  easier -->|"Save habit"| habits
+  new -->|"leave with changes"| discard
+  discard -->|"discard"| habits
+  discard -->|"keep editing"| new
+  easier <-->|"add or edit a task"| task
+
+  habits -->|"tap a card"| details
+  details <-->|"add or edit a task"| task
+  details -->|"pencil"| edit
+  edit -->|"save"| details
+  details -->|"delete"| confirm
+  confirm -->|"confirm"| habits
+
+  classDef missing stroke-dasharray: 5 5
+  class empty,discard,task,details,edit missing
+```
+
+Leaving the edit form with changes shows the same discard warning, and goes back to the details.
+
 ## States and details
 
 ### The form
