@@ -355,7 +355,7 @@ screens to be designed enter with the design approval.
 ## Out of scope
 
 - Recording what was done each day, and with it the count and bar on the cards. It has to
-  exist before Home (05) can check habits off.
+  exist before Home (05) can check habits off, and it follows Q-12.
 - Dark theme: spec 04. The switch to choose it comes with Profile, which is built last.
 - The app in English: a spec of its own.
 - A deadline, such as "by 18:00". Every time means "at".
@@ -378,8 +378,8 @@ screens to be designed enter with the design approval.
 
 - **Answer:** The idea of tasks that exists today is kept, now optional. So saved habits keep
   their tasks. An earlier answer, that each task became its own habit, no longer applies.
-- **Answered by:** requester for keeping tasks. The effect on saved habits is the agent's
-  reading of it, to be confirmed in the approval
+- **Answered by:** requester for keeping tasks. For saved habits, the requester left the choice
+  to the agent, because the app was never released
 
 ### Q-3 · Where does the dark theme go?
 
@@ -424,4 +424,10 @@ screens to be designed enter with the design approval.
 ### Q-11 · Which time does a saved habit get?
 
 - **Answer:** The earliest time of its tasks. With no tasks, none until the person edits it.
-- **Answered by:** agent, as a suggestion to be confirmed in the approval
+- **Answered by:** requester, accepting the agent's suggestion
+
+### Q-12 · When is a habit with tasks done?
+
+- **Answer:** When all its tasks for that day are done. With no tasks that day, the person
+  checks the habit itself. Nothing in this spec shows it: it is here for whoever builds it.
+- **Answered by:** requester, accepting the agent's suggestion
