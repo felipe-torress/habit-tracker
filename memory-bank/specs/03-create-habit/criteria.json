@@ -5,7 +5,10 @@
       "id": "C-1",
       "title": "A habit needs only a name and a time",
       "human_review_required": false,
-      "tests": [],
+      "tests": [
+        { "type": "unit", "file": "HabitFormViewModelTest.kt" },
+        { "type": "maestro", "file": "03-create-habit.yaml", "records": "video" }
+      ],
       "result": "pending",
       "evidence": null,
       "commit": null
@@ -14,7 +17,9 @@
       "id": "C-2",
       "title": "\"Continue\" waits for a name and a time",
       "human_review_required": false,
-      "tests": [],
+      "tests": [
+        { "type": "unit", "file": "HabitFormViewModelTest.kt" }
+      ],
       "result": "pending",
       "evidence": null,
       "commit": null
@@ -23,7 +28,10 @@
       "id": "C-3",
       "title": "Everything I filled in is saved",
       "human_review_required": false,
-      "tests": [],
+      "tests": [
+        { "type": "database", "file": "LocalHabitsRepositoryTest.kt" },
+        { "type": "maestro", "file": "03-everything-is-saved.yaml", "records": "images" }
+      ],
       "result": "pending",
       "evidence": null,
       "commit": null
@@ -32,7 +40,9 @@
       "id": "C-4",
       "title": "At least one day stays selected",
       "human_review_required": false,
-      "tests": [],
+      "tests": [
+        { "type": "unit", "file": "HabitFormViewModelTest.kt" }
+      ],
       "result": "pending",
       "evidence": null,
       "commit": null
@@ -41,7 +51,9 @@
       "id": "C-5",
       "title": "Suggestions follow the name",
       "human_review_required": false,
-      "tests": [],
+      "tests": [
+        { "type": "unit", "file": "HabitSuggestionsTest.kt" }
+      ],
       "result": "pending",
       "evidence": null,
       "commit": null
@@ -50,7 +62,10 @@
       "id": "C-6",
       "title": "I can write my own answer",
       "human_review_required": false,
-      "tests": [],
+      "tests": [
+        { "type": "unit", "file": "HabitFormViewModelTest.kt" },
+        { "type": "ui", "file": "MakeItEasierStepTest.kt" }
+      ],
       "result": "pending",
       "evidence": null,
       "commit": null
@@ -59,7 +74,10 @@
       "id": "C-7",
       "title": "An answer can be cleared",
       "human_review_required": false,
-      "tests": [],
+      "tests": [
+        { "type": "unit", "file": "HabitFormViewModelTest.kt" },
+        { "type": "ui", "file": "MakeItEasierStepTest.kt" }
+      ],
       "result": "pending",
       "evidence": null,
       "commit": null
@@ -68,7 +86,10 @@
       "id": "C-8",
       "title": "Going back between steps keeps the answers",
       "human_review_required": false,
-      "tests": [],
+      "tests": [
+        { "type": "unit", "file": "HabitFormViewModelTest.kt" },
+        { "type": "maestro", "file": "03-everything-is-saved.yaml" }
+      ],
       "result": "pending",
       "evidence": null,
       "commit": null
@@ -77,7 +98,10 @@
       "id": "C-9",
       "title": "Leaving with something filled in asks first",
       "human_review_required": false,
-      "tests": [],
+      "tests": [
+        { "type": "unit", "file": "HabitFormViewModelTest.kt" },
+        { "type": "maestro", "file": "03-discard.yaml", "records": "images" }
+      ],
       "result": "pending",
       "evidence": null,
       "commit": null
@@ -86,7 +110,10 @@
       "id": "C-10",
       "title": "What I typed survives the system closing the app",
       "human_review_required": false,
-      "tests": [],
+      "tests": [
+        { "type": "unit", "file": "HabitFormViewModelTest.kt" },
+        { "type": "maestro", "file": "03-closed-by-the-system.yaml", "records": "video" }
+      ],
       "result": "pending",
       "evidence": null,
       "commit": null
@@ -95,7 +122,10 @@
       "id": "C-11",
       "title": "Two quick taps save one habit",
       "human_review_required": false,
-      "tests": [],
+      "tests": [
+        { "type": "unit", "file": "HabitFormViewModelTest.kt" },
+        { "type": "database", "file": "LocalHabitsRepositoryTest.kt" }
+      ],
       "result": "pending",
       "evidence": null,
       "commit": null
@@ -104,7 +134,11 @@
       "id": "C-12",
       "title": "Editing keeps the habit and changes only what I changed",
       "human_review_required": false,
-      "tests": [],
+      "tests": [
+        { "type": "unit", "file": "HabitFormViewModelTest.kt" },
+        { "type": "database", "file": "LocalHabitsRepositoryTest.kt" },
+        { "type": "maestro", "file": "03-edit-habit.yaml", "records": "video" }
+      ],
       "result": "pending",
       "evidence": null,
       "commit": null
@@ -113,7 +147,9 @@
       "id": "C-13",
       "title": "Habits from the version before keep their tasks and get days and a time",
       "human_review_required": false,
-      "tests": [],
+      "tests": [
+        { "type": "database", "file": "Migration1To2Test.kt" }
+      ],
       "result": "pending",
       "evidence": null,
       "commit": null
@@ -122,7 +158,9 @@
       "id": "C-14",
       "title": "Cards show the preparation step, or the trigger",
       "human_review_required": false,
-      "tests": [],
+      "tests": [
+        { "type": "ui", "file": "HabitCardTest.kt" }
+      ],
       "result": "pending",
       "evidence": null,
       "commit": null
@@ -131,7 +169,10 @@
       "id": "C-15",
       "title": "Deleting a habit still asks first",
       "human_review_required": false,
-      "tests": [],
+      "tests": [
+        { "type": "unit", "file": "HabitDetailsViewModelTest.kt" },
+        { "type": "maestro", "file": "03-delete-habit.yaml", "records": "images" }
+      ],
       "result": "pending",
       "evidence": null,
       "commit": null
@@ -140,7 +181,10 @@
       "id": "C-16",
       "title": "Long texts and large fonts fit",
       "human_review_required": true,
-      "tests": [],
+      "tests": [
+        { "type": "ui", "file": "LargeFontTest.kt" },
+        { "type": "maestro", "file": "03-every-screen.yaml", "records": "images" }
+      ],
       "result": "pending",
       "evidence": null,
       "commit": null
@@ -149,7 +193,9 @@
       "id": "C-17",
       "title": "TalkBack describes the choices",
       "human_review_required": false,
-      "tests": [],
+      "tests": [
+        { "type": "ui", "file": "ChoicesAccessibilityTest.kt" }
+      ],
       "result": "pending",
       "evidence": null,
       "commit": null
@@ -158,7 +204,10 @@
       "id": "C-18",
       "title": "The whole app uses the new font",
       "human_review_required": true,
-      "tests": [],
+      "tests": [
+        { "type": "unit", "file": "TypographyTest.kt" },
+        { "type": "maestro", "file": "03-every-screen.yaml", "records": "images" }
+      ],
       "result": "pending",
       "evidence": null,
       "commit": null
@@ -167,7 +216,10 @@
       "id": "C-19",
       "title": "A failed save loses nothing",
       "human_review_required": false,
-      "tests": [],
+      "tests": [
+        { "type": "unit", "file": "HabitFormViewModelTest.kt" },
+        { "type": "ui", "file": "MakeItEasierStepTest.kt" }
+      ],
       "result": "pending",
       "evidence": null,
       "commit": null
@@ -176,7 +228,10 @@
       "id": "C-20",
       "title": "A habit can be created with tasks",
       "human_review_required": false,
-      "tests": [],
+      "tests": [
+        { "type": "database", "file": "LocalHabitsRepositoryTest.kt" },
+        { "type": "maestro", "file": "03-everything-is-saved.yaml" }
+      ],
       "result": "pending",
       "evidence": null,
       "commit": null
@@ -185,7 +240,10 @@
       "id": "C-21",
       "title": "Two tasks added to a saved habit are both kept",
       "human_review_required": false,
-      "tests": [],
+      "tests": [
+        { "type": "database", "file": "LocalHabitTasksRepositoryTest.kt" },
+        { "type": "maestro", "file": "03-tasks-from-details.yaml" }
+      ],
       "result": "pending",
       "evidence": null,
       "commit": null
@@ -194,7 +252,10 @@
       "id": "C-22",
       "title": "Editing a habit keeps its tasks",
       "human_review_required": false,
-      "tests": [],
+      "tests": [
+        { "type": "database", "file": "LocalHabitsRepositoryTest.kt" },
+        { "type": "maestro", "file": "03-edit-habit.yaml" }
+      ],
       "result": "pending",
       "evidence": null,
       "commit": null
@@ -203,7 +264,10 @@
       "id": "C-23",
       "title": "The habit's time does not follow its tasks",
       "human_review_required": false,
-      "tests": [],
+      "tests": [
+        { "type": "database", "file": "LocalHabitTasksRepositoryTest.kt" },
+        { "type": "maestro", "file": "03-tasks-from-details.yaml" }
+      ],
       "result": "pending",
       "evidence": null,
       "commit": null
@@ -212,7 +276,9 @@
       "id": "C-24",
       "title": "A habit without tasks keeps the time it was set for",
       "human_review_required": false,
-      "tests": [],
+      "tests": [
+        { "type": "maestro", "file": "03-create-habit.yaml" }
+      ],
       "result": "pending",
       "evidence": null,
       "commit": null
@@ -221,7 +287,10 @@
       "id": "C-25",
       "title": "The app follows the phone's theme",
       "human_review_required": false,
-      "tests": [],
+      "tests": [
+        { "type": "ui", "file": "ThemeTest.kt" },
+        { "type": "maestro", "file": "03-every-screen.yaml", "records": "images" }
+      ],
       "result": "pending",
       "evidence": null,
       "commit": null
@@ -230,7 +299,9 @@
       "id": "C-26",
       "title": "Changing the phone's theme loses nothing",
       "human_review_required": false,
-      "tests": [],
+      "tests": [
+        { "type": "ui", "file": "ThemeChangeTest.kt" }
+      ],
       "result": "pending",
       "evidence": null,
       "commit": null
@@ -239,7 +310,10 @@
       "id": "C-27",
       "title": "Everything can be read in dark",
       "human_review_required": true,
-      "tests": [],
+      "tests": [
+        { "type": "unit", "file": "ContrastTest.kt" },
+        { "type": "maestro", "file": "03-every-screen.yaml", "records": "images" }
+      ],
       "result": "pending",
       "evidence": null,
       "commit": null
@@ -248,7 +322,10 @@
       "id": "C-28",
       "title": "A task asks only for a name and a time",
       "human_review_required": false,
-      "tests": [],
+      "tests": [
+        { "type": "ui", "file": "TaskEntryScreenTest.kt" },
+        { "type": "maestro", "file": "03-tasks-from-details.yaml" }
+      ],
       "result": "pending",
       "evidence": null,
       "commit": null
@@ -257,7 +334,9 @@
       "id": "C-29",
       "title": "The app follows the phone's language",
       "human_review_required": false,
-      "tests": [],
+      "tests": [
+        { "type": "ui", "file": "AppLanguageTest.kt" }
+      ],
       "result": "pending",
       "evidence": null,
       "commit": null
@@ -266,7 +345,11 @@
       "id": "C-30",
       "title": "No screen mixes the two languages",
       "human_review_required": false,
-      "tests": [],
+      "tests": [
+        { "type": "unit", "file": "AppTextsTest.kt" },
+        { "type": "unit", "file": "DaysTextTest.kt" },
+        { "type": "maestro", "file": "03-every-screen.yaml", "records": "images" }
+      ],
       "result": "pending",
       "evidence": null,
       "commit": null
@@ -275,7 +358,9 @@
       "id": "C-31",
       "title": "The details show only the answers filled in",
       "human_review_required": false,
-      "tests": [],
+      "tests": [
+        { "type": "ui", "file": "HabitDetailsScreenTest.kt" }
+      ],
       "result": "pending",
       "evidence": null,
       "commit": null

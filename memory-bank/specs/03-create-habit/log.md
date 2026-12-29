@@ -306,3 +306,24 @@ entry that names the old one.
   show the preparation step, the trigger and the 2-minute version, with the new criterion C-31.
   Nothing of L-20 is open.
 - **Evidence:** in the chat, by voice, for the version of the commit `f958f79`
+
+## L-30 · Two gaps of the spec, answered
+
+- **When:** 2026-12-29T00:25:35-03:00
+- **Type:** finding
+- **What happened:** the plan found two gaps. The spec did not say what appears when saving a task
+  from the details, or deleting, fails: it is the dialog "Something went wrong", staying on the
+  screen. And with less motion, Android turns off every animation, so the fade of 150 ms becomes a
+  change at once. The requester chose both, from the suggestions of the agent. `spec.md` has them in
+  "States", "Motion", Q-19 and Q-20.
+- **Evidence:** in the chat
+
+## L-31 · Plan written
+
+- **When:** 2026-12-29T00:25:35-03:00
+- **Type:** finding
+- **What happened:** `plan.md` has 11 tasks and 4 decisions, and each criterion has its tests. The
+  conversion was tried in a temporary SQLite database, and kept habits, tasks and links. Not tried:
+  the migration inside the app, and any code of the plan. The fix that was not committed, from L-02,
+  was read and is written again in T-1.
+- **Evidence:** `plan.md`, `criteria.json`

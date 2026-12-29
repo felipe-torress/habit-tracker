@@ -3,7 +3,7 @@
   "branch": "feature/03-create-habit",
   "target_branch": "develop",
   "pull_request": null,
-  "updated_at": "2026-12-29T00:16:45-03:00",
+  "updated_at": "2026-12-29T00:25:35-03:00",
   "design_required": true,
   "phase": "plan",
   "status": "in_progress",
@@ -13,8 +13,20 @@
     "plan": null,
     "pull_request": null
   },
-  "tasks": {},
+  "tasks": {
+    "T-1": "pending",
+    "T-2": "pending",
+    "T-3": "pending",
+    "T-4": "pending",
+    "T-5": "pending",
+    "T-6": "pending",
+    "T-7": "pending",
+    "T-8": "pending",
+    "T-9": "pending",
+    "T-10": "pending",
+    "T-11": "pending"
+  },
   "last_check": null,
   "blocker": null,
-  "next_step": "Use plan-spec to write plan.md from spec.md, and have qa-tester check its tests. Then the requester approves the plan. No app code before that"
+  "next_step": "Have qa-tester check the tests of plan.md, fix what it finds, and ask the requester to approve the plan. No app code before that"
 }

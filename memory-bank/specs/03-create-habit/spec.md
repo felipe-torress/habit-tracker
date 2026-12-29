@@ -489,6 +489,7 @@ both languages always work.
 | Typing | The field gets an outline and a counter. The counter hides when the person leaves the field (2b) |
 | Name over the limit | Typing stops at 40. A saved longer name shows a message only when edited, and "Continue" waits until it fits (7b) |
 | Could not save | The form stays open with everything filled in. A solid red message appears above the button, with an error icon and "Try again" in an outline. It has one line, and grows with a large font. It stays until the person tries again or changes something (3e) |
+| Could not save or delete, outside the form | When adding, changing or deleting a task from the details fails, or deleting a habit fails, the dialog `dialog_generic_title` appears, with `dialog_generic_description` and "OK". The person stays on the screen, with what was typed, and nothing saved is lost |
 | Could not load a habit | As today, with the texts of "App texts" |
 
 ### Details of each screen
@@ -604,7 +605,7 @@ pair for each habit:
 | Between the two steps | 300 ms, sliding |
 | Dialogs and the message of a failed save | 200 ms, fading |
 
-With less motion on the phone, all of them become a fade of 150 ms.
+With animations turned off on the phone, all of them change at once, with no animation.
 
 ## App texts
 
@@ -900,3 +901,14 @@ These leave with the screens they belonged to: every `add_habit_screen_*`, every
 
 - **Answer:** English.
 - **Answered by:** agent, from `code-patterns.md`, where English is the default
+
+### Q-19 · What does the person see when a task or a deletion fails, outside the form?
+
+- **Answer:** The dialog "Something went wrong" that already exists, staying on the screen.
+- **Answered by:** requester, accepting the agent's suggestion
+
+### Q-20 · What happens to the motion when the phone asks for less of it?
+
+- **Answer:** Everything changes at once. Android turns off every animation with that setting, so an
+  earlier answer, a fade of 150 ms, no longer applies.
+- **Answered by:** requester, accepting the agent's suggestion
