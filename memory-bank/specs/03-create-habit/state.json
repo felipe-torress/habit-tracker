@@ -3,7 +3,7 @@
   "branch": "feature/03-create-habit",
   "target_branch": "develop",
   "pull_request": null,
-  "updated_at": "2026-12-29T00:06:23-03:00",
+  "updated_at": "2026-12-29T00:08:28-03:00",
   "design_required": true,
   "phase": "design",
   "status": "waiting_approval",
@@ -16,5 +16,5 @@
   "tasks": {},
   "last_check": null,
   "blocker": null,
-  "next_step": "The requester reviews the design, with the habit details reworked, and answers the open points of L-20 in log.md. After the approval, apply the change of L-20 to spec.md and criteria.json, fill in approvals.design and start plan-spec"
+  "next_step": "The requester reviews the design and answers the open points of L-20 in log.md. After the approval, apply the change of L-20 to spec.md and criteria.json, fill in approvals.design and start plan-spec"
 }

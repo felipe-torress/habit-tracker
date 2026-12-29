@@ -505,7 +505,10 @@ both languages always work.
   until they leave the form.
 - "Your plan" has the name and the goal, and then "Night before", "After", "At" and "On hard days",
   only the ones filled in. Tasks alone do not show it, as they are listed right above.
-- Days, options and "Your plan" take the color chosen for the habit. Figma shows them in blue.
+- Days, options, "Your plan" and "Add task" take the color chosen for the habit. Figma shows them in
+  blue.
+- "Add task" is a button in a light tone of the habit's color, with a plus icon, here and in the
+  details. Gray is only for a disabled button. The main button of the task form does not change.
 
 **Task**
 
@@ -552,6 +555,14 @@ both languages always work.
 | `Schemes/Scrim` | new | `#000000` | `#000000` | Behind dialogs, at 40% |
 
 `error` changes in light, from `#F00024`, which does not reach a contrast of 4.5:1 for text.
+
+"Add task" uses colors that already exist, one pair for each habit:
+
+| Figma | Light | Dark | Use |
+| --- | --- | --- | --- |
+| `Habit/blue container`, `Habit/on blue` | `#B3DDFF`, `#0B4F8A` | `#0B4F8A`, `#B3DDFF` | Button, and its text and icon |
+| `Habit/green container`, `Habit/on green` | `#A3EEDF`, `#00574B` | `#00574B`, `#8FE8D5` | The same |
+| `Habit/purple container`, `Habit/on purple` | `#F4BDF8`, `#720078` | `#6A0070`, `#F4BDF8` | The same |
 
 **Motion**
 

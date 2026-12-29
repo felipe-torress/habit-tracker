@@ -215,3 +215,23 @@ entry that names the old one.
      change.
   5. Whether `app_name` becomes "Todia". Suggested: yes.
 - **Evidence:** the links in "Screens" of `spec.md`
+
+## L-21 · "Add task" takes the color of the habit
+
+- **When:** 2026-12-29T00:06:53-03:00
+- **Type:** finding
+- **What happened:** the requester noticed that the gray "Add task" button of the habit details can
+  be mistaken for a disabled one, and asked for a light tone of the habit's color. The agent
+  extends it to the same button in "Make it easier", so that both look the same. The points of L-20
+  are still open.
+- **Evidence:** in the chat
+
+## L-22 · "Add task" ready for approval
+
+- **When:** 2026-12-29T00:08:28-03:00
+- **Type:** finding
+- **What happened:** the button has a light tone of the habit's color and a plus icon in the 24
+  frames that show it, through one new component with blue, green and purple. The lowest contrast of
+  its text is 5.88:1. The gradient of the details is still identical to the original. The design
+  waits for the approval, with the points of L-20.
+- **Evidence:** the links in "Screens" of `spec.md`
