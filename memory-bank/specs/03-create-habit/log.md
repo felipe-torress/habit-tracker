@@ -1181,3 +1181,18 @@ entry that names the old one.
   longer reaches it. Not changed: it would change a screen.
 - **Evidence:** the last image of the details of `03-every-screen` at 200%
 - **Could have been caught by:** a frame or a criterion for the scrolled state of the details
+
+## L-82 · The cause of L-79: sometimes only the press of Enter arrives
+
+- **When:** 2026-12-29T06:48:22-03:00
+- **Type:** finding
+- **What happened:** the second hypothesis of L-79 is right. The field gets the press of Enter and not its release. The fix of L-74
+  consumes the press and ends the typing on the release, so nothing happens.
+- **Evidence:** a temporary copy of `f483bb7` that logs the keys, and a short flow run three times. In the run that failed, in the
+  name of the habit, the log has one `KeyDown` of key 66 and no `KeyUp`. In the two that passed, each of the six Enters has both.
+  In the run that failed, the keyboard app also changed "Walk" to "Call" 2 ms before the press: its correction may be what keeps
+  the release. That part is not proven.
+- **Not only in the own answers:** it can happen in every field that uses `HabitTrackerTextField`.
+- **Suggestion:** end the typing on the press, and make the form ignore a release of Enter whose press it did not get, so that the
+  arrow is never pressed. The test needs a case with the press alone and one with both. The flows can check the typed text
+  after Enter, because the keyboard can correct it.
