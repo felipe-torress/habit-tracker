@@ -80,3 +80,11 @@ entry that names the old one.
   one that counts. This corrects the end of L-07: habits saved without tasks no longer stay
   without a time.
 - **Evidence:** in the chat
+
+## L-09 · Refinement finished
+
+- **When:** 2026-12-28T23:05:12-03:00
+- **Type:** finding
+- **What happened:** the last question was answered, and the spec was checked against the
+  quality list of `refine-spec`. It has 23 criteria and waits for the approval.
+- **Evidence:** `spec.md`, Q-1 to Q-14

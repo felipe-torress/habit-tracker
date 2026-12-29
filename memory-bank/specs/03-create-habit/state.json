@@ -3,10 +3,10 @@
   "branch": "feature/03-create-habit",
   "target_branch": "develop",
   "pull_request": null,
-  "updated_at": "2026-12-28T23:03:53-03:00",
+  "updated_at": "2026-12-28T23:05:12-03:00",
   "design_required": true,
   "phase": "refine",
-  "status": "in_progress",
+  "status": "waiting_approval",
   "approvals": {
     "spec": null,
     "design": null,
@@ -16,5 +16,5 @@
   "tasks": {},
   "last_check": null,
   "blocker": null,
-  "next_step": "Settle with the requester where tasks are added in the form. Then check the spec against the quality list and ask for the approval"
+  "next_step": "The requester approves the spec. Then the missing screens are designed"
 }

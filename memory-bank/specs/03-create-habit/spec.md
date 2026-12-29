@@ -1,8 +1,8 @@
 # 03 · Create a habit
 
-**Design required:** yes. The empty Habits screen, the "Write your own" field,
-the discard warning, the edit version of the form, a card with nothing below its title,
-and where tasks appear in the new form, cards and details are not in Figma. "Your plan" and the cards also change.
+**Design required:** yes. Figma is missing the empty Habits screen, the "Write your own" field,
+the discard warning, the edit version of the form, a card with nothing below its title, and
+tasks in the new form, cards and details. "Your plan" and the cards also change.
 
 ## Why
 
@@ -15,7 +15,7 @@ such as "Walk", created in seconds, with optional help to make it easier to keep
 - A habit is one action, with its own days and time. Every habit has a time, and it is the one
   that counts. The times of its tasks never change it.
 - Tasks stay as they are today, each with its own name, days and time, but become optional. A
-  habit works without any.
+  habit works without any. They are added in "Make it easier", or later from the details.
 - Creating a habit takes two steps: "New habit" (what and when) and "Make it easier"
   (optional).
 - Only the name and the time are required. The days start with all seven selected.
@@ -26,7 +26,8 @@ such as "Walk", created in seconds, with optional help to make it easier to keep
   tasks, as the cards show today, or every day when there are no tasks. Their time is
   the earliest one of their tasks, or 08:00 when there are no tasks. The person can change it.
 - The Habits screen gets new cards. The add button moves to the bottom right corner.
-- The details screen shows the days and time, and the tasks, which can be added, edited and deleted there as today. Delete stays.
+- The details screen shows the days and time, and the tasks, which can be added, edited and
+  deleted there as today. Deleting the habit stays there too.
 - The app's font becomes Plus Jakarta Sans on every screen.
 
 ## Acceptance criteria
@@ -107,9 +108,10 @@ And "Your plan" is hidden
 ### C-8 · Going back between steps keeps the answers
 
 ```gherkin
-Given I selected answers on "Make it easier"
+Given I selected answers and added a task on "Make it easier"
 When I go back to the first step and tap "Continue"
 Then the same answers are selected
+And the task is still there
 ```
 
 ### C-9 · Leaving with something filled in asks first
@@ -123,9 +125,9 @@ Then I am asked whether to discard it
 ### C-10 · What I typed survives the system closing the app
 
 ```gherkin
-Given I filled in part of the form
+Given I filled in part of the form and added a task
 When the system closes the app in the background and I return to it
-Then the form shows what I had filled in
+Then the form shows what I had filled in, and the task
 ```
 
 ### C-11 · Two quick taps save one habit
@@ -222,7 +224,7 @@ And the form still has everything I filled in
 ### C-20 · A habit can be created with tasks
 
 ```gherkin
-Given I am creating the habit "Health"
+Given I am on "Make it easier" for the new habit "Health"
 When I add the task "Walk" on Mondays at 07:00 and save the habit
 Then the details of "Health" show "Walk", on Mondays at 07:00
 ```
@@ -263,7 +265,7 @@ Then Habits still shows "Health" at 07:00
 | New habit: nothing filled in | To be designed |
 | "Write your own": the open field | To be designed |
 | "Your plan" as lines | To be designed. It replaces the sentence in 33:957 |
-| Tasks in the form and on the cards | To be designed |
+| Tasks in "Make it easier" and on the cards | To be designed |
 | Discard warning | To be designed |
 | The form when editing | To be designed |
 | The form when saving fails | To be designed |
@@ -293,6 +295,9 @@ Where Figma differs from this spec, the spec wins: the cards have no count or ba
 - A saved name longer than 40 characters is kept whole. It must be shortened only if the
   person edits the name.
 - If the name changes, the suggestions change, but an answer already selected stays.
+- A task added or changed in the form is saved together with the habit. Discarding the form
+  discards it too. In the details, each task is saved on its own, as today.
+- Nothing the person types reaches a log.
 - The trigger is only a text that reminds the person. It does nothing else, and never replaces
   the time.
 - "Save habit" is always enabled. After saving a new habit, the app returns to Habits. After an
@@ -364,7 +369,8 @@ screens to be designed enter with the design approval.
 ## Out of scope
 
 - Recording what was done each day, and with it the count and bar on the cards. It has to
-  exist before Home (05) can check habits off, and it follows Q-12.
+  exist before Home (05) can check habits off, and it follows Q-12. That spec also decides
+  what Home shows when a task falls on a day that is not one of the habit's days.
 - Dark theme: spec 04. The switch to choose it comes with Profile, which is built last.
 - The app in English: a spec of its own.
 - A deadline, such as "by 18:00". Every time means "at".
@@ -447,3 +453,8 @@ screens to be designed enter with the design approval.
 
 - **Answer:** The one of the habit. Tasks build on the habit and can have their own times.
 - **Answered by:** requester
+
+### Q-14 · Where are tasks added in the form?
+
+- **Answer:** In the second step, "Make it easier".
+- **Answered by:** requester, accepting the agent's suggestion
