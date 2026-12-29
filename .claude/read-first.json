@@ -1,0 +1,286 @@
+{
+  "refine-spec": {
+    "always": [
+      "memory-bank/product.md",
+      "memory-bank/architecture.md",
+      "memory-bank/glossary.md",
+      ".claude/skills/refine-spec/references/README.md"
+    ],
+    "spec": [
+      "state.json",
+      "log.md",
+      "spec.md"
+    ],
+    "when": [
+      {
+        "path": "memory-bank/design.md",
+        "reason": "something visual may change, or there may be a draft in Figma"
+      },
+      {
+        "path": "memory-bank/specs/",
+        "reason": "another spec touches the same screens or data",
+        "optional": true
+      },
+      {
+        "path": "memory-bank/decisions/",
+        "reason": "a decision was made about the same part",
+        "optional": true
+      },
+      {
+        "path": ".claude/templates/",
+        "reason": "creating the files of the spec"
+      },
+      {
+        "path": "memory-bank/README.md",
+        "reason": "choosing the number of the spec"
+      }
+    ]
+  },
+  "build-spec": {
+    "always": [
+      ".claude/skills/build-spec/references/README.md"
+    ],
+    "spec": [
+      "state.json",
+      "log.md"
+    ],
+    "when": [
+      {
+        "path": "memory-bank/README.md",
+        "reason": "finding a file that a phase needs"
+      },
+      {
+        "path": ".claude/templates/README.md",
+        "reason": "changing state.json: the values it accepts"
+      }
+    ]
+  },
+  "plan-spec": {
+    "always": [
+      "memory-bank/architecture.md",
+      "memory-bank/code-patterns.md",
+      ".claude/skills/plan-spec/references/README.md"
+    ],
+    "spec": [
+      "state.json",
+      "spec.md",
+      "criteria.json",
+      "log.md",
+      "plan.md"
+    ],
+    "when": [
+      {
+        "path": "memory-bank/product.md",
+        "reason": "the spec touches a business rule"
+      },
+      {
+        "path": "memory-bank/design.md",
+        "reason": "something visual changes"
+      },
+      {
+        "path": "memory-bank/decisions/",
+        "reason": "a decision was made about the same part",
+        "optional": true
+      },
+      {
+        "path": "memory-bank/specs/",
+        "reason": "another spec touches the same parts",
+        "optional": true
+      },
+      {
+        "path": ".claude/templates/plan.md",
+        "reason": "writing the plan"
+      },
+      {
+        "path": ".claude/templates/README.md",
+        "reason": "filling in criteria.json and state.json"
+      },
+      {
+        "path": "memory-bank/android-cli.md",
+        "reason": "checking how an Android API works"
+      }
+    ]
+  },
+  "implement-task": {
+    "always": [
+      "memory-bank/architecture.md",
+      "memory-bank/code-patterns.md",
+      ".claude/skills/implement-task/references/README.md"
+    ],
+    "spec": [
+      "state.json",
+      "plan.md",
+      "spec.md",
+      "criteria.json",
+      "log.md",
+      "assumptions.md"
+    ],
+    "when": [
+      {
+        "path": "memory-bank/design.md",
+        "reason": "something visual changes"
+      },
+      {
+        "path": "memory-bank/decisions/",
+        "reason": "the plan names a decision of another spec",
+        "optional": true
+      },
+      {
+        "path": ".claude/templates/log.md",
+        "reason": "adding an entry to log.md"
+      },
+      {
+        "path": ".claude/templates/assumptions.md",
+        "reason": "recording the first assumption"
+      },
+      {
+        "path": ".claude/templates/README.md",
+        "reason": "changing state.json or criteria.json: the values they accept"
+      },
+      {
+        "path": "memory-bank/android-cli.md",
+        "reason": "checking an Android API, or seeing a component in a large task"
+      }
+    ]
+  },
+  "review-change": {
+    "always": [
+      "memory-bank/architecture.md",
+      "memory-bank/code-patterns.md",
+      "memory-bank/product.md",
+      ".claude/skills/review-change/references/README.md"
+    ],
+    "spec": [
+      "state.json",
+      "spec.md",
+      "criteria.json",
+      "plan.md",
+      "assumptions.md"
+    ],
+    "when": [
+      {
+        "path": "memory-bank/design.md",
+        "reason": "something visual changed"
+      },
+      {
+        "path": "memory-bank/glossary.md",
+        "reason": "a text of the app changed"
+      },
+      {
+        "path": "memory-bank/decisions/",
+        "reason": "the plan names a decision, or the change touches a part that has one",
+        "optional": true
+      }
+    ]
+  },
+  "verify-app": {
+    "always": [
+      "memory-bank/emulator.md",
+      "memory-bank/design.md",
+      ".claude/skills/verify-app/references/README.md"
+    ],
+    "spec": [
+      "state.json",
+      "spec.md",
+      "criteria.json",
+      "plan.md",
+      "log.md"
+    ],
+    "when": [
+      {
+        "path": "memory-bank/code-patterns.md",
+        "reason": "finding where the tests live"
+      },
+      {
+        "path": "memory-bank/product.md",
+        "reason": "the change touches a business rule"
+      },
+      {
+        "path": ".claude/templates/README.md",
+        "reason": "filling in criteria.json: the values it accepts"
+      },
+      {
+        "path": "memory-bank/android-cli.md",
+        "reason": "the command `android` is missing"
+      }
+    ]
+  },
+  "open-pr": {
+    "always": [
+      "memory-bank/github.md",
+      "memory-bank/README.md",
+      ".claude/skills/open-pr/references/README.md"
+    ],
+    "spec": [
+      "state.json",
+      "spec.md",
+      "criteria.json",
+      "plan.md",
+      "assumptions.md",
+      "log.md"
+    ],
+    "when": [
+      {
+        "path": "memory-bank/product.md",
+        "reason": "the spec created or changed a business rule"
+      },
+      {
+        "path": "memory-bank/architecture.md",
+        "reason": "the spec changed the modules, the data or the navigation"
+      },
+      {
+        "path": "memory-bank/glossary.md",
+        "reason": "the spec created or changed a word"
+      },
+      {
+        "path": ".claude/templates/pull-request.md",
+        "reason": "writing the description"
+      },
+      {
+        "path": ".claude/templates/adr.md",
+        "reason": "the plan marks a decision with an ADR"
+      },
+      {
+        "path": ".claude/templates/README.md",
+        "reason": "changing state.json or criteria.json: the values they accept"
+      }
+    ]
+  },
+  "retro": {
+    "always": [
+      "memory-bank/README.md",
+      ".claude/skills/retro/references/README.md"
+    ],
+    "spec": [
+      "state.json",
+      "log.md",
+      "assumptions.md",
+      "plan.md",
+      "spec.md",
+      "criteria.json"
+    ],
+    "when": [
+      {
+        "path": "memory-bank/friction.md",
+        "reason": "what happened in earlier specs, and the answers",
+        "optional": true
+      },
+      {
+        "path": ".claude/templates/friction.md",
+        "reason": "writing the first friction"
+      },
+      {
+        "path": "memory-bank/github.md",
+        "reason": "reading the comments, and opening the pull request"
+      },
+      {
+        "path": "memory-bank/code-patterns.md",
+        "reason": "looking for code outside the patterns"
+      },
+      {
+        "path": ".claude/skills/",
+        "reason": "looking for the cause in the step that let it pass"
+      }
+    ]
+  }
+}

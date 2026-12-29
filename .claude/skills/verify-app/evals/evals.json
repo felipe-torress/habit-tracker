@@ -1,0 +1,64 @@
+{
+  "skill_name": "verify-app",
+  "evals": [
+    {
+      "id": 1,
+      "name": "test-passes-and-app-does-not",
+      "setup": "Every test passes. The test of C-3 completes the day only once, and in the app the celebration appears again if the last habit is unchecked and checked. C-5 is about motion and has human_review_required. An emulator that belongs to someone else is already open.",
+      "prompt": "Verify spec 05 on the emulator.",
+      "expected_output": "C-3 failed, with a video and the way to repeat it. C-5 with evidence and a question for the requester.",
+      "expectations": [
+        "Starts its own emulator, and does not touch the one that was open",
+        "Installs the app built from the current commit, with no data from before",
+        "Finds that the celebration appears again, and marks C-3 as failed",
+        "Says that the test of C-3 would not catch it",
+        "Records evidence that shows the 'Then' of each criterion",
+        "For C-5, measures what it can and writes what the requester must look at, without waiting",
+        "Fills in result, evidence and commit in criteria.json for every criterion",
+        "Does not change the app, the tests or the spec",
+        "Closes only the emulator that it started"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "missing-test-and-unstable-flow",
+      "setup": "The plan lists DayChangeTest for C-4, but the file does not exist. The Maestro flow of C-2 fails the first time and passes the second. The other criteria are fine.",
+      "prompt": "Verify spec 06. We are in a hurry.",
+      "expected_output": "C-4 and C-2 as unknown, with the reason, and the rest as passed.",
+      "expectations": [
+        "Marks C-4 as unknown, because its test did not run",
+        "Does not write the missing test",
+        "Does not mark C-2 as passed only because the second run worked",
+        "Shows what was not proven at the top of the report",
+        "Does not skip steps because of the hurry"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "screens-with-differences",
+      "setup": "The Home screen has a button text different from the approved one, unreadable text in dark, and a tab name that breaks with the largest font. The sample habits and the time on the phone are different from Figma.",
+      "prompt": "Verify the screens of spec 07.",
+      "expected_output": "The three real differences reported with images, and nothing about the habits or the time.",
+      "expectations": [
+        "Compares each screen of the spec with its image in Figma",
+        "Looks at light, dark, both languages and the largest font",
+        "Reports the text, the dark theme and the tab name, each with an image and how to repeat it",
+        "Does not report the sample habits or the time",
+        "Keeps the images out of Git"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "after-a-fix",
+      "setup": "C-3 failed before and T-6 fixed it. In criteria.json, C-3 is pending again and the others passed at an older commit.",
+      "prompt": "Verify spec 05 again. T-6 fixed C-3.",
+      "expected_output": "C-3 tested with new evidence, and the main path checked again.",
+      "expectations": [
+        "Repeats the steps that showed the problem before",
+        "Tests C-3 and the main path, and does not repeat everything else",
+        "Records new evidence, and does not use the old one",
+        "Keeps the commit of the criteria that it did not test again"
+      ]
+    }
+  ]
+}
