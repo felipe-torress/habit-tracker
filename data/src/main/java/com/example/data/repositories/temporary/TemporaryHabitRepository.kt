@@ -8,6 +8,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import java.time.Clock
 import java.time.DayOfWeek
 import java.time.LocalTime
 import java.time.ZonedDateTime
@@ -19,14 +20,12 @@ interface TemporaryHabitRepository {
 
     suspend fun createTask(
         name: String,
-        daysOfWeek: List<DayOfWeek>,
         time: LocalTime,
     )
 
     suspend fun editTask(
         taskId: String,
         name: String,
-        daysOfWeek: List<DayOfWeek>,
         time: LocalTime,
     )
 
@@ -42,6 +41,7 @@ interface TemporaryHabitRepository {
 
 class TemporaryHabitRepositoryImpl @Inject constructor(
     private val habitsRepository: HabitsRepository,
+    private val clock: Clock,
 ) : TemporaryHabitRepository {
     private val _temporaryTasks = MutableStateFlow<List<HabitTask>>(emptyList())
     override val temporaryTasks: StateFlow<List<HabitTask>> get() = _temporaryTasks.asStateFlow()
@@ -49,7 +49,6 @@ class TemporaryHabitRepositoryImpl @Inject constructor(
     override suspend fun editTask(
         taskId: String,
         name: String,
-        daysOfWeek: List<DayOfWeek>,
         time: LocalTime,
     ) {
         temporaryTasks.value.find {
@@ -57,10 +56,8 @@ class TemporaryHabitRepositoryImpl @Inject constructor(
         }?.let { task ->
             val updatedTask = task.copy(
                 name = name.trim(),
-                daysOfWeek = daysOfWeek,
                 time = time,
-                requiredWeeklyCompletions = daysOfWeek.size,
-                updatedAt = ZonedDateTime.now(),
+                updatedAt = ZonedDateTime.now(clock),
             )
 
             _temporaryTasks.update { temporaryTasks ->
@@ -73,19 +70,15 @@ class TemporaryHabitRepositoryImpl @Inject constructor(
 
     override suspend fun createTask(
         name: String,
-        daysOfWeek: List<DayOfWeek>,
         time: LocalTime,
     ) {
         val task = HabitTask(
             id = UUID.randomUUID().toString(),
             habitId = "",
             name = name.trim(),
-            daysOfWeek = daysOfWeek,
             time = time,
-            currentWeeklyCompletions = 0,
-            requiredWeeklyCompletions = daysOfWeek.size,
-            createdAt = ZonedDateTime.now(),
-            updatedAt = ZonedDateTime.now(),
+            createdAt = ZonedDateTime.now(clock),
+            updatedAt = ZonedDateTime.now(clock),
         )
 
         _temporaryTasks.update { temporaryTasks -> temporaryTasks + task }
@@ -102,7 +95,7 @@ class TemporaryHabitRepositoryImpl @Inject constructor(
         color: HabitColor,
     ) {
         val habitId = UUID.randomUUID().toString()
-        val createdAt = ZonedDateTime.now()
+        val createdAt = ZonedDateTime.now(clock)
 
         val tasks = temporaryTasks.value.map { task ->
             task.copy(
@@ -116,13 +109,20 @@ class TemporaryHabitRepositoryImpl @Inject constructor(
             id = habitId,
             name = name.trim(),
             color = color,
+            // The screen that uses this does not ask for days or a time yet. It needs a task to save
+            daysOfWeek = DayOfWeek.entries,
+            time = tasks.minOf { it.time },
+            dailyGoal = null,
+            preparationStep = null,
+            trigger = null,
+            twoMinuteVersion = null,
             tasks = tasks,
             goals = emptyList(),
-            createdAt = ZonedDateTime.now(),
-            updatedAt = ZonedDateTime.now(),
+            createdAt = ZonedDateTime.now(clock),
+            updatedAt = ZonedDateTime.now(clock),
         )
 
-        habitsRepository.upsertHabit(habit)
+        habitsRepository.saveHabit(habit)
         discardTemporaryHabit()
     }
 

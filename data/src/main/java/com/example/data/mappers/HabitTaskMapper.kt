@@ -9,9 +9,6 @@ fun HabitTask.asHabitTaskEntity() =
         habitId = habitId,
         name = name,
         time = time,
-        currentWeeklyCompletions = currentWeeklyCompletions,
-        requiredWeeklyCompletions = requiredWeeklyCompletions,
-        daysOfWeek = daysOfWeek,
         createdAt = createdAt,
         updatedAt = updatedAt,
     )
@@ -22,9 +19,6 @@ fun HabitTaskEntity.asHabitTask() =
         habitId = habitId,
         name = name,
         time = time,
-        currentWeeklyCompletions = currentWeeklyCompletions,
-        requiredWeeklyCompletions = requiredWeeklyCompletions,
-        daysOfWeek = daysOfWeek,
         createdAt = createdAt,
         updatedAt = updatedAt,
     )

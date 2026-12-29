@@ -28,11 +28,9 @@ import com.example.habittracker.ui.screens.habits.model.ColorUI
 import com.example.habittracker.ui.screens.habits.model.HabitTaskUIData
 import com.example.habittracker.ui.theme.HabitTrackerTokens
 import com.example.habittracker.ui.theme.HabitTrackerTypography
-import com.example.habittracker.ui.utils.datetime.toDaysOfWeekText
 import com.example.habittracker.ui.utils.datetime.toLocalizedTime
 import com.example.habittracker.ui.utils.previews.Mocks
 import com.example.habittracker.ui.utils.testTags.TestTagState
-import java.time.DayOfWeek
 import java.time.LocalTime
 
 @Composable
@@ -59,7 +57,6 @@ fun HabitTaskCard(
         )
 
         DateTimeInfo(
-            daysOfWeek = task.daysOfWeek,
             time = task.time,
             testTagState = TestTagState(testTag),
         )
@@ -98,7 +95,6 @@ fun Header(
 
 @Composable
 private fun DateTimeInfo(
-    daysOfWeek: List<DayOfWeek>,
     time: LocalTime,
     testTagState: TestTagState,
     modifier: Modifier = Modifier,
@@ -108,28 +104,11 @@ private fun DateTimeInfo(
         verticalArrangement = Arrangement.spacedBy(4.dp),
         modifier = modifier.fillMaxWidth(),
     ) {
-        DaysOfWeek(
-            daysOfWeek = daysOfWeek,
-            modifier = Modifier.testTag("${testTagState.origin}DaysOfWeek"),
-        )
-
         Time(
             time = time,
             modifier = Modifier.testTag("${testTagState.origin}Time"),
         )
     }
-}
-
-@Composable
-private fun DaysOfWeek(
-    daysOfWeek: List<DayOfWeek>,
-    modifier: Modifier = Modifier,
-) {
-    DateTimeInfoItem(
-        info = daysOfWeek.toDaysOfWeekText(),
-        iconResId = R.drawable.ic_repeat_16dp,
-        modifier = modifier,
-    )
 }
 
 @Composable

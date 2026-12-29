@@ -78,6 +78,7 @@ fun HabitCard(
         )
         Content(
             tasks = tasks,
+            daysPerWeek = daysOfWeek.size,
             color = color,
             onAddTaskClick = onAddTaskClick,
             testTagState = localTestTagState,
@@ -166,6 +167,7 @@ private fun RepeatInfo(
 @Composable
 private fun Content(
     tasks: List<HabitTaskUIData>,
+    daysPerWeek: Int,
     color: ColorUI,
     testTagState: TestTagState,
     onAddTaskClick: () -> Unit,
@@ -182,6 +184,7 @@ private fun Content(
         if (tasks.isNotEmpty()) {
             TasksSection(
                 tasks = tasks,
+                daysPerWeek = daysPerWeek,
                 iconColor = iconColor,
                 color = color,
                 testTagState = testTagState,
@@ -199,6 +202,7 @@ private fun Content(
 @Composable
 private fun TasksSection(
     tasks: List<HabitTaskUIData>,
+    daysPerWeek: Int,
     iconColor: Color,
     color: ColorUI,
     testTagState: TestTagState,
@@ -214,8 +218,9 @@ private fun TasksSection(
         TaskItem(
             name = task.name,
             time = task.time,
-            maximumProgress = task.requiredWeeklyCompletions,
-            currentProgress = task.currentWeeklyCompletions,
+            maximumProgress = daysPerWeek,
+            // Nothing records what was done yet
+            currentProgress = 0,
             color = color,
             testTagState = testTagState.index(index),
         )

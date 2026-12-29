@@ -12,9 +12,6 @@ object Mocks {
         id = UUID.randomUUID().toString(),
         name = MockConstants.habitTask_title_1,
         time = MockConstants.localTime_11_00_AM,
-        currentWeeklyCompletions = 2,
-        requiredWeeklyCompletions = 10,
-        daysOfWeek = MockConstants.daysOfWeek_1,
     )
 
     val habitTaskUIData_2 = habitTaskUIData_1.copy(
@@ -39,6 +36,11 @@ object Mocks {
             habitTaskUIData_3,
         ),
         color = ColorUI.BLUE,
+        time = MockConstants.localTime_11_00_AM,
+        dailyGoal = null,
+        preparationStep = null,
+        trigger = null,
+        twoMinuteVersion = null,
     )
 
     val habitUIData_purple = habitUIData_1.copy(
@@ -53,13 +55,11 @@ object Mocks {
     //region --- TaskEntryUIData ---
     val taskEntryUIData_1 = TaskEntryUIData(
         name = MockConstants.habitTask_title_1,
-        daysOfWeek = MockConstants.daysOfWeek_1,
         time = MockConstants.localTime_11_00_AM,
     )
 
     val taskEntryUIData_empty = TaskEntryUIData(
         name = "",
-        daysOfWeek = emptyList(),
         time = null,
     )
     //endregion

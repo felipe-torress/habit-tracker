@@ -13,6 +13,12 @@ fun Habit.asHabitEntity() =
         createdAt = createdAt,
         updatedAt = updatedAt,
         color = color,
+        daysOfWeek = daysOfWeek,
+        time = time,
+        dailyGoal = dailyGoal,
+        preparationStep = preparationStep,
+        triggerMoment = trigger,
+        twoMinuteVersion = twoMinuteVersion,
     )
 
 fun Habit.asPopulatedHabit() =
@@ -29,6 +35,12 @@ fun HabitEntity.asHabit() =
         createdAt = createdAt,
         updatedAt = updatedAt,
         color = color,
+        daysOfWeek = daysOfWeek,
+        time = time,
+        dailyGoal = dailyGoal,
+        preparationStep = preparationStep,
+        trigger = triggerMoment,
+        twoMinuteVersion = twoMinuteVersion,
         tasks = emptyList(),
         goals = emptyList(),
     )

@@ -5,9 +5,10 @@ import kotlinx.coroutines.flow.Flow
 
 interface HabitsRepository {
     /**
-     * Upsert a [Habit]
+     * Saves a [Habit] and its tasks together, and sets the date of the change.
+     * Tasks that are no longer in the habit are deleted. Its goals are not touched.
      */
-    suspend fun upsertHabit(habit: Habit)
+    suspend fun saveHabit(habit: Habit)
 
     /**
      * Deletes a [Habit]

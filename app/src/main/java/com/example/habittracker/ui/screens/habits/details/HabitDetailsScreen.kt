@@ -216,6 +216,7 @@ fun SuccessContent(
             ) {
                 tasksSection(
                     tasks = habit.tasks,
+                    daysOfWeek = habit.daysOfWeek,
                     color = habit.color,
                     testTagState = testTagState,
                     onEditTaskClick = onEditTaskClick,

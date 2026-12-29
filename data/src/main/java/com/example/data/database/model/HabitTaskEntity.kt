@@ -4,7 +4,6 @@ import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.PrimaryKey
-import java.time.DayOfWeek
 import java.time.LocalTime
 import java.time.ZonedDateTime
 import java.util.UUID
@@ -32,12 +31,6 @@ data class HabitTaskEntity(
     val habitId: String,
     val name: String,
     val time: LocalTime,
-    @ColumnInfo(name = "current_weekly_completions")
-    val currentWeeklyCompletions: Int,
-    @ColumnInfo(name = "required_weekly_completions")
-    val requiredWeeklyCompletions: Int,
-    @ColumnInfo(name = "days_of_week")
-    val daysOfWeek: List<DayOfWeek>,
     @ColumnInfo(name = "created_at")
     val createdAt: ZonedDateTime,
     @ColumnInfo(name = "updated_at")

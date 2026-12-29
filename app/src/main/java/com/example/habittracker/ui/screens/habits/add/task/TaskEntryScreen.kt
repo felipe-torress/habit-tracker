@@ -28,13 +28,11 @@ import com.example.habittracker.ui.composables.topbar.TopBar
 import com.example.habittracker.ui.screens.habits.add.task.TaskEntryDialogType.Confirmation.Delete.getDialogResources
 import com.example.habittracker.ui.screens.habits.add.task.composables.ConfirmTaskButton
 import com.example.habittracker.ui.screens.habits.add.task.composables.DeleteTaskButton
-import com.example.habittracker.ui.screens.habits.add.task.section.DaysOfWeekSection
 import com.example.habittracker.ui.screens.habits.add.task.section.TimeSection
 import com.example.habittracker.ui.screens.habits.model.TaskEntryUIData
 import com.example.habittracker.ui.theme.HabitTrackerTokens
 import com.example.habittracker.ui.utils.previews.Mocks
 import com.example.habittracker.ui.utils.testTags.TestTagState
-import java.time.DayOfWeek
 import java.time.LocalTime
 
 @Composable
@@ -74,7 +72,6 @@ fun TaskEntryRoute(
         isConfirmEnabled = isConfirmEnabled,
         onCloseClick = navigateBack,
         updateTaskName = viewModel::updateName,
-        onDayOfWeekClick = viewModel::onDayOfWeekClick,
         onTimeClick = viewModel::onTimeClick,
         onTimePickerDismiss = viewModel::onTimePickerDismiss,
         onTimePickerConfirm = viewModel::onTimePickerConfirm,
@@ -93,7 +90,6 @@ fun TaskEntryScreen(
     dialogCallbacks: DialogCallbacks,
     isConfirmEnabled: Boolean,
     onCloseClick: () -> Unit,
-    onDayOfWeekClick: (DayOfWeek) -> Unit,
     updateTaskName: (String) -> Unit,
     onTimeClick: () -> Unit,
     onTimePickerDismiss: () -> Unit,
@@ -123,7 +119,6 @@ fun TaskEntryScreen(
             taskEntryData = taskEntryData,
             updateTaskName = updateTaskName,
             testTagState = testTagState,
-            onDayOfWeekClick = onDayOfWeekClick,
             onTimeClick = onTimeClick,
             isTimePickerVisible = isTimePickerVisible,
             onTimePickerConfirm = onTimePickerConfirm,
@@ -148,7 +143,6 @@ private fun Content(
     taskEntryData: TaskEntryUIData,
     updateTaskName: (String) -> Unit,
     testTagState: TestTagState,
-    onDayOfWeekClick: (DayOfWeek) -> Unit,
     onTimeClick: () -> Unit,
     isTimePickerVisible: Boolean,
     onTimePickerConfirm: (time: LocalTime?) -> Unit,
@@ -173,12 +167,6 @@ private fun Content(
             labelIconResId = R.drawable.ic_habits_16dp,
             placeholder = stringResource(id = R.string.task_entry_screen_task_name_text_field_placeholder),
             testTagState = testTagState.type("TaskName"),
-        )
-
-        DaysOfWeekSection(
-            selectedDaysOfWeek = taskEntryData.daysOfWeek,
-            onDayOfWeekClick = onDayOfWeekClick,
-            testTagState = testTagState.section("DaysOfWeekSection")
         )
 
         TimeSection(
@@ -234,9 +222,8 @@ private class AddTaskScreenPreviewParameterProvider : PreviewParameterProvider<A
 @Composable
 private fun AddTaskScreenPreview(@PreviewParameter(AddTaskScreenPreviewParameterProvider::class) previewData: AddTaskScreenPreviewData) {
     val name = previewData.taskEntryData.name
-    val daysOfWeek = previewData.taskEntryData.daysOfWeek
     val time = previewData.taskEntryData.time
-    val isConfirmEnabled = name.isNotBlank() && daysOfWeek.isNotEmpty() && time != null
+    val isConfirmEnabled = name.isNotBlank() && time != null
 
     TaskEntryScreen(
         taskEntryData = previewData.taskEntryData,
@@ -247,7 +234,6 @@ private fun AddTaskScreenPreview(@PreviewParameter(AddTaskScreenPreviewParameter
         dialogType = TaskEntryDialogType.Confirmation.Delete,
         dialogCallbacks = DialogCallbacks.BasicDialog(),
         onCloseClick = {},
-        onDayOfWeekClick = {},
         updateTaskName = {},
         onTimeClick = {},
         onTimePickerDismiss = {},

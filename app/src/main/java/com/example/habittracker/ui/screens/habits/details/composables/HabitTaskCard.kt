@@ -32,6 +32,7 @@ import com.example.habittracker.ui.theme.HabitTrackerTokens
 import com.example.habittracker.ui.theme.HabitTrackerTypography
 import com.example.habittracker.ui.utils.datetime.toDaysOfWeekText
 import com.example.habittracker.ui.utils.datetime.toLocalizedTime
+import com.example.habittracker.ui.utils.previews.MockConstants
 import com.example.habittracker.ui.utils.previews.Mocks
 import com.example.habittracker.ui.utils.testTags.TestTagState
 import java.time.DayOfWeek
@@ -40,6 +41,7 @@ import java.time.LocalTime
 @Composable
 fun HabitTaskCard(
     task: HabitTaskUIData,
+    daysOfWeek: List<DayOfWeek>,
     color: ColorUI,
     onEditClick: (taskId: String) -> Unit,
     testTagState: TestTagState,
@@ -66,10 +68,11 @@ fun HabitTaskCard(
         )
 
         Info(
-            daysOfWeek = task.daysOfWeek,
+            daysOfWeek = daysOfWeek,
             time = task.time,
-            maximumProgress = task.requiredWeeklyCompletions,
-            currentProgress = task.currentWeeklyCompletions,
+            maximumProgress = daysOfWeek.size,
+            // Nothing records what was done yet
+            currentProgress = 0,
             color = color,
             testTagState = innerTestTag,
         )
@@ -238,6 +241,7 @@ private fun ProgressInfo(
 private data class HabitTaskCardPreviewData(
     val task: HabitTaskUIData = Mocks.habitTaskUIData_1,
     val color: ColorUI = ColorUI.BLUE,
+    val daysOfWeek: List<DayOfWeek> = MockConstants.daysOfWeek_1,
 )
 
 private class HabitTaskCardPreviewParameterProvider : PreviewParameterProvider<HabitTaskCardPreviewData> {
@@ -258,6 +262,7 @@ private fun HabitTaskCardPreview(
 ) {
     HabitTaskCard(
         task = previewData.task,
+        daysOfWeek = previewData.daysOfWeek,
         color = previewData.color,
         onEditClick = {},
         testTagState = TestTagState("HabitTaskCardPreview"),

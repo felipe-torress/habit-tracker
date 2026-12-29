@@ -1,9 +1,8 @@
 package com.example.data.database.dao
 
 import androidx.room.Dao
-import androidx.room.Insert
-import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import androidx.room.Upsert
 import com.example.data.database.model.HabitTaskEntity
 import kotlinx.coroutines.flow.Flow
 
@@ -13,16 +12,10 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface HabitTaskDao {
     /**
-     * Inserts a list of Tasks
+     * Inserts a Task, or updates it without touching what is linked to it
      */
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertHabitTasks(goals: List<HabitTaskEntity>)
-
-    /**
-     * Inserts a new Tasks
-     */
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertHabitTask(goal: HabitTaskEntity)
+    @Upsert
+    suspend fun upsertHabitTask(task: HabitTaskEntity)
 
     /**
      * Deletes a Tasks

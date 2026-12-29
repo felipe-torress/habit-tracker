@@ -31,6 +31,12 @@ fun PopulatedHabit.asHabit() =
         createdAt = habit.createdAt,
         updatedAt = habit.updatedAt,
         color = habit.color,
+        daysOfWeek = habit.daysOfWeek,
+        time = habit.time,
+        dailyGoal = habit.dailyGoal,
+        preparationStep = habit.preparationStep,
+        trigger = habit.triggerMoment,
+        twoMinuteVersion = habit.twoMinuteVersion,
         goals = goals.map(GoalEntity::asGoal),
         tasks = tasks.map(HabitTaskEntity::asHabitTask),
     )

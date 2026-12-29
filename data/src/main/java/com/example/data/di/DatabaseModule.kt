@@ -1,8 +1,8 @@
 package com.example.data.di
 
 import android.content.Context
-import androidx.room.Room
 import com.example.data.database.HabitTrackerDatabase
+import com.example.data.database.buildHabitTrackerDatabase
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -17,10 +17,5 @@ internal object DatabaseModule {
     @Singleton
     fun providersHabitTrackerDatabase(
         @ApplicationContext context: Context,
-    ): HabitTrackerDatabase =
-        Room.databaseBuilder(
-            context = context,
-            klass = HabitTrackerDatabase::class.java,
-            name = "habit-tracker-database",
-        ).build()
+    ): HabitTrackerDatabase = buildHabitTrackerDatabase(context)
 }

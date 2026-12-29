@@ -21,7 +21,6 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
-import java.time.DayOfWeek
 import java.time.LocalTime
 import javax.inject.Inject
 
@@ -78,17 +77,6 @@ class TaskEntryViewModel @Inject constructor(
     //region --- Callbacks ---
     fun updateName(name: String) = _taskEntryData.update { it.updateName(name) }
 
-    fun onDayOfWeekClick(day: DayOfWeek) {
-        _taskEntryData.update { taskEntryData ->
-            val daysOfWeek = taskEntryData.daysOfWeek.toMutableList()
-            if (daysOfWeek.contains(day)) {
-                taskEntryData.removeDayOfWeek(day)
-            } else {
-                taskEntryData.addDayOfWeek(day)
-            }
-        }
-    }
-
     fun onTimeClick() = _isTimePickerVisible.update { true }
 
     fun onTimePickerDismiss() = _isTimePickerVisible.update { false }
@@ -144,11 +132,10 @@ class TaskEntryViewModel @Inject constructor(
     private fun updateSavedTask() {
         viewModelScope.launch(Dispatchers.IO) {
             val taskId = taskId ?: return@launch
-            _taskEntryData.value.getValidDataAndPerformAction { name, daysOfWeek, time ->
+            _taskEntryData.value.getValidDataAndPerformAction { name, time ->
                 habitTasksRepository.updateHabitTask(
                     habitTaskId = taskId,
                     name = name,
-                    daysOfWeek = daysOfWeek,
                     time = time,
                 )
                 navigateBack()
@@ -158,12 +145,11 @@ class TaskEntryViewModel @Inject constructor(
 
     private fun addSavedTask() {
         viewModelScope.launch(Dispatchers.IO) {
-            _taskEntryData.value.getValidDataAndPerformAction { name, daysOfWeek, time ->
+            _taskEntryData.value.getValidDataAndPerformAction { name, time ->
                 habitId?.let { habitId ->
                     habitTasksRepository.createHabitTask(
                         habitId = habitId,
                         name = name,
-                        daysOfWeek = daysOfWeek,
                         time = time,
                     )
                     navigateBack()
@@ -197,12 +183,11 @@ class TaskEntryViewModel @Inject constructor(
 
     private fun editTemporaryTask() {
         viewModelScope.launch(Dispatchers.IO) {
-            _taskEntryData.value.getValidDataAndPerformAction { name, daysOfWeek, time ->
+            _taskEntryData.value.getValidDataAndPerformAction { name, time ->
                 taskId?.let { taskId ->
                     temporaryHabitRepository.editTask(
                         taskId = taskId,
                         name = name,
-                        daysOfWeek = daysOfWeek,
                         time = time,
                     )
 
@@ -214,10 +199,9 @@ class TaskEntryViewModel @Inject constructor(
 
     private fun addTemporaryTask() {
         viewModelScope.launch(Dispatchers.IO) {
-            _taskEntryData.value.getValidDataAndPerformAction { name, daysOfWeek, time ->
+            _taskEntryData.value.getValidDataAndPerformAction { name, time ->
                 temporaryHabitRepository.createTask(
                     name = name,
-                    daysOfWeek = daysOfWeek,
                     time = time,
                 )
                 navigateBack()

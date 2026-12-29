@@ -33,9 +33,11 @@ import com.example.habittracker.ui.screens.habits.model.tokens
 import com.example.habittracker.ui.theme.HabitTrackerTypography
 import com.example.habittracker.ui.utils.compose.rememberInteractionsSource
 import com.example.habittracker.ui.utils.testTags.TestTagState
+import java.time.DayOfWeek
 
 fun LazyListScope.tasksSection(
     tasks: List<HabitTaskUIData>,
+    daysOfWeek: List<DayOfWeek>,
     color: ColorUI,
     onEditTaskClick: (taskId: String) -> Unit,
     onAddTask: () -> Unit,
@@ -51,6 +53,7 @@ fun LazyListScope.tasksSection(
         if (tasks.isNotEmpty()) {
             tasksList(
                 tasks = tasks,
+                daysOfWeek = daysOfWeek,
                 color = color,
                 onEditTaskClick = onEditTaskClick,
                 testTagState = testTagState,
@@ -68,6 +71,7 @@ fun LazyListScope.tasksSection(
 
 private fun LazyListScope.tasksList(
     tasks: List<HabitTaskUIData>,
+    daysOfWeek: List<DayOfWeek>,
     color: ColorUI,
     onEditTaskClick: (taskId: String) -> Unit,
     testTagState: TestTagState,
@@ -78,6 +82,7 @@ private fun LazyListScope.tasksList(
 
         HabitTaskCard(
             task = task,
+            daysOfWeek = daysOfWeek,
             color = color,
             onEditClick = onEditTaskClick,
             testTagState = testTagState.index(index),

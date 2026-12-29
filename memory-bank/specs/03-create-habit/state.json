@@ -3,7 +3,7 @@
   "branch": "feature/03-create-habit",
   "target_branch": "develop",
   "pull_request": null,
-  "updated_at": "2026-12-29T00:35:04-03:00",
+  "updated_at": "2026-12-29T00:41:36-03:00",
   "design_required": true,
   "phase": "implement",
   "status": "in_progress",
@@ -14,7 +14,7 @@
     "pull_request": null
   },
   "tasks": {
-    "T-1": "pending",
+    "T-1": "done",
     "T-2": "pending",
     "T-3": "pending",
     "T-4": "pending",
@@ -26,7 +26,7 @@
     "T-10": "pending",
     "T-11": "pending"
   },
-  "last_check": null,
+  "last_check": {"when": "2026-12-29T00:41:36-03:00", "command": "sh gradlew ktlintCheck testDebugUnitTest assembleDebug", "result": "passed"},
   "blocker": null,
-  "next_step": "In a new session, use build-spec to start T-1 of plan.md: export version 1 of the database before changing any table"
+  "next_step": "Start T-2 of plan.md. The database and migration tests of T-1 compile and have not run: they run on the emulator after T-11"
 }

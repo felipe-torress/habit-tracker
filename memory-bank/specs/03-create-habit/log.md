@@ -368,3 +368,25 @@ entry that names the old one.
   points, now in `spec.md`: two quick taps save one task, tasks keep the order they were added, and a
   name that matches two groups of suggestions uses the first one in the table.
 - **Evidence:** in the chat, by voice, for the version of the commit `35c803c`
+
+## L-36 · T-1 done
+
+- **When:** 2026-12-29T00:41:36-03:00
+- **Type:** task done
+- **What happened:** version 1 of the database was exported to `data/schemas` before any table
+  changed. Version 2 gives habits their days, time and the four answers, and tasks lose their days
+  and weekly counts, with a migration written by hand. `saveHabit` saves a habit and its tasks in
+  one transaction and sets the date of the change, so the caller only gives the creation date.
+  Nothing uses `REPLACE`, new tasks get their own ID, and the repositories take the date from a
+  `Clock`. The task form no longer asks for days, and the cards and details read the days of the
+  habit. A log message of the task form wrote the typed name, and no longer does. For later tasks:
+  the tasks of a habit are read with no `ORDER BY`, so their order is the one of the rows in SQLite,
+  and `DayOfWeekPicker` has no caller until the new form.
+- **Evidence:** `sh gradlew ktlintCheck testDebugUnitTest assembleDebug` passed. The only unit
+  tests are the two examples of the project. `LocalHabitsRepositoryTest`,
+  `LocalHabitTasksRepositoryTest`, `Migration1To2Test` and `DatabaseUpgradeTest` compile with
+  `sh gradlew :data:assembleDebugAndroidTest` and did **not** run, as the plan leaves the emulator
+  for after T-11. Apart from them, the SQL of the migration ran in a temporary SQLite database
+  built from `1.json`: the rows were as expected, and columns and links equal to `2.json`. That was
+  not the SQLite of Android, and Room did not validate it. The app was not opened.
+- **Assumptions:** S-1, S-2

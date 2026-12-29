@@ -127,7 +127,7 @@ class HabitDetailsViewModel @Inject constructor(
             val habitUIState = habitUIState.value
             val habit = habit.value
             if (habitUIState is HabitDetailsUIState.Success && habit != null) {
-                habitsRepository.upsertHabit(habit.copy(name = _temporaryHabitName.value))
+                habitsRepository.saveHabit(habit.copy(name = _temporaryHabitName.value))
             }
         }
         dismissDialog()

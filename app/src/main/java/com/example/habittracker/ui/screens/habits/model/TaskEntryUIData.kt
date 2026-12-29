@@ -2,24 +2,14 @@ package com.example.habittracker.ui.screens.habits.model
 
 import com.example.data.model.HabitTask
 import timber.log.Timber
-import java.time.DayOfWeek
 import java.time.LocalTime
 
 data class TaskEntryUIData(
     val name: String = "",
-    val daysOfWeek: List<DayOfWeek> = emptyList(),
     val time: LocalTime? = null,
 ) {
     fun isValidToSave(): Boolean {
-        return name.isNotBlank() && daysOfWeek.isNotEmpty() && time != null
-    }
-
-    fun addDayOfWeek(dayOfWeek: DayOfWeek): TaskEntryUIData {
-        return copy(daysOfWeek = daysOfWeek + dayOfWeek)
-    }
-
-    fun removeDayOfWeek(dayOfWeek: DayOfWeek): TaskEntryUIData {
-        return copy(daysOfWeek = daysOfWeek - dayOfWeek)
+        return name.isNotBlank() && time != null
     }
 
     fun updateName(newName: String): TaskEntryUIData {
@@ -30,13 +20,11 @@ data class TaskEntryUIData(
         return copy(time = newTime)
     }
 
-    suspend fun getValidDataAndPerformAction(
-        block: suspend (name: String, daysOfWeek: List<DayOfWeek>, time: LocalTime) -> Unit,
-    ) {
+    suspend fun getValidDataAndPerformAction(block: suspend (name: String, time: LocalTime) -> Unit) {
         if (isValidToSave()) {
-            block(name, daysOfWeek, time!!)
+            block(name, time!!)
         } else {
-            Timber.e("Task entry is not valid to save: name=$name, daysOfWeek=$daysOfWeek, time=$time")
+            Timber.e("Task entry is not valid to save")
         }
     }
 }
@@ -44,7 +32,6 @@ data class TaskEntryUIData(
 fun HabitTask.toTaskEntryUIData(): TaskEntryUIData {
     return TaskEntryUIData(
         name = name,
-        daysOfWeek = daysOfWeek,
         time = time,
     )
 }
