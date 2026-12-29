@@ -270,6 +270,15 @@
       "result": "pending",
       "evidence": null,
       "commit": null
+    },
+    {
+      "id": "C-31",
+      "title": "The details show only the answers filled in",
+      "human_review_required": false,
+      "tests": [],
+      "result": "pending",
+      "evidence": null,
+      "commit": null
     }
   ]
 }

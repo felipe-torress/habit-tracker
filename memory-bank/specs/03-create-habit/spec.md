@@ -1,8 +1,6 @@
 # 03 · Create a habit
 
-**Design required:** yes. Figma is missing the empty Habits screen, the "Write your own" field,
-the discard warning, the edit version of the form, a card with nothing below its title, and
-tasks in the new form, cards and details. "Your plan" and the cards also change.
+**Design required:** yes. The screens and the texts are in "Screens" and "App texts".
 
 ## Why
 
@@ -33,6 +31,8 @@ such as "Walk", created in seconds, with optional help to make it easier to keep
 - The Habits screen gets new cards. The add button moves to the bottom right corner.
 - The details screen shows the days and time, and the tasks, which can be added, edited and
   deleted there as today. Deleting the habit stays there too.
+- The details screen also shows the preparation step, the trigger and the 2-minute version, only
+  the ones filled in.
 - The app's font becomes Plus Jakarta Sans on every screen.
 - The name under the app's icon becomes "Todia". Names in the code do not change.
 - The whole app is in English and Portuguese. It follows the phone: Portuguese on a phone in
@@ -331,6 +331,15 @@ Examples:
 Given the phone is in English
 When I open each screen and dialog
 Then every text of the app is in English, the days of the week and TalkBack included
+```
+
+### C-31 · The details show only the answers filled in
+
+```gherkin
+Given "Walk" has a preparation step and a trigger, and no 2-minute version
+When I open its details
+Then I see the preparation step and the trigger
+And nothing about a 2-minute version
 ```
 
 ## Screens

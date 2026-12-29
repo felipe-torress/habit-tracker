@@ -296,3 +296,13 @@ entry that names the old one.
 - **What happened:** the requester found the message of a failed save too long. It becomes only "The
   habit was not saved.", with "Try again". In Portuguese, "O hábito não foi salvo."
 - **Evidence:** in the chat
+
+## L-29 · Design approved
+
+- **When:** 2026-12-29T00:16:45-03:00
+- **Type:** approval
+- **What happened:** the requester approved the design: the 30 screens in light and dark, the texts
+  in English and Portuguese, and the change of the spec in point 2 of L-20. The details now also
+  show the preparation step, the trigger and the 2-minute version, with the new criterion C-31.
+  Nothing of L-20 is open.
+- **Evidence:** in the chat, by voice, for the version of the commit `f958f79`
