@@ -145,8 +145,10 @@ class EnglishScreensTest {
             .performScrollTo()
             .performClick()
         checkEnglish("the delete habit warning")
-        app.onNodeWithText(english.getString(R.string.dialog_text_cancel)).performClick()
-        app.waitForIdle()
+        // Deleted, not cancelled: the tests that run after this one start with no habits
+        app.onNodeWithText(english.getString(R.string.dialog_text_delete)).performClick()
+        app.waitFor(hasTestTag("HabitsListScreenAddHabitButton"))
+        checkEnglish("the list, after deleting the habit")
     }
 
     // Every text and TalkBack description on the screen, with the dialogs that are open, must be English
