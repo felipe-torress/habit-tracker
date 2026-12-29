@@ -39,15 +39,15 @@ object MockConstants {
     //region --- Strings ---
 
     // Add Habit
-    val add_habit_button_title: String = "Adicione Hábito"
+    val add_habit_button_title: String = "Add habit"
 
     // Habit
-    val habit_title_1: String = "Execitar Regularmente"
+    val habit_title_1: String = "Exercise regularly"
 
     // Habit Task
-    val habitTask_title_1: String = "Fazer pré-treino"
-    val habitTask_title_2: String = "Ir à Academia"
-    val habitTask_title_3: String = "Fazer Yoga"
+    val habitTask_title_1: String = "Warm up before training"
+    val habitTask_title_2: String = "Go to the gym"
+    val habitTask_title_3: String = "Do yoga"
 
     //endregion
 }

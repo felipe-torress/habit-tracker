@@ -1029,3 +1029,25 @@ entry that names the old one.
     data or string resources.
   - A dialog is a separate window, so `DialogsPreview` and the dialog part of `GenericDialogPartsPreview` may not show
     in the preview panel. Not checked.
+
+## L-71 · T-11 done: the old texts, components and previews are removed, and the screens are recorded
+
+- **When:** 2026-12-29T04:56:40-03:00
+- **Type:** task done
+- **What happened:** the last task of the spec. Deleted: the 15 texts of "No longer used" (the `add_habit_screen_*`, `habit_details_screen_*`, `task_entry_screen_*` and the other keys listed in the spec) from `values/strings.xml` and `values-pt/strings.xml`, with the old-texts block at the end. A search of the whole project, tests included, found no other text without a use. Deleted code: `containerStrong` (with its three colors `vividGreen200`, `vividBlue200`, `vividPurple200`, and `red500`, which only the old code read), `labelIconResId` and the icon of `Label` in `TextField.kt`, `DIUtils.kt` (`activityHiltViewModel`, used only by the old details screen), `TaskEntryUIData.updateTime` and `getValidDataAndPerformAction` (used only by the old task view model), the two older previews of `BottomBar.kt` that held only commented code, and the drawables `ic_alert_16dp`, `ic_clock_16dp`, `ic_habits_16dp`, `ic_plus_16dp` and `ic_repeat_16dp`, which only the old screens used. Portuguese sample data is now English in `GenericDialog.kt`, `TextField.kt` and `MockConstants.kt`.
+  - Added `app/src/androidTest/java/com/example/habittracker/ui/language/EnglishScreensTest.kt` (C-30). It sets the app to `en-US`, walks through the new habit, its two steps, a task, the details, an edit and the three dialogs of discarding, deleting a task and deleting a habit, and checks every text and TalkBack description against the English texts of the app, the day names, times and numbers, and the texts the test typed. It puts the language back in a rule, also on failure.
+  - Added `.maestro/03-every-screen.yaml` (C-16, C-18, C-27, C-30), which takes an image of each frame from 1a to 7c and of 8a to 8d, named with the frame, the theme and the font size. The header says how to run it four times, with the theme and the font set from outside. It cannot reach 3e and 7b; the header says so.
+  - Added `.maestro/03-update-from-version-1.yaml` (C-13). The header says how to prepare the habits with develop's app and how to install the new one over it without clearing data. The flow does not clear the state.
+  - Left unchanged: `criteria.json` already names these files.
+- **Evidence:**
+  - `sh gradlew ktlintFormat`: BUILD SUCCESSFUL.
+  - `sh gradlew ktlintCheck testDebugUnitTest assembleDebug assembleDebugAndroidTest :app:lintDebug`: BUILD SUCCESSFUL. Unit tests of `app`: 115 run, 0 failures, 0 errors, 0 skipped, the same number as after T-12.
+  - The check of the texts: each string in `values/strings.xml` is used by the code, the tests or the flows (none unused). `values/strings.xml` and `values-pt/strings.xml` have the same 98 keys, with no Portuguese outside the suggestion words, which are Portuguese on purpose.
+  - Lint, `UnusedResources` (11 left, none from this spec's files except the one listed below) and `MissingTranslation` (0). The left ones: the `colors.xml` values of the template (`purple_200`, `purple_500`, `purple_700`, `teal_200`, `teal_700`, `black`, `white`), `ic_launcher_background` and `ic_launcher_foreground`, which the template created and this spec did not change, and `dialog_text_save`, which is kept because `AppTextsTest` checks it against the App texts table.
+- **Not run:** the emulator tests, `EnglishScreensTest` among them, and the Maestro flows: `03-every-screen` in its four runs and `03-update-from-version-1` after the install over develop's app. The app was not opened on an emulator. `03-edit-habit` and `03-everything-is-saved` were not run either. The previews were not rendered.
+- **Assumptions:** S-27 (the test restores the language with the reset command, not verified on the emulator), S-28 (the flow's long name and the frames it leaves out), S-29 (the palette values removed)
+- **Doubts:**
+  - `EnglishScreensTest` types into "Write your own" with `isFocused()`. If the field does not get the focus after the tap, the step fails and the test must be fixed, not the app.
+  - The lint text report says `dialog_text_save` is unused, but `AppTextsTest` needs it. Either the table of the spec is wrong about it, or the key is kept only for the test: the requester should decide.
+  - `daysOfWeek_weekDays`, `daysOfWeek_allDays`, `toHabitTask`, the `TestTagState.appendTo*` helpers and the other raw palette colors were not used before this spec either, so they are not removed.
+  - The check of the 40-character name in `03-every-screen.yaml` is the only one that goes to 200% with a long name. Frame 7b is not reachable in the app.

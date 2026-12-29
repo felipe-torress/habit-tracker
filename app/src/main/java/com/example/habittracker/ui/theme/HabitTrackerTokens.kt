@@ -15,7 +15,6 @@ import androidx.compose.ui.graphics.Color
  * @property accent Progress bars, checked boxes and completed days.
  * @property onAccent Icons on top of [accent].
  * @property container Card header, progress track and chips.
- * @property containerStrong Start of the habit details header gradient.
  * @property surface Card background.
  * @property onContainer Text and icons on top of [container] and [surface].
  */
@@ -24,7 +23,6 @@ data class HabitColorTokens(
     val accent: Color,
     val onAccent: Color,
     val container: Color,
-    val containerStrong: Color,
     val surface: Color,
     val onContainer: Color,
 )
@@ -69,7 +67,6 @@ val lightHabitTrackerPalette = HabitTrackerPalette(
         accent = HabitTrackerColors.vividGreen500,
         onAccent = HabitTrackerColors.white,
         container = HabitTrackerColors.vividGreen100,
-        containerStrong = HabitTrackerColors.vividGreen200,
         surface = HabitTrackerColors.vividGreen50,
         onContainer = HabitTrackerColors.vividGreen800,
     ),
@@ -77,7 +74,6 @@ val lightHabitTrackerPalette = HabitTrackerPalette(
         accent = HabitTrackerColors.vividBlue500,
         onAccent = HabitTrackerColors.white,
         container = HabitTrackerColors.vividBlue100,
-        containerStrong = HabitTrackerColors.vividBlue200,
         surface = HabitTrackerColors.vividBlue50,
         onContainer = HabitTrackerColors.vividBlue800,
     ),
@@ -85,7 +81,6 @@ val lightHabitTrackerPalette = HabitTrackerPalette(
         accent = HabitTrackerColors.vividPurple500,
         onAccent = HabitTrackerColors.white,
         container = HabitTrackerColors.vividPurple100,
-        containerStrong = HabitTrackerColors.vividPurple200,
         surface = HabitTrackerColors.vividPurple50,
         onContainer = HabitTrackerColors.vividPurple800,
     ),
@@ -120,8 +115,6 @@ val darkHabitTrackerPalette = HabitTrackerPalette(
         accent = Color(0xFF00A58D),
         onAccent = Color(0xFFFFFFFF),
         container = Color(0xFF00574B),
-        // Not in Figma for dark: same as container until the details screen is rebuilt (T-9)
-        containerStrong = Color(0xFF00574B),
         surface = Color(0xFF0B2A25),
         onContainer = Color(0xFF8FE8D5),
     ),
@@ -129,7 +122,6 @@ val darkHabitTrackerPalette = HabitTrackerPalette(
         accent = Color(0xFF3D9EFF),
         onAccent = Color(0xFFFFFFFF),
         container = Color(0xFF0B4F8A),
-        containerStrong = Color(0xFF0B4F8A),
         surface = Color(0xFF0E2438),
         onContainer = Color(0xFFB3DDFF),
     ),
@@ -137,7 +129,6 @@ val darkHabitTrackerPalette = HabitTrackerPalette(
         accent = Color(0xFFCF3AD9),
         onAccent = Color(0xFFFFFFFF),
         container = Color(0xFF6A0070),
-        containerStrong = Color(0xFF6A0070),
         surface = Color(0xFF2E0F31),
         onContainer = Color(0xFFF4BDF8),
     ),

@@ -287,3 +287,36 @@ request. Doubts with a high impact are not here: they stop the work.
 - **Affects:** `TaskEntryScreen.kt`, the content of the task screen and the group of its buttons
 - **To undo:** set the gap of the title block and the buttons to the values the frame shows on a device
 - **Answer:** none yet
+
+## S-27 · The test that puts the app back in English restores the language it had
+
+- **Status:** waiting
+- **When:** 2026-12-29T04:56:40-03:00
+- **Question:** EnglishScreensTest sets the app language with `cmd locale set-app-locales` and reads the old one with `cmd locale get-app-locales`. When the old list is empty, it puts it back with an empty `--locales ""`. Is that the right way to reset the app to the phone's language?
+- **Why this answer:** the emulator notes only show how to set a language, not how to clear it. The test is written so that it does not depend on the phone's language. It has not run yet.
+- **Other option:** clear the app's data after the test, with `pm clear`, which is simpler, but it erases what the person keeps in the app
+- **Affects:** `EnglishScreensTest.kt`, its rule `appLanguage`
+- **To undo:** delete the reset of the language and leave the test to set `en-US` only
+- **Answer:** none yet
+
+## S-28 · The longest name in the flow is the 40-character name of the form, and the frames that need an error or an old name are left out
+
+- **Status:** waiting
+- **When:** 2026-12-29T04:56:40-03:00
+- **Question:** `03-every-screen.yaml` names the first habit "Walk the dog around the lake before work" (40 characters) so that 8d has a long name. The frames 3e, 7b and the dialog for a habit that could not be opened are not in the flow, because the app cannot reach them on the emulator. Is it right to leave them out and say so in the header?
+- **Why this answer:** a name of 40 characters is the most the form saves, so it is the real long name. A saved name longer than 40 can only come from an old version, and a failed save or load needs a fault the flow cannot make. Those cases have unit and UI tests (C-19, the rule of saved names).
+- **Other option:** a shorter name, which would show less of the 200% layout, or an image of 7b taken from the unit tests
+- **Affects:** `.maestro/03-every-screen.yaml`, its header and the names of the images
+- **To undo:** change the name in the flow and in its header, and remove the mention of the three frames
+- **Answer:** none yet
+
+## S-29 · Three palette colors and one red that only the old code read are removed
+
+- **Status:** waiting
+- **When:** 2026-12-29T04:56:40-03:00
+- **Question:** `containerStrong` is removed with the colors it read, `vividGreen200`, `vividBlue200` and `vividPurple200`, and `red500` is removed because the code of develop read it and nothing reads it now. Should the palette keep them, as the Figma palette?
+- **Why this answer:** the palette values are plain constants that nothing reads now. Keeping them would leave lint and reviewers with dead values. Other palette values that were unused before this spec (`softBlue`, `green50` and others) are not removed, because this spec did not leave them.
+- **Other option:** keep the palette whole, as the source of the Figma variables
+- **Affects:** `HabitTrackerColors.kt`, `HabitTrackerTokens.kt`
+- **To undo:** add the four constants back, and add `containerStrong` to `HabitColorTokens` and to both palettes with the old values
+- **Answer:** none yet

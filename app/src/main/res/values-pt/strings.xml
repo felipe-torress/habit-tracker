@@ -226,31 +226,4 @@
         <item>Tomar café</item>
         <item>Acordar</item>
     </string-array>
-
-    <!-- Old texts, still used by the screens that T-11 removes. Not in the spec, so they keep the Portuguese. -->
-    <string name="habit_list_screen_no_habits_placeholder_title">Parece que você ainda não tem hábitos :(</string>
-    <string name="habit_list_screen_no_tasks_for_habit_warning_message">Você não tem tarefas para esse hábito</string>
-    <string name="add_habit_screen_toolbar_title">Adicionar Hábito</string>
-    <string name="add_habit_screen_habit_text_field_label">Hábito</string>
-    <string name="add_habit_screen_habit_text_field_placeholder">Digite o nome do hábito</string>
-    <string name="add_habit_screen_color_picker_section_title">Cor do Hábito</string>
-    <string name="add_habit_screen_add_task_section_title">Tarefas</string>
-    <string name="add_habit_screen_add_task_section_description">Crie pequenas tarefas associadas a este hábito. Dessa maneira, você será capaz de gerenciar tarefas mais facilmente, e ter uma melhor percepção de avanço</string>
-    <string name="add_habit_screen_add_task_button_title">Adicionar Tarefa</string>
-    <string name="add_habit_screen_add_habit_button_title">Adicionar Hábito</string>
-    <string name="add_habit_screen_ready_to_start_section_title">Pronto para começar?</string>
-    <string name="task_entry_screen_task_name_text_field_label">Tarefa</string>
-    <string name="task_entry_screen_task_name_text_field_placeholder">Digite o nome da tarefa</string>
-    <string name="task_entry_screen_days_of_week_section_title">Repete às/aos</string>
-    <string name="task_entry_screen_time_picker_label">Hora</string>
-    <string name="task_entry_screen_time_picker_placeholder">Selecione uma hora</string>
-    <string name="habit_details_screen_toolbar_title">Hábito</string>
-    <string name="habit_details_screen_tasks_section_title">Tarefas</string>
-    <string name="habit_details_screen_tasks_section_description">Crie pequenas tarefas associadas a este hábito. Dessa maneira, você será capaz de gerenciar tarefas mais facilmente, e ter uma melhor percepção de avanço</string>
-    <string name="habit_details_screen_task_card_weekly_goal">Meta semanal</string>
-    <plurals name="habit_card_tasks_header_title">
-        <item quantity="one">Tarefa</item>
-        <item quantity="other">Tarefas</item>
-    
-    </plurals>
 </resources>

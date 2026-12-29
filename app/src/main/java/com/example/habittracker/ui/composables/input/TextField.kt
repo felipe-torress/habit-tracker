@@ -1,6 +1,5 @@
 package com.example.habittracker.ui.composables.input
 
-import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
@@ -11,12 +10,10 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -27,7 +24,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -61,7 +57,6 @@ fun HabitTrackerTextField(
     modifier: Modifier = Modifier,
     placeholder: String? = null,
     label: String? = null,
-    @DrawableRes labelIconResId: Int? = null,
     maxCharacters: Int? = null,
     errorMessage: String? = null,
     onDone: (() -> Unit)? = null,
@@ -120,7 +115,6 @@ fun HabitTrackerTextField(
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Label(
                             label = label,
-                            iconResId = labelIconResId,
                             color = labelColor,
                             testTagState = innerTestTagState,
                             modifier = Modifier.weight(1f),
@@ -182,7 +176,6 @@ private fun Placeholder(
 @Composable
 private fun Label(
     label: String?,
-    @DrawableRes iconResId: Int?,
     color: Color,
     testTagState: TestTagState,
     modifier: Modifier = Modifier,
@@ -192,17 +185,6 @@ private fun Label(
         verticalAlignment = Alignment.CenterVertically,
         modifier = modifier,
     ) {
-        iconResId?.let {
-            Icon(
-                painter = painterResource(iconResId),
-                contentDescription = null,
-                tint = color,
-                modifier = Modifier
-                    .size(16.dp)
-                    .testTag("${testTagState.origin}LabelIcon"),
-            )
-        }
-
         label?.let {
             Text(
                 text = label,
@@ -217,15 +199,14 @@ private fun Label(
 //region MARK: --- Preview ---
 private data class HabitTrackerTextFieldPreviewData(
     val value: String = "",
-    val placeholder: String = "Qual o nome do seu hábito?",
-    val label: String = "Hábito",
-    val iconResId: Int = R.drawable.ic_habits_16dp,
+    val placeholder: String = "What do you want to do?",
+    val label: String = "Name",
 )
 
 private class HabitTrackerTextFieldPreviewProvider : PreviewParameterProvider<HabitTrackerTextFieldPreviewData> {
     override val values = sequenceOf(
         HabitTrackerTextFieldPreviewData(),
-        HabitTrackerTextFieldPreviewData(value = "Hábito 1"),
+        HabitTrackerTextFieldPreviewData(value = "Read 10 pages"),
     )
 }
 
@@ -238,7 +219,6 @@ private fun HabitTrackerTextFieldPreview(
         value = previewData.value,
         placeholder = previewData.placeholder,
         label = previewData.label,
-        labelIconResId = previewData.iconResId,
         onValueChange = {},
         testTagState = TestTagState("HabitTrackerTextFieldPreview"),
     )
@@ -257,7 +237,6 @@ private fun HabitTrackerTextFieldPartsPreview() {
         ) {
             Label(
                 label = stringResource(R.string.habit_form_name_label),
-                iconResId = R.drawable.ic_habits_16dp,
                 color = HabitTrackerTokens.onSurfaceVariant,
                 testTagState = testTagState,
             )

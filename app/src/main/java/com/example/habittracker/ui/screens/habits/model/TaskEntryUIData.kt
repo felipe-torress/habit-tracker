@@ -2,7 +2,6 @@ package com.example.habittracker.ui.screens.habits.model
 
 import com.example.data.model.HabitTask
 import com.example.habittracker.ui.composables.input.characterCount
-import timber.log.Timber
 import java.time.LocalTime
 
 data class TaskEntryUIData(
@@ -24,19 +23,6 @@ data class TaskEntryUIData(
 
     fun updateName(newName: String): TaskEntryUIData {
         return copy(name = newName)
-    }
-
-    fun updateTime(newTime: LocalTime?): TaskEntryUIData {
-        return copy(time = newTime)
-    }
-
-    suspend fun getValidDataAndPerformAction(block: suspend (name: String, time: LocalTime) -> Unit) {
-        if (isValidToSave()) {
-            block(name, time!!)
-        } else {
-            // Nothing typed goes to the log
-            Timber.e("Task entry is not valid to save")
-        }
     }
 
     companion object {

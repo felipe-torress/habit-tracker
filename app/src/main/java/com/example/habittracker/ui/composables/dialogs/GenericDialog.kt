@@ -152,8 +152,8 @@ private fun DialogButton(
 
 //region --- Preview ---
 private data class GenericDialogPreviewData(
-    val title: String = "Ops, algo deu errado",
-    val description: String = "Sentimos muito, tivemos um problema :(",
+    val title: String = "Something went wrong",
+    val description: String = "It was not possible to do this now.",
     val positiveTitle: String = "OK",
     val negativeTitle: String? = null,
 )
@@ -164,8 +164,8 @@ private class GenericDialogPreviewParameterProvider : PreviewParameterProvider<G
         GenericDialogPreviewData(),
         // With Negative Action
         GenericDialogPreviewData(
-            positiveTitle = "Tentar de novo",
-            negativeTitle = "Cancelar",
+            positiveTitle = "Try again",
+            negativeTitle = "Cancel",
         ),
     )
 }

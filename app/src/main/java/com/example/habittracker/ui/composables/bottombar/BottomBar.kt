@@ -144,62 +144,6 @@ fun RowScope.HabitTrackerNavigationBarItem(
 //region --- Previews ---
 @Preview
 @Composable
-fun HabitTrackerNavigationHomeTabSelectedPreview() {
-//    val items = listOf("Home", "Profile")
-//    val icons = listOf(
-//        HabitTrackerIcons.AddUnselected,
-//        HabitTrackerIcons.PersonUnselected
-//    )
-//
-//    val selectedTabIndex = items.indexOf("Home")
-//
-//    HabitTrackerNavigationBar {
-//        items.forEachIndexed { index, item ->
-//            HabitTrackerNavigationBarItem(
-//                icon = {
-//                    Icon(
-//                        imageVector = icons[index],
-//                        contentDescription = item,
-//                    )
-//                },
-//                label = { Text(item) },
-//                selected = index == selectedTabIndex,
-//                onClick = { },
-//            )
-//        }
-//    }
-}
-
-@Preview
-@Composable
-fun HabitTrackerNavigationProfileTabSelectedPreview() {
-//    val items = listOf("Home", "Profile")
-//    val icons = listOf(
-//        HabitTrackerIcons.AddUnselected,
-//        HabitTrackerIcons.PersonUnselected
-//    )
-//
-//    val selectedTabIndex = items.indexOf("Profile")
-//
-//    HabitTrackerNavigationBar {
-//        items.forEachIndexed { index, item ->
-//            HabitTrackerNavigationBarItem(
-//                icon = {
-//                    Icon(
-//                        imageVector = icons[index],
-//                        contentDescription = item,
-//                    )
-//                },
-//                label = { Text(item) },
-//                selected = index == selectedTabIndex,
-//                onClick = { },
-//            )
-//        }
-//    }
-}
-
-@Preview
-@Composable
 private fun HabitTrackerBottomBarPreview() {
     HabitTrackerTheme {
         HabitTrackerBottomBar(
