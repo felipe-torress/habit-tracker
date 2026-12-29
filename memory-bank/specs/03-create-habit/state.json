@@ -3,9 +3,9 @@
   "branch": "feature/03-create-habit",
   "target_branch": "develop",
   "pull_request": null,
-  "updated_at": "2026-12-29T13:46:00-03:00",
+  "updated_at": "2026-12-29T13:46:07-03:00",
   "design_required": true,
-  "phase": "implement",
+  "phase": "review",
   "status": "in_progress",
   "approvals": {
     "spec": "2026-12-28T23:24:29-03:00",
@@ -34,5 +34,5 @@
     "result": "passed"
   },
   "blocker": null,
-  "next_step": "Bring in develop, then the independent review. Pending by decision of the requester (L-86): the database tests run once, on the final code, after develop is brought in and before the pull request, run by the conductor of the spec; the UI tests, EnterKeyTest included, stay skipped for now. Assumptions to confirm in the pull request: S-1 to S-8, S-10 to S-17, S-20 to S-34"
+  "next_step": "The independent review (develop had nothing new at b8174b4), then the validation. Pending by decision of the requester (L-86): the database tests run once, on the final code, after develop is brought in and before the pull request, run by the conductor of the spec; the UI tests, EnterKeyTest included, stay skipped for now. Assumptions to confirm in the pull request: S-1 to S-8, S-10 to S-17, S-20 to S-34"
 }
