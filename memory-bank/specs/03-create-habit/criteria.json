@@ -240,7 +240,8 @@
       "human_review_required": false,
       "tests": [
         { "type": "database", "file": "LocalHabitsRepositoryTest.kt" },
-        { "type": "maestro", "file": "03-everything-is-saved.yaml" }
+        { "type": "maestro", "file": "03-everything-is-saved.yaml" },
+        { "type": "unit", "file": "HabitFormViewModelTest.kt" }
       ],
       "result": "pending",
       "evidence": null,

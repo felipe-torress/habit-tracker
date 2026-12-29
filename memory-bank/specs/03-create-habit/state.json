@@ -3,9 +3,9 @@
   "branch": "feature/03-create-habit",
   "target_branch": "develop",
   "pull_request": null,
-  "updated_at": "2026-12-29T14:50:04-03:00",
+  "updated_at": "2026-12-29T14:53:53-03:00",
   "design_required": true,
-  "phase": "review",
+  "phase": "validate",
   "status": "in_progress",
   "approvals": {
     "spec": "2026-12-28T23:24:29-03:00",
@@ -36,5 +36,5 @@
     "result": "passed"
   },
   "blocker": null,
-  "next_step": "Review T-15, then validate. Before the pull request, the conductor runs the database tests once (L-86). UI tests are skipped for now by decision of the requester. The medium problems (L-93 to L-97, L-81) go in the pull request. Assumptions to confirm there: S-1 to S-8, S-10 to S-17, S-20 to S-36, S-38 and S-39"
+  "next_step": "Validate each criterion on the emulator, at the code of c3b03c5. The database tests already ran once and passed (L-108). UI tests are skipped for now by decision of the requester (L-86). The medium problems (L-93 to L-97, L-81) go in the pull request. Assumptions to confirm there: S-1 to S-8, S-10 to S-17, S-20 to S-36, S-38 and S-39"
 }

@@ -431,8 +431,8 @@ request. Doubts with a high impact are not here: they stop the work.
 - **Status:** waiting
 - **When:** 2026-12-29T14:49:27-03:00
 - **Question:** what do they do from the moment a task screen is asked for until the form is shown again?
-- **Why this answer:** a form that left under the task screen would wait to be shown again, and a recreation of the screen
-  forgets that wait: the form would stay with no way out. It lasts only while the screen changes.
+- **Why this answer:** a form that is covered should not decide to leave: its way back would only happen after the task
+  screen closes. It lasts only while the screen changes. "Save habit" also waits, so that no task is lost (L-102).
 - **Other option:** let them leave, and keep the pending way back in the view model
 - **Affects:** T-15, `HabitFormViewModel.onBackClick`
 - **To undo:** remove the check of `isTaskOpening` there

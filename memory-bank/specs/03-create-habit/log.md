@@ -1509,3 +1509,31 @@ entry that names the old one.
   - Not run: the UI tests and the database tests (L-86). The other flows run in the validation. The wiring of
     `onFormShown` in the route has no unit test: the flows that save after a task screen depend on it
 - **Assumptions:** S-35 (changed), S-37 (removed), S-39
+
+## L-106 · Third independent review: nothing serious, 1 medium
+
+- **When:** 2026-12-29T14:53:53-03:00
+- **Type:** review
+- **What happened:** the fixes of T-15 were reviewed at `c3b03c5`, only by reading. L-102 and L-103 are solved in every path found.
+- **The test that was removed:** the reason in L-105 is right, and no check of a criterion was lost. What is gone is a safety net: if a
+  later change lets a task screen stay open during a save, the task is lost with no message. Say it in the pull request.
+- **For the requester, in S-39:** "Save habit" also does nothing for about 300 ms while the form comes back from the task screen.
+- **Not rated:** a comment of 156 columns in `NavigationGuard.kt`, line 36, over the 125 of `code-patterns.md`.
+- **Not seen on a device:** the cases that depend on the time between two taps.
+
+## L-107 · The unit tests of C-20 were missing in criteria.json
+
+- **When:** 2026-12-29T14:53:53-03:00
+- **Type:** problem
+- **Rating:** medium. Corrected with this entry
+- **What happened:** the tests that protect the fix of L-102 were not listed. It is the third time (L-98, L-104).
+- **Evidence:** `criteria.json`
+- **Could have been caught by:** a script that compares the criteria named in the tests with `criteria.json`
+
+## L-108 · The database tests ran once, as the requester decided
+
+- **When:** 2026-12-29T14:53:53-03:00
+- **Type:** finding
+- **What happened:** all 20 passed, 0 failures, on the code of `c3b03c5`, with `sh gradlew :data:connectedDebugAndroidTest` on Android 14
+  (L-86). If the code of `data` changes after this, they have to run again.
+- **Could have been caught by:** nothing to catch
