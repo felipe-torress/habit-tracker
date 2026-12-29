@@ -110,3 +110,14 @@ entry that names the old one.
   only, and `MainActivityViewModel` keeps a ready-made color for the status bar.
 - **Evidence:** in the chat, `HabitTrackerApp.kt`, `HabitTrackerTokens.kt`,
   `MainActivityViewModel.kt`
+
+## L-12 · Tasks follow the days of the habit
+
+- **When:** 2026-12-28T23:14:20-03:00
+- **Type:** finding
+- **What happened:** the requester decided that a task has only its own time, and that the
+  preparation step is the only thing on another day, and must be tracked. This corrects L-06,
+  where tasks kept their own days. For the plan: tracking needs a record for each day, apart
+  from the habit, as the draft of spec 02 in Figma proposes (`prep_checks`). It has no screen in
+  this spec, so it is built with the one that shows it.
+- **Evidence:** in the chat

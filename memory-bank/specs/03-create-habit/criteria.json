@@ -111,7 +111,7 @@
     },
     {
       "id": "C-13",
-      "title": "Habits from the version before keep everything and get a time",
+      "title": "Habits from the version before keep their tasks and get days and a time",
       "human_review_required": false,
       "tests": [],
       "result": "pending",
@@ -239,6 +239,15 @@
       "id": "C-27",
       "title": "Everything can be read in dark",
       "human_review_required": true,
+      "tests": [],
+      "result": "pending",
+      "evidence": null,
+      "commit": null
+    },
+    {
+      "id": "C-28",
+      "title": "A task asks only for a name and a time",
+      "human_review_required": false,
       "tests": [],
       "result": "pending",
       "evidence": null,

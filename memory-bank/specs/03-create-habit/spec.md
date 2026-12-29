@@ -14,8 +14,11 @@ such as "Walk", created in seconds, with optional help to make it easier to keep
 
 - A habit is one action, with its own days and time. Every habit has a time, and it is the one
   that counts. The times of its tasks never change it.
-- Tasks stay as they are today, each with its own name, days and time, but become optional. A
-  habit works without any. They are added in "Make it easier", or later from the details.
+- Tasks become optional. A task has a name and its own time, and always happens on the days of
+  its habit. It no longer has days of its own. Tasks are added in "Make it easier", or later
+  from the details.
+- The preparation step is the only thing that happens on another day: the day before each day
+  of the habit.
 - Creating a habit takes two steps: "New habit" (what and when) and "Make it easier"
   (optional).
 - Only the name and the time are required. The days start with all seven selected.
@@ -25,7 +28,8 @@ such as "Walk", created in seconds, with optional help to make it easier to keep
 - Habits already saved keep their name, color and tasks. Their days are the days of their
   tasks, as the cards show today, or every day when there are no tasks. Their time is
   the earliest one of their tasks. The version before never saved a time for the habit itself,
-  so one with no tasks gets 08:00, only in this conversion. The person can change it.
+  so one with no tasks gets 08:00, only in this conversion. The person can change it. Tasks
+  that had different days now happen on all the days of the habit.
 - The Habits screen gets new cards. The add button moves to the bottom right corner.
 - The details screen shows the days and time, and the tasks, which can be added, edited and
   deleted there as today. Deleting the habit stays there too.
@@ -149,13 +153,13 @@ When I edit it to be only on weekdays and save
 Then "Walk" appears once, on weekdays at 07:00, with the same trigger
 ```
 
-### C-13 · Habits from the version before keep everything and get a time
+### C-13 · Habits from the version before keep their tasks and get days and a time
 
 ```gherkin
 Given the version before has a blue habit "Health" with <tasks>
 When I open the new version
 Then Habits shows "Health" in blue, <when>
-And its details show the same tasks, with the same days and times
+And its details show the same tasks, each with the same time
 
 Examples:
   | tasks                                                  | when                            |
@@ -227,8 +231,8 @@ And the form still has everything I filled in
 
 ```gherkin
 Given I am on "Make it easier" for the new habit "Health"
-When I add the task "Walk" on Mondays at 07:00 and save the habit
-Then the details of "Health" show "Walk", on Mondays at 07:00
+When I add the task "Walk" at 07:00 and save the habit
+Then the details of "Health" show "Walk", at 07:00
 ```
 
 ### C-21 · Two tasks added to a saved habit are both kept
@@ -296,6 +300,14 @@ Then every text and icon can be read, the phone's status bar included
 And no part stays in the light theme
 ```
 
+### C-28 · A task asks only for a name and a time
+
+```gherkin
+Given "Health" is saved for Mondays and Fridays
+When I add a task from its details
+Then I am asked for a name and a time, and not for days
+```
+
 ## Screens
 
 | Screen | Figma |
@@ -312,6 +324,7 @@ And no part stays in the light theme
 | "Write your own": the open field | To be designed |
 | "Your plan" as lines | To be designed. It replaces the sentence in 33:957 |
 | Tasks in "Make it easier" and on the cards | To be designed |
+| Adding and editing a task, without days | To be designed |
 | Discard warning | To be designed |
 | The form when editing | To be designed |
 | The form when saving fails | To be designed |
@@ -344,6 +357,9 @@ Where Figma differs from this spec, the spec wins: the cards have no count or ba
 - If the name changes, the suggestions change, but an answer already selected stays.
 - A task added or changed in the form is saved together with the habit. Discarding the form
   discards it too. In the details, each task is saved on its own, as today.
+- A task needs a name and a time. If the days of the habit change, its tasks follow.
+- The preparation step belongs to the day before. For a habit on Mondays, it is on Sunday. For a
+  habit of every day, it is every day, for the next one.
 - Nothing the person types reaches a log.
 - The trigger is only a text that reminds the person. It does nothing else, and never replaces
   the time.
@@ -416,14 +432,15 @@ screens to be designed enter with the design approval.
 ## Out of scope
 
 - Recording what was done each day, and with it the count and bar on the cards. It has to
-  exist before Home (05) can check habits off, and it follows Q-12. That spec also decides
-  what Home shows when a task falls on a day that is not one of the habit's days.
+  exist before Home (05) can check habits off, and it follows Q-12.
 - The switch to choose the theme. It comes with Profile, which is built last.
 - The app in English: a spec of its own.
 - A deadline, such as "by 18:00". Every time means "at".
 - The light that spreads when a card is tapped: spec 05, which builds that effect.
 - The new details screen, with week and history: spec 04.
 - Analytics events: spec 08.
+- Checking the preparation step on the day before, and tracking whether it was done: spec 07,
+  following Q-16. This spec only saves the step.
 - Reminders: spec 07.
 - Notifications based on the trigger, and help from AI to plan around it. Ideas for the future,
   with no spec yet. AI would have to respect guideline 8 of `product.md`: nothing the person
@@ -438,8 +455,8 @@ screens to be designed enter with the design approval.
 
 ### Q-2 · What happens to tasks, and to habits already saved?
 
-- **Answer:** The idea of tasks that exists today is kept, now optional. So saved habits keep
-  their tasks. An earlier answer, that each task became its own habit, no longer applies.
+- **Answer:** The idea of tasks that exists today is kept, now optional and without days of
+  their own (Q-8). So saved habits keep their tasks. An earlier answer, that each task became its own habit, no longer applies.
 - **Answered by:** requester for keeping tasks. For saved habits, the requester left the choice
   to the agent, because the app was never released
 
@@ -470,7 +487,8 @@ screens to be designed enter with the design approval.
 
 ### Q-8 · Do tasks have their own days and time?
 
-- **Answer:** Yes, as today. They are independent of each other.
+- **Answer:** Only their own time. The habit defines the days, and its tasks happen on the same
+  days. An earlier answer, that tasks also had their own days, no longer applies.
 - **Answered by:** requester
 
 ### Q-9 · Is the time required?
@@ -492,8 +510,8 @@ screens to be designed enter with the design approval.
 
 ### Q-12 · When is a habit with tasks done?
 
-- **Answer:** When all its tasks for that day are done. With no tasks that day, the person
-  checks the habit itself. Nothing in this spec shows it: it is here for whoever builds it.
+- **Answer:** When all its tasks are done that day. A habit with no tasks is checked by the
+  person directly. Nothing in this spec shows it: it is here for whoever builds it.
 - **Answered by:** requester, accepting the agent's suggestion
 
 ### Q-13 · Which time counts, the one of the habit or the ones of its tasks?
@@ -510,3 +528,9 @@ screens to be designed enter with the design approval.
 
 - **Answer:** The app follows the phone.
 - **Answered by:** requester, accepting the agent's suggestion
+
+### Q-16 · When does the preparation happen, and is it tracked?
+
+- **Answer:** On the day before the habit. It is the only thing that is not on the same day. The
+  app keeps track, for each day, of whether it was done.
+- **Answered by:** requester
