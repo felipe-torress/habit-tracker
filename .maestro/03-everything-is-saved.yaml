@@ -1,4 +1,6 @@
-# C-3: the habit and its tasks are saved together, and are still there after the app is closed and opened.
+# C-3: every field of both steps is filled in, with a written answer and a task. The habit and its task are saved
+# together, and are still there after the app is closed and opened. The card and the details show the days, the time,
+# the task and the answers. The goal and the color are read back by editing, in 03-edit-habit.
 # C-20: the task added in the form is saved with the habit, and the habit is at 18:00 and the task at 07:00.
 # C-24: a second habit, at 08:00 and with no tasks, is kept too.
 appId: com.example.habittracker
@@ -11,24 +13,44 @@ appId: com.example.habittracker
     timeout: 10000
 
 - tapOn: "Add habit"
-- tapOn: "What do you want to do?"
+- tapOn:
+    id: "NewHabitNameTextField"
 - inputText: "Health"
+- pressKey: Enter
+- tapOn:
+    id: "NewHabitGoalTextField"
+- inputText: "Sleep better"
+- pressKey: Enter
+- tapOn: "Purple"
+- tapOn: "Saturday"
+- tapOn: "Sunday"
+- assertVisible: "Weekdays"
 - tapOn: "Choose a time"
 - tapOn: "Type the time"
 - inputText: "1800"
 - tapOn: "OK"
 - tapOn: "Continue"
-- tapOn: "Purple"
+- tapOn: "Leave what you need in sight"
+# The second "Write your own" is the one of the trigger
 - tapOn:
-    text: "S"
-    index: 0
-- tapOn:
-    text: "S"
+    text: "Write your own"
     index: 1
+- inputText: "Feed the cat"
+- pressKey: Enter
+- scrollUntilVisible:
+    element:
+      text: "Do it for two minutes"
+    direction: DOWN
+- tapOn: "Do it for two minutes"
+- scrollUntilVisible:
+    element:
+      text: "Add task"
+    direction: DOWN
 - tapOn: "Add task"
 - tapOn:
     id: "TaskEntryScreenTaskNameTextField"
 - inputText: "Walk"
+- pressKey: Enter
 - tapOn:
     id: "TaskEntryScreenTimeField"
 - tapOn: "Type the time"
@@ -36,20 +58,36 @@ appId: com.example.habittracker
 - tapOn: "OK"
 - tapOn:
     id: "TaskEntryScreenConfirmTaskEntryButton"
-- assertVisible: "Walk"
+- scrollUntilVisible:
+    element:
+      text: "Walk"
+    direction: DOWN
 - tapOn: "Save habit"
 
-- tapOn: "Health"
-- assertVisible: "18:00"
-- assertVisible: "Walk"
-- assertVisible: "07:00"
-- pressKey: Back
+- assertVisible: "Health"
+- assertVisible: "Weekdays · 18:00 · 1 task"
+- assertVisible: "Night before"
+- assertVisible: "Leave what you need in sight"
 
-# The app is closed and opened again: the habit and its task are still there
+# The app is closed and opened again: the habit, its answers and its task are still there
 - killApp
 - launchApp:
     clearState: false
+- assertVisible: "Weekdays · 18:00 · 1 task"
 - tapOn: "Health"
+- assertVisible: "18:00"
+- assertVisible: "Weekdays"
+- assertVisible: "Leave what you need in sight"
+- assertVisible: "Feed the cat"
+- scrollUntilVisible:
+    element:
+      text: "Do it for two minutes"
+    direction: DOWN
+- assertVisible: "Do it for two minutes"
+- scrollUntilVisible:
+    element:
+      text: "07:00"
+    direction: DOWN
 - assertVisible: "Walk"
 - assertVisible: "07:00"
 - takeScreenshot: 03-everything-is-saved-after-restart
@@ -57,8 +95,10 @@ appId: com.example.habittracker
 
 # C-24: a second habit, at 08:00 and with no tasks, is closed and opened with the same result
 - tapOn: "Add habit"
-- tapOn: "What do you want to do?"
+- tapOn:
+    id: "NewHabitNameTextField"
 - inputText: "Read"
+- pressKey: Enter
 - tapOn: "Choose a time"
 - tapOn: "Type the time"
 - inputText: "0800"
@@ -69,5 +109,5 @@ appId: com.example.habittracker
 - launchApp:
     clearState: false
 - assertVisible: "Read"
-- assertVisible: "08:00"
+- assertVisible: "Every day · 08:00"
 - takeScreenshot: 03-everything-is-saved-second-habit

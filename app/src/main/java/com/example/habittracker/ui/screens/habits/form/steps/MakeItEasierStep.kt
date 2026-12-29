@@ -1,6 +1,7 @@
 package com.example.habittracker.ui.screens.habits.form.steps
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterExitState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -38,6 +39,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.habittracker.R
 import com.example.habittracker.ui.composables.buttons.AddTaskButton
 import com.example.habittracker.ui.composables.buttons.PrimaryButton
@@ -62,14 +64,17 @@ import com.example.habittracker.ui.screens.habits.model.tokens
 import com.example.habittracker.ui.theme.HabitTrackerTheme
 import com.example.habittracker.ui.theme.HabitTrackerTokens
 import com.example.habittracker.ui.theme.HabitTrackerTypography
+import com.example.habittracker.ui.utils.compose.ignoreTouchPadding
+import com.example.habittracker.ui.utils.compose.keepInViewWhileFocused
 import com.example.habittracker.ui.utils.datetime.daysLabelText
 import com.example.habittracker.ui.utils.datetime.toLocalizedTime
 import com.example.habittracker.ui.utils.previews.Mocks
 import com.example.habittracker.ui.utils.testTags.TestTagState
 
 // The second step: the answers that make the habit easier, the tasks, "Your plan" and the save.
-// The spacing comes from the frame 3d: 26 between the groups, 22 under the title, 10 between a question and its
-// options, 26 between the answers. While the keyboard is open, the button is hidden, as on the first step.
+// The spacing comes from the frames 3b, 3d and 3e: 26 between the groups, 22 under the title, 10 between a question
+// and its options (12 under a hint), 24 above the message or the button. While the keyboard is open, the button is
+// hidden, as on the first step.
 @Composable
 fun MakeItEasierStep(
     draft: HabitFormDraft,
@@ -124,7 +129,7 @@ fun MakeItEasierStep(
                             draft.days.daysLabelText(),
                             draft.time?.toLocalizedTime().orEmpty(),
                         ).filter { it.isNotEmpty() }.joinToString(" · "),
-                        style = HabitTrackerTypography.bodySmall,
+                        style = HabitTrackerTypography.bodySmall.copy(lineHeight = 20.sp),
                         color = HabitTrackerTokens.onSurfaceVariant,
                     )
                 }
@@ -133,7 +138,7 @@ fun MakeItEasierStep(
                     title = stringResource(R.string.habit_easier_prep_question),
                     hint = null,
                     selected = draft.preparation.selected,
-                    options = nightBefore.withOwnAnswer(draft.preparation.written),
+                    options = nightBefore.withOwnAnswer(draft.preparation),
                     ownField = draft.ownField,
                     color = color,
                     onAnswerClick = onAnswerClick,
@@ -149,7 +154,7 @@ fun MakeItEasierStep(
                 title = stringResource(R.string.habit_easier_trigger_question),
                 hint = null,
                 selected = draft.trigger.selected,
-                options = triggers.withOwnAnswer(draft.trigger.written),
+                options = triggers.withOwnAnswer(draft.trigger),
                 ownField = draft.ownField,
                 color = color,
                 onAnswerClick = onAnswerClick,
@@ -164,7 +169,7 @@ fun MakeItEasierStep(
                 title = stringResource(R.string.habit_easier_hard_days_question),
                 hint = stringResource(R.string.habit_easier_hard_days_hint),
                 selected = draft.twoMinuteVersion.selected,
-                options = twoMinute.withOwnAnswer(draft.twoMinuteVersion.written),
+                options = twoMinute.withOwnAnswer(draft.twoMinuteVersion),
                 ownField = draft.ownField,
                 color = color,
                 onAnswerClick = onAnswerClick,
@@ -193,7 +198,7 @@ fun MakeItEasierStep(
             isVisible = isSaveFailed,
             onTryAgainClick = onSaveClick,
             testTagState = TestTagState(testTagState.origin, "SaveFailed"),
-            modifier = Modifier.padding(top = 16.dp),
+            modifier = Modifier.padding(top = 24.dp),
         )
         if (!isKeyboardOpen) {
             PrimaryButton(
@@ -201,7 +206,7 @@ fun MakeItEasierStep(
                 text = stringResource(R.string.habit_easier_save),
                 enabled = !isSaving,
                 testTagState = TestTagState(testTagState.origin, "Save"),
-                modifier = Modifier.padding(vertical = 16.dp),
+                modifier = Modifier.padding(top = if (isSaveFailed) 16.dp else 24.dp, bottom = 16.dp),
             )
         }
     }
@@ -225,14 +230,26 @@ private fun AnswerQuestion(
 ) {
     val isOwnOpen = ownField?.question == question
     val focusRequester = remember { FocusRequester() }
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(text = title, style = HabitTrackerTypography.subtitle1, color = HabitTrackerTokens.onSurface)
+    Column(verticalArrangement = Arrangement.spacedBy(if (hint == null) 10.dp else 12.dp)) {
+        Column(
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+            modifier = Modifier.padding(top = if (hint == null) 0.dp else 2.dp),
+        ) {
+            Text(
+                text = title,
+                style = HabitTrackerTypography.subtitle1.copy(lineHeight = 22.sp),
+                color = HabitTrackerTokens.onSurface,
+            )
             hint?.let {
-                Text(text = it, style = HabitTrackerTypography.bodySmall, color = HabitTrackerTokens.onSurfaceVariant)
+                Text(
+                    text = it,
+                    style = HabitTrackerTypography.bodySmall.copy(lineHeight = 20.sp),
+                    color = HabitTrackerTokens.onSurfaceVariant,
+                )
             }
         }
-        OptionGroup {
+        // Each option has a touch area of 48 around a chip of 36
+        OptionGroup(modifier = Modifier.ignoreTouchPadding(vertical = 6.dp)) {
             options.forEachIndexed { index, option ->
                 OptionChip(
                     text = option,
@@ -267,6 +284,8 @@ private fun AnswerQuestion(
                 maxCharacters = HabitFormDraft.MAX_ANSWER_LENGTH,
                 testTagState = TestTagState(testTagState.origin, "OwnAnswer"),
                 focusRequester = focusRequester,
+                // The field opens while it takes the focus, so it is brought into view again when it is open
+                modifier = Modifier.keepInViewWhileFocused(isSettled = transition.currentState == EnterExitState.Visible),
             )
         }
     }
@@ -290,7 +309,7 @@ private fun TasksSection(
             )
             Text(
                 text = stringResource(R.string.habit_easier_tasks_hint),
-                style = HabitTrackerTypography.bodySmall,
+                style = HabitTrackerTypography.bodySmall.copy(lineHeight = 20.sp),
                 color = HabitTrackerTokens.onSurfaceVariant,
             )
         }
@@ -336,17 +355,17 @@ private fun YourPlan(
                 .testTag(testTagState.origin)
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(16.dp))
-                .background(color.tokens.container)
+                .background(color.tokens.surface)
                 .padding(16.dp),
         ) {
             Text(
                 text = stringResource(R.string.habit_easier_plan_title),
-                style = HabitTrackerTypography.caption,
+                style = HabitTrackerTypography.caption.copy(lineHeight = 17.sp),
                 color = color.tokens.onContainer,
             )
             Text(
                 text = draft.name.trim() + draft.goal.trim().takeIf { it.isNotEmpty() }?.let { ", $it" }.orEmpty(),
-                style = HabitTrackerTypography.bodyLarge,
+                style = HabitTrackerTypography.bodyLarge.copy(lineHeight = 22.sp),
                 color = HabitTrackerTokens.onSurface,
             )
             PlanLine(
@@ -395,7 +414,7 @@ private fun PlanLine(
                 withStyle(SpanStyle(color = color.tokens.onContainer)) { append(prefix) }
                 withStyle(SpanStyle(color = HabitTrackerTokens.onSurface)) { append(value) }
             },
-            style = HabitTrackerTypography.bodySmall,
+            style = HabitTrackerTypography.bodySmall.copy(lineHeight = 20.sp),
         )
     }
 }

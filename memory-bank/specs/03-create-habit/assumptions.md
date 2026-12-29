@@ -207,3 +207,50 @@ request. Doubts with a high impact are not here: they stop the work.
 - **Affects:** `HabitFormViewModel.onWriteOwnClick`
 - **To undo:** drop the confirmation and keep the field open for one question only
 - **Answer:** none yet
+
+## S-20 · The top bar of the form is 52 high
+
+- **Status:** waiting
+- **When:** 2026-12-29T04:19:00-03:00
+- **Question:** the frames start the content 4 under the area of the arrow, and the bar of Material is 64 high. What gives?
+- **Why this answer:** with 52 the content and the small title are where the frames have them. The arrow sits 2 lower.
+- **Other option:** keep the bar of 64, as on the task screen, with everything 12 lower than in the frames
+- **Affects:** `HabitFormScreen.kt`, both steps
+- **To undo:** remove `expandedHeight`
+- **Answer:** none yet
+
+## S-21 · The label "Time" changes on the task screen too
+
+- **Status:** waiting
+- **When:** 2026-12-29T04:19:00-03:00
+- **Question:** the form and the task screen share the time section. Does the label of frame 2a apply to both?
+- **Why this answer:** frame 4a has the same height of label and the same 10 to the field.
+- **Other option:** a parameter, so that only the form changes
+- **Affects:** `TimeSection.kt`
+- **To undo:** restore the style and the 8 of spacing
+- **Answer:** none yet
+
+## S-22 · Gaps are measured from what is drawn, and touch areas reach into them
+
+- **Status:** waiting
+- **When:** 2026-12-29T04:19:00-03:00
+- **Question:** an option is drawn 36 high and a day 44, with touch areas of 48. Where do the gaps of the frames start?
+- **Why this answer:** at what is drawn, as in Figma, and the touch areas keep 48. At 200%, where an option is taller than
+  its touch area, it reaches 6 into the gap above and below. The 2 that frames 2a and 3d add above "Time" and above the
+  question about hard days are copied.
+- **Other option:** gaps from the touch areas, up to 12 larger than in the frames
+- **Affects:** `NewHabitStep.kt`, `MakeItEasierStep.kt`, `IgnoreTouchPadding.kt`
+- **To undo:** remove the modifier
+- **Answer:** none yet
+
+## S-23 · The selected answer of another group is an option only while it is selected
+
+- **Status:** waiting
+- **When:** 2026-12-29T04:19:00-03:00
+- **Question:** after the name changes, a selected suggestion of the old group stays. And when the person taps it?
+- **Why this answer:** the plan says that the options are the suggestions, the selected answer and the written one. Once
+  cleared, it is none of them, and leaves the options. An answer the person wrote stays.
+- **Other option:** keep it as an option until the form is left, as a written answer
+- **Affects:** `withOwnAnswer`
+- **To undo:** keep the earlier selection in the draft
+- **Answer:** none yet

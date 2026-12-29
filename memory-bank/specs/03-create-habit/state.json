@@ -3,7 +3,7 @@
   "branch": "feature/03-create-habit",
   "target_branch": "develop",
   "pull_request": null,
-  "updated_at": "2026-12-29T02:11:04-03:00",
+  "updated_at": "2026-12-29T04:19:00-03:00",
   "design_required": true,
   "phase": "implement",
   "status": "in_progress",
@@ -21,17 +21,17 @@
     "T-5": "done",
     "T-6": "done",
     "T-7": "done",
-    "T-8": "in_progress",
+    "T-8": "done",
     "T-9": "done",
     "T-10": "pending",
     "T-11": "pending",
     "T-12": "pending"
   },
   "last_check": {
-    "when": "2026-12-29T02:11:04-03:00",
+    "when": "2026-12-29T04:19:00-03:00",
     "command": "sh gradlew ktlintCheck testDebugUnitTest assembleDebug assembleDebugAndroidTest",
     "result": "passed"
   },
   "blocker": null,
-  "next_step": "Finish T-8 with what L-64 lists, with a stronger model. Then T-10, T-12 with the previews, and T-11 last, with the tests on the emulator. Assumptions to confirm in the pull request: S-1 to S-8 and S-10 to S-17"
+  "next_step": "T-10: the pencil edits the habit in the same form, with C-26 for the edit. Then T-12 with the previews, and T-11 last, with the tests on the emulator. Assumptions to confirm in the pull request: S-1 to S-8, S-10 to S-17 and S-20 to S-23"
 }

@@ -3,6 +3,7 @@ package com.example.habittracker.ui.composables
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
@@ -15,6 +16,7 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.toSize
 import com.example.habittracker.R
 import com.example.habittracker.ui.composables.datetime.DayOfWeekPicker
 import com.example.habittracker.ui.composables.datetime.TimeField
@@ -44,49 +46,62 @@ class LargeFontTest {
 
     private val fortyCharacters = "Walk the dog around the lake before work"
 
-    // The two steps of the form, with the font at 200%: the same checks as the components above
+    // The two steps of the form, with the font at 200%: the same checks as the components above. Each step scrolls by
+    // itself, so each one has its own test
     @Test
-    fun theTwoStepsOfTheFormCutNoTextAndOverlapNothingAtTwiceTheFontSize() {
+    fun theFirstStepOfTheFormCutsNoTextAndOverlapsNothingAtTwiceTheFontSize() {
+        setContentAtTwiceTheFontSize {
+            NewHabitStep(
+                draft = Mocks.habitFormDraft_newFilled.copy(name = fortyCharacters),
+                isContinueEnabled = true,
+                isTimePickerVisible = false,
+                isKeyboardOpen = false,
+                onNameChange = {},
+                onGoalChange = {},
+                onColorClick = {},
+                onDayClick = {},
+                onTimeClick = {},
+                onTimePickerDismiss = {},
+                onTimePickerConfirm = {},
+                onContinueClick = {},
+                onTitleVisibilityChange = {},
+            )
+        }
+
+        assertNoCutAndNoOverlap()
+    }
+
+    @Test
+    fun theSecondStepOfTheFormCutsNoTextAndOverlapsNothingAtTwiceTheFontSize() {
+        setContentAtTwiceTheFontSize {
+            MakeItEasierStep(
+                draft = Mocks.habitFormDraft_easierFilled.copy(name = fortyCharacters),
+                isSaving = false,
+                isSaveFailed = true,
+                isKeyboardOpen = false,
+                onTitleVisibilityChange = {},
+                onAnswerClick = { _, _ -> },
+                onWriteOwnClick = {},
+                onOwnTextChange = {},
+                onOwnConfirm = {},
+                onAddTaskClick = {},
+                onTaskClick = {},
+                onSaveClick = {},
+            )
+        }
+
+        assertNoCutAndNoOverlap()
+    }
+
+    private fun setContentAtTwiceTheFontSize(content: @Composable () -> Unit) {
         composeTestRule.setContent {
             val density = LocalDensity.current
             CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale = 2f)) {
                 HabitTrackerTheme {
-                    Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
-                        NewHabitStep(
-                            draft = Mocks.habitFormDraft_newFilled.copy(name = fortyCharacters),
-                            isContinueEnabled = true,
-                            isTimePickerVisible = false,
-                            isKeyboardOpen = false,
-                            onNameChange = {},
-                            onGoalChange = {},
-                            onColorClick = {},
-                            onDayClick = {},
-                            onTimeClick = {},
-                            onTimePickerDismiss = {},
-                            onTimePickerConfirm = {},
-                            onContinueClick = {},
-                            onTitleVisibilityChange = {},
-                        )
-                        MakeItEasierStep(
-                            draft = Mocks.habitFormDraft_easierFilled.copy(name = fortyCharacters),
-                            isSaving = false,
-                            isSaveFailed = true,
-                            isKeyboardOpen = false,
-                            onTitleVisibilityChange = {},
-                            onAnswerClick = { _, _ -> },
-                            onWriteOwnClick = {},
-                            onOwnTextChange = {},
-                            onOwnConfirm = {},
-                            onAddTaskClick = {},
-                            onTaskClick = {},
-                            onSaveClick = {},
-                        )
-                    }
+                    content()
                 }
             }
         }
-
-        assertNoCutAndNoOverlap()
     }
 
     @Test
@@ -133,11 +148,23 @@ class LargeFontTest {
             .fetchSemanticsNodes()
         targets.forEachIndexed { index, first ->
             targets.drop(index + 1).forEach { second ->
-                val overlap = first.boundsInRoot.overlapArea(second.boundsInRoot)
+                // Two things that scroll together are compared where they are, seen or not. A thing that scrolls and
+                // one that is fixed are compared by what is seen of them, as one passes under the other
+                val overlap = if (first.isInScroll() == second.isInScroll()) {
+                    first.wholeBounds().overlapArea(second.wholeBounds())
+                } else {
+                    first.boundsInRoot.overlapArea(second.boundsInRoot)
+                }
                 assertTrue("Overlap between ${first.id} and ${second.id}", overlap <= 0f)
             }
         }
     }
+
+    private fun SemanticsNode.isInScroll(): Boolean =
+        generateSequence(parent) { it.parent }
+            .any { it.config.getOrNull(SemanticsProperties.VerticalScrollAxisRange) != null }
+
+    private fun SemanticsNode.wholeBounds(): Rect = Rect(positionInRoot, size.toSize())
 
     private fun Rect.overlapArea(other: Rect): Float {
         val width = minOf(right, other.right) - maxOf(left, other.left)

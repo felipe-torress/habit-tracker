@@ -15,6 +15,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarColors
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TopAppBarDefaults.pinnedScrollBehavior
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -26,6 +27,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.habittracker.R
 import com.example.habittracker.ui.theme.HabitTrackerTokens
@@ -48,12 +50,14 @@ fun TopBar(
     onActionButtonClick: () -> Unit = {},
     navigationIconColor: Color = HabitTrackerTokens.onSurface,
     titleStyle: TextStyle = HabitTrackerTypography.headline4,
+    expandedHeight: Dp = TopAppBarDefaults.TopAppBarExpandedHeight,
     modifier: Modifier = Modifier,
 ) {
     TopAppBar(
         title = { Title(title, titleStyle) },
         navigationIcon = { if (hasNavigationIcon) navigationIcon(onNavigationIconClick, navigationIconColor) },
         actions = { if (hasActionButton) actionButton(onActionButtonClick) },
+        expandedHeight = expandedHeight,
         scrollBehavior = pinnedScrollBehavior(),
         colors =
             TopAppBarColors(

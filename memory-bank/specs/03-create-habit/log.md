@@ -856,3 +856,46 @@ entry that names the old one.
 - **Evidence:** `Scaffold.kt` and `SystemBarsDefaultInsets.android.kt` of material3 1.3.1, where `contentWindowInsets` is
   `systemBars`; the pixels of the frames; the code. The full check run again: passed, 91 unit tests, 0 failures
 - **Could have been caught by:** running the UI tests of the task on an emulator, which the plan leaves for after T-11
+
+## L-65 · T-8: the keyboard, the options, the plan, the gaps and the tests that L-64 lists
+
+- **When:** 2026-12-29T04:19:00-03:00
+- **Type:** task done
+- **What happened:**
+  1. Keyboard: the content of the form has `imePadding` after it consumes the padding of the `Scaffold`, so the bar of
+     navigation is not counted twice. `keepInViewWhileFocused` brings the name, the goal and "Write your own" into view
+     when the keyboard opens, when their size changes and, for "Write your own", when its animation ends.
+  2. Options: `withOwnAnswer` takes the whole answer, and adds the selected and the written one, once each.
+     `MakeItEasierStepTest.eachQuestionShowsItsOwnOptions` now expects what C-5 says.
+  3. "Your plan" uses the `surface` of the habit.
+  4. `ThemeChangeTest` runs `MainActivity`, changes the night mode of the phone in the second step, expects a new activity,
+     dark pixels and everything filled in, and puts the night mode back in the `after` of a rule.
+  5. UI tests: no `performScrollTo` outside the scrolling column; "Try again" is tapped; the texts looked for are on the
+     screen; `LargeFontTest` draws each step in its own test (two scrolling steps inside another scrolling column cannot
+     be measured), and compares also what is out of sight. The keyboard test with a box of 200 dp is replaced by
+     `KeyboardTest`, with the real keyboard, one field of each step.
+  6. Maestro: whole texts; fields tapped by ID before typing; Enter closes the keyboard; color and days on the first step;
+     C-8 proves the answers by the lines of "Your plan" and the task, with the arrow and the back; C-10 opens again with
+     `stopApp: false`; C-23 now changes the time of the task, and did not before.
+  7. Gaps: the top bar of the form is 52 high, so the content starts at 104; the touch areas of the options and days are
+     left out of the gaps; line heights of the frames; "Every day" is 14 sp bold; the label "Time" is 18 sp with 10 to
+     the field, also on the task screen; 24 between the content and the message or the button.
+  8. `TimeSection` has a preview. The other composables that were changed already had one.
+- **Evidence:**
+  - `sh gradlew ktlintFormat`: BUILD SUCCESSFUL
+  - `sh gradlew ktlintCheck testDebugUnitTest assembleDebug assembleDebugAndroidTest`: BUILD SUCCESSFUL, 97 unit tests,
+    0 failures, 0 errors
+  - `HabitFormDraftTest`, before the fix of the options: `aSelectedSuggestionOfAnotherGroupStaysAsAnOption` and
+    `theSelectedAndTheWrittenAnswerBothStay` failed; after it, the class passed
+- **Frames compared:** metadata of `2a`, `3b`, `3d`, `3e` and `4a`; images of the light `2a`, `2b`, `3b`, `3d` and `4a`.
+  On `4a`, the label and the field of the time match. Sizes were compared in the code, not measured on a device.
+- **Not run:** the instrumented tests (`MakeItEasierStepTest`, `NewHabitStepTest`, `LargeFontTest`, `ThemeChangeTest`,
+  `KeyboardTest`, the database tests) and the Maestro flows. The fix of the keyboard was not seen on a device.
+- **Found, outside T-8:** by the code, the content of the task screen starts 28 lower than in `4a` (top bar of 64 and 16
+  of padding, against 104), and its groups are 24 apart, against 28.
+- **To check on the emulator:** typing a time such as "0700" in "Type the time" depends on how the picker of Material moves
+  from the hour to the minute, and was only read in its code. Minutes other than 00 may not arrive, so no flow asserts one.
+  Also the selectors by ID, and whether `killApp` with `stopApp: false` restores the screen.
+- **For T-10:** C-26 in the edit, and in `03-everything-is-saved` the goal and the color are read back only by editing.
+- **Assumptions:** S-20 to S-23
+- **Could have been caught by:** the tests above on the emulator, after T-11

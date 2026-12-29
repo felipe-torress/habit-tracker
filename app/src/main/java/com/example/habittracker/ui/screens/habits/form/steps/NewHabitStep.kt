@@ -21,9 +21,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.data.model.HabitColor
 import com.example.habittracker.R
 import com.example.habittracker.ui.composables.buttons.PrimaryButton
@@ -39,6 +41,8 @@ import com.example.habittracker.ui.screens.habits.model.tokens
 import com.example.habittracker.ui.theme.HabitTrackerTheme
 import com.example.habittracker.ui.theme.HabitTrackerTokens
 import com.example.habittracker.ui.theme.HabitTrackerTypography
+import com.example.habittracker.ui.utils.compose.ignoreTouchPadding
+import com.example.habittracker.ui.utils.compose.keepInViewWhileFocused
 import com.example.habittracker.ui.utils.datetime.daysLabelText
 import com.example.habittracker.ui.utils.previews.Mocks
 import com.example.habittracker.ui.utils.testTags.TestTagState
@@ -99,6 +103,7 @@ fun NewHabitStep(
                         label = stringResource(R.string.habit_form_name_label),
                         placeholder = stringResource(R.string.habit_form_name_placeholder),
                         maxCharacters = HabitFormDraft.MAX_NAME_LENGTH,
+                        modifier = Modifier.keepInViewWhileFocused(),
                     )
                     HabitTrackerTextField(
                         value = draft.goal,
@@ -107,6 +112,7 @@ fun NewHabitStep(
                         label = stringResource(R.string.habit_form_goal_label),
                         placeholder = stringResource(R.string.habit_form_goal_placeholder),
                         maxCharacters = HabitFormDraft.MAX_GOAL_LENGTH,
+                        modifier = Modifier.keepInViewWhileFocused(),
                     )
                 }
             }
@@ -138,7 +144,7 @@ fun NewHabitStep(
                     )
                     Text(
                         text = draft.days.daysLabelText(),
-                        style = HabitTrackerTypography.bodyLarge,
+                        style = HabitTrackerTypography.bodySmall.copy(fontWeight = FontWeight.Bold, lineHeight = 20.sp),
                         color = color.tokens.onContainer,
                         textAlign = TextAlign.End,
                     )
@@ -148,6 +154,8 @@ fun NewHabitStep(
                     onDayOfWeekClick = onDayClick,
                     color = color,
                     testTagState = TestTagState(testTagState.origin, "Days"),
+                    // The circles go from one edge to the other, and the rows are 12 and 28 from them
+                    modifier = Modifier.ignoreTouchPadding(horizontal = 2.dp, vertical = 2.dp),
                 )
             }
 
@@ -158,6 +166,8 @@ fun NewHabitStep(
                 onTimePickerConfirm = onTimePickerConfirm,
                 onTimePickerDismiss = onTimePickerDismiss,
                 testTagState = TestTagState(testTagState.origin, "Time"),
+                // In the frame 2a the label is 2 lower than the gap of the other groups
+                modifier = Modifier.padding(top = 2.dp),
             )
         }
 

@@ -53,6 +53,7 @@
       "title": "Suggestions follow the name",
       "human_review_required": false,
       "tests": [
+        { "type": "unit", "file": "HabitFormDraftTest.kt" },
         { "type": "unit", "file": "HabitSuggestionsTest.kt" },
         { "type": "ui", "file": "MakeItEasierStepTest.kt" }
       ],
@@ -187,6 +188,7 @@
       "title": "Long texts and large fonts fit",
       "human_review_required": true,
       "tests": [
+        { "type": "ui", "file": "KeyboardTest.kt" },
         { "type": "ui", "file": "LargeFontTest.kt" },
         { "type": "maestro", "file": "03-every-screen.yaml", "records": "images" }
       ],

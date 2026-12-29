@@ -12,25 +12,29 @@ appId: com.example.habittracker
     timeout: 10000
 
 - tapOn: "Add habit"
-- tapOn: "What do you want to do?"
+- tapOn:
+    id: "NewHabitNameTextField"
 - inputText: "Walk"
+- pressKey: Enter
+- tapOn: "Purple"
 - tapOn: "Choose a time"
 - tapOn: "Type the time"
 - inputText: "0700"
 - tapOn: "OK"
 - tapOn: "Continue"
-- tapOn: "Purple"
 - tapOn: "Save habit"
 
 - tapOn: "Add habit"
-- tapOn: "What do you want to do?"
+- tapOn:
+    id: "NewHabitNameTextField"
 - inputText: "Read"
+- pressKey: Enter
+- tapOn: "Purple"
 - tapOn: "Choose a time"
 - tapOn: "Type the time"
 - inputText: "0800"
 - tapOn: "OK"
 - tapOn: "Continue"
-- tapOn: "Purple"
 - tapOn: "Save habit"
 
 # Canceling asks first and deletes nothing
@@ -51,7 +55,10 @@ appId: com.example.habittracker
 # C-31: "Walk again" is created with a preparation step and a trigger, and no 2-minute version.
 # The answers are typed in "Write your own", the first one for the night before and the second for the trigger.
 - tapOn: "Add habit"
+- tapOn:
+    id: "NewHabitNameTextField"
 - inputText: "Walk again"
+- pressKey: Enter
 - tapOn: "Choose a time"
 - tapOn: "OK"
 - tapOn: "Continue"
@@ -67,7 +74,9 @@ appId: com.example.habittracker
 - pressKey: Enter
 - tapOn: "Save habit"
 - tapOn: "Walk again"
+- assertVisible: "Night before"
 - assertVisible: "Shoes by the door"
+- assertVisible: "After"
 - assertVisible: "Dinner"
 - assertNotVisible: "2-minute version"
 - takeScreenshot: 03-details-answers

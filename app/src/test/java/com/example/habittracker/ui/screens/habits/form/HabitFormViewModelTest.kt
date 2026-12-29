@@ -230,9 +230,9 @@ class HabitFormViewModelTest {
 
     @Test
     fun theOptionsAreTheSuggestionsPlusTheOwnAnswerWhenItIsNotAmongThem() {
-        assertEquals(listOf("A", "B", "Mine"), listOf("A", "B").withOwnAnswer("Mine"))
-        assertEquals(listOf("A", "B"), listOf("A", "B").withOwnAnswer("A"))
-        assertEquals(listOf("A", "B"), listOf("A", "B").withOwnAnswer(null))
+        assertEquals(listOf("A", "B", "Mine"), listOf("A", "B").withOwnAnswer(HabitAnswer(written = "Mine")))
+        assertEquals(listOf("A", "B"), listOf("A", "B").withOwnAnswer(HabitAnswer(written = "A")))
+        assertEquals(listOf("A", "B"), listOf("A", "B").withOwnAnswer(HabitAnswer()))
     }
     //endregion
 

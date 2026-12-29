@@ -1,5 +1,6 @@
 # C-10: the system closes the app while the form is in the background. When it is opened again, the form is the same:
-# the answer written and the task are still there. killApp is used, so the process is really gone.
+# the name, the time, the answer written and the task are still there. killApp ends the process in the background, and
+# the app is opened again with "stopApp: false": stopping it would also throw away what Android saved.
 appId: com.example.habittracker
 ---
 - launchApp:
@@ -10,8 +11,10 @@ appId: com.example.habittracker
     timeout: 10000
 
 - tapOn: "Add habit"
-- tapOn: "What do you want to do?"
+- tapOn:
+    id: "NewHabitNameTextField"
 - inputText: "Walk"
+- pressKey: Enter
 - tapOn: "Choose a time"
 - tapOn: "Type the time"
 - inputText: "0700"
@@ -22,26 +25,46 @@ appId: com.example.habittracker
     index: 0
 - inputText: "Shoes by the door"
 - pressKey: Enter
+- scrollUntilVisible:
+    element:
+      text: "Add task"
+    direction: DOWN
 - tapOn: "Add task"
 - tapOn:
     id: "TaskEntryScreenTaskNameTextField"
 - inputText: "Stretch"
+- pressKey: Enter
 - tapOn:
     id: "TaskEntryScreenTimeField"
 - tapOn: "Type the time"
-- inputText: "0650"
+- inputText: "0600"
 - tapOn: "OK"
 - tapOn:
     id: "TaskEntryScreenConfirmTaskEntryButton"
-- assertVisible: "Stretch"
+- scrollUntilVisible:
+    element:
+      text: "Stretch"
+    direction: DOWN
 
 # The app goes to the background, and the system closes it
 - pressKey: Home
 - killApp
 - launchApp:
     clearState: false
+    stopApp: false
 
-- assertVisible: "Make it easier"
-- assertVisible: "Shoes by the door"
+- scrollUntilVisible:
+    element:
+      text: "Night before: Shoes by the door"
+    direction: DOWN
+- assertVisible: "Night before: Shoes by the door"
+- scrollUntilVisible:
+    element:
+      text: "Stretch"
+    direction: UP
 - assertVisible: "Stretch"
 - takeScreenshot: 03-closed-by-the-system
+- tapOn: "Back"
+- assertVisible: "New habit"
+- assertVisible: "Walk"
+- assertVisible: "07:00"

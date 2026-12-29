@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
@@ -21,6 +22,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.data.model.HabitColor
@@ -139,10 +141,13 @@ fun HabitFormScreen(
                 navigationIcon = { onClick, _ -> BackButton(onClick = onClick) },
                 onNavigationIconClick = onBackClick,
                 titleStyle = HabitTrackerTypography.subtitle1,
+                // The content starts right under the arrow, as in the frames 2a and 3d
+                expandedHeight = 52.dp,
             )
         },
     ) { paddingValues ->
-        // The padding of the Scaffold carries the keyboard. It is consumed here, so the steps do not add it again
+        // The padding of the Scaffold has only the bars of the system. imePadding makes room for the keyboard, without
+        // counting again the bar of navigation, which was already consumed
         AnimatedContent(
             targetState = draft.step,
             transitionSpec = {
@@ -156,7 +161,8 @@ fun HabitFormScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
-                .consumeWindowInsets(paddingValues),
+                .consumeWindowInsets(paddingValues)
+                .imePadding(),
         ) { step ->
             when (step) {
                 HabitFormStep.NEW_HABIT -> NewHabitStep(

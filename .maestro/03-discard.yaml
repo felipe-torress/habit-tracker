@@ -1,4 +1,5 @@
-# C-9: leaving the first step with changes asks first. "Keep editing" stays, "Discard" leaves and saves nothing.
+# C-9: leaving the first step with changes asks first, with the arrow and with the back of the phone. "Keep editing"
+# stays, "Discard" leaves and saves nothing. With nothing changed, it leaves at once.
 appId: com.example.habittracker
 ---
 - launchApp:
@@ -9,7 +10,10 @@ appId: com.example.habittracker
     timeout: 10000
 
 - tapOn: "Add habit"
+- tapOn:
+    id: "NewHabitNameTextField"
 - inputText: "Walk"
+- pressKey: Enter
 - tapOn: "Back"
 - assertVisible: "Discard changes?"
 - takeScreenshot: 03-discard-dialog
@@ -17,12 +21,20 @@ appId: com.example.habittracker
 - assertVisible: "New habit"
 - assertVisible: "Walk"
 
+- pressKey: Back
+- assertVisible: "Discard changes?"
+- tapOn: "Keep editing"
+- assertVisible: "Walk"
+
 - tapOn: "Back"
 - tapOn: "Discard"
+- assertVisible: "Start with one small habit"
 - assertNotVisible: "Walk"
 - takeScreenshot: 03-discard-left
 
 # Nothing changed: the back leaves at once, with no question
 - tapOn: "Add habit"
+- assertVisible: "New habit"
 - tapOn: "Back"
 - assertNotVisible: "Discard changes?"
+- assertVisible: "Start with one small habit"

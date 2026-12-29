@@ -114,8 +114,9 @@ data class HabitFormDraft(
     }
 }
 
-/** The options shown for a question: the suggestions, then the person's own answer when it is not one of them. */
-fun List<String>.withOwnAnswer(written: String?): List<String> {
-    val own = written?.takeIf { it.isNotBlank() } ?: return this
-    return if (own in this) this else this + own
-}
+/**
+ * The options shown for a question: the suggestions, then the selected answer and the one the person wrote, when they
+ * are not among them. That is how a selected answer stays when the name changes the suggestions.
+ */
+fun List<String>.withOwnAnswer(answer: HabitAnswer): List<String> =
+    (this + listOfNotNull(answer.selected, answer.written).filter { it.isNotBlank() }).distinct()

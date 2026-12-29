@@ -1,46 +1,59 @@
 # C-21: two tasks added to a saved habit are both kept
-# C-23: the time of a task does not change the time of its habit
+# C-23: changing the time of a task does not change the time of its habit
 # C-28: a task asks only for a name and a time, and not for days
 # The picker is used with "Type the time" (a11y_time_typing). The habit is a sample: purple, weekdays, not the starting values.
 appId: com.example.habittracker
 ---
 - launchApp:
     clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "HabitTrackerBottomBar"
+    timeout: 10000
 - tapOn: "Add habit"
-- tapOn: "What do you want to do?"
+- tapOn:
+    id: "NewHabitNameTextField"
 - inputText: "Health"
+- pressKey: Enter
+- tapOn: "Purple"
+- tapOn: "Saturday"
+- tapOn: "Sunday"
 - tapOn: "Choose a time"
 - tapOn: "Type the time"
 - inputText: "0700"
 - tapOn: "OK"
 - tapOn: "Continue"
-- tapOn: "Purple"
-- tapOn:
-    text: "S"
-    index: 0
-- tapOn:
-    text: "S"
-    index: 1
 - tapOn: "Save habit"
 - tapOn: "Health"
 - tapOn: "Add task"
 - assertVisible: "It happens on the same days as the habit."
 - assertNotVisible: "Days"
+- tapOn: "Back"
+- scrollUntilVisible:
+    element:
+      text: "Add task"
+    direction: DOWN
+- tapOn: "Add task"
 - tapOn:
     id: "TaskEntryScreenTaskNameTextField"
 - inputText: "Walk"
+- pressKey: Enter
 - tapOn:
     id: "TaskEntryScreenTimeField"
 - tapOn: "Type the time"
-- inputText: "1800"
+- inputText: "0700"
 - tapOn: "OK"
 - tapOn:
     id: "TaskEntryScreenConfirmTaskEntryButton"
-- assertVisible: "Walk"
+- scrollUntilVisible:
+    element:
+      text: "Add task"
+    direction: DOWN
 - tapOn: "Add task"
 - tapOn:
     id: "TaskEntryScreenTaskNameTextField"
 - inputText: "Read"
+- pressKey: Enter
 - tapOn:
     id: "TaskEntryScreenTimeField"
 - tapOn: "Type the time"
@@ -50,8 +63,21 @@ appId: com.example.habittracker
     id: "TaskEntryScreenConfirmTaskEntryButton"
 - assertVisible: "Walk"
 - assertVisible: "Read"
+
+# C-23: the time of "Walk" is changed to 18:00
 - tapOn: "Walk"
 - assertVisible: "Edit task"
+- tapOn:
+    id: "TaskEntryScreenTimeField"
+- tapOn: "Type the time"
+- inputText: "1800"
+- tapOn: "OK"
+- tapOn:
+    id: "TaskEntryScreenConfirmTaskEntryButton"
+- assertVisible: "18:00"
+
+# Deleting asks first, and canceling keeps the task
+- tapOn: "Walk"
 - tapOn:
     id: "TaskEntryScreenDeleteTaskButton"
 - assertVisible: "Delete task?"
@@ -59,5 +85,4 @@ appId: com.example.habittracker
 - assertVisible: "Walk"
 - pressKey: Back
 - pressKey: Back
-- assertVisible: "07:00"
-- assertNotVisible: "18:00"
+- assertVisible: "Weekdays · 07:00 · 2 tasks"
