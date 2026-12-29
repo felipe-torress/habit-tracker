@@ -252,6 +252,24 @@
       "result": "pending",
       "evidence": null,
       "commit": null
+    },
+    {
+      "id": "C-29",
+      "title": "The app follows the phone's language",
+      "human_review_required": false,
+      "tests": [],
+      "result": "pending",
+      "evidence": null,
+      "commit": null
+    },
+    {
+      "id": "C-30",
+      "title": "No screen mixes the two languages",
+      "human_review_required": false,
+      "tests": [],
+      "result": "pending",
+      "evidence": null,
+      "commit": null
     }
   ]
 }

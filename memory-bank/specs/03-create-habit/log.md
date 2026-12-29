@@ -121,3 +121,12 @@ entry that names the old one.
   from the habit, as the draft of spec 02 in Figma proposes (`prep_checks`). It has no screen in
   this spec, so it is built with the one that shows it.
 - **Evidence:** in the chat
+
+## L-13 · English entered the scope
+
+- **When:** 2026-12-28T23:23:06-03:00
+- **Type:** finding
+- **What happened:** the requester asked for the app in English and Portuguese. For the plan:
+  the only string file is in Portuguese and sits in the default folder, so it moves to
+  `values-pt` first. It has 53 texts. The days of the week are always written in Portuguese.
+- **Evidence:** in the chat, `res/values/strings.xml`, `DateUtils.kt`

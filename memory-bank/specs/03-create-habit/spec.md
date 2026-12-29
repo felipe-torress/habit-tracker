@@ -34,6 +34,8 @@ such as "Walk", created in seconds, with optional help to make it easier to keep
 - The details screen shows the days and time, and the tasks, which can be added, edited and
   deleted there as today. Deleting the habit stays there too.
 - The app's font becomes Plus Jakarta Sans on every screen.
+- The whole app is in English and Portuguese. It follows the phone: Portuguese on a phone in
+  Portuguese, and English on any other.
 - The whole app gets a dark theme. It follows the phone's setting. Until Profile is built, there
   is no switch in the app.
 
@@ -308,6 +310,28 @@ When I add a task from its details
 Then I am asked for a name and a time, and not for days
 ```
 
+### C-29 · The app follows the phone's language
+
+```gherkin
+Given the phone is in <phone language>
+When I open the app
+Then the app is in <app language>
+
+Examples:
+  | phone language | app language |
+  | English        | English      |
+  | Portuguese     | Portuguese   |
+  | Spanish        | English      |
+```
+
+### C-30 · No screen mixes the two languages
+
+```gherkin
+Given the phone is in English
+When I open each screen and dialog
+Then every text of the app is in English, the days of the week and TalkBack included
+```
+
 ## Screens
 
 | Screen | Figma |
@@ -394,6 +418,9 @@ Leaving the edit form with changes shows the same discard warning, and goes back
 - A task needs a name and a time. If the days of the habit change, its tasks follow.
 - The preparation step belongs to the day before. For a habit on Mondays, it is on Sunday. For a
   habit of every day, it is every day, for the next one.
+- Times are shown as 07:00 and 18:00 in both languages, as today.
+- An answer already saved, even one chosen from the suggestions, stays in the language it was
+  saved in.
 - Nothing the person types reaches a log.
 - The trigger is only a text that reminds the person. It does nothing else, and never replaces
   the time.
@@ -439,8 +466,9 @@ both languages always work.
 
 ## App texts
 
-The app shows Portuguese. English is recorded here for the spec that adds it. The texts of the
-screens to be designed enter with the design approval.
+The app shows both languages. Two groups of texts enter here with the design approval: the ones
+of the screens to be designed, and the English of the texts that stay from today, such as the
+tabs and the dialogs. The Portuguese ones that stay are corrected to follow the glossary.
 
 | Key | English | Portuguese | Screen |
 | --- | --- | --- | --- |
@@ -473,7 +501,7 @@ screens to be designed enter with the design approval.
 - Recording what was done each day, and with it the count and bar on the cards. It has to
   exist before Home (05) can check habits off, and it follows Q-12.
 - The switch to choose the theme. It comes with Profile, which is built last.
-- The app in English: a spec of its own.
+- Choosing the language inside the app. It has no spec yet.
 - A deadline, such as "by 18:00". Every time means "at".
 - The light that spreads when a card is tapped: spec 05, which builds that effect.
 - The new details screen, with week and history: spec 04.
@@ -573,3 +601,13 @@ screens to be designed enter with the design approval.
 - **Answer:** On the day before the habit. It is the only thing that is not on the same day. The
   app keeps track, for each day, of whether it was done.
 - **Answered by:** requester
+
+### Q-17 · Which languages does the app have?
+
+- **Answer:** English and Portuguese, both in this spec.
+- **Answered by:** requester
+
+### Q-18 · Which language shows on a phone in neither of them?
+
+- **Answer:** English.
+- **Answered by:** agent, from `code-patterns.md`, where English is the default
