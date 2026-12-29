@@ -22,6 +22,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
@@ -46,10 +47,11 @@ fun TopBar(
     onNavigationIconClick: () -> Unit = {},
     onActionButtonClick: () -> Unit = {},
     navigationIconColor: Color = HabitTrackerTokens.onSurface,
+    titleStyle: TextStyle = HabitTrackerTypography.headline4,
     modifier: Modifier = Modifier,
 ) {
     TopAppBar(
-        title = { Title(title) },
+        title = { Title(title, titleStyle) },
         navigationIcon = { if (hasNavigationIcon) navigationIcon(onNavigationIconClick, navigationIconColor) },
         actions = { if (hasActionButton) actionButton(onActionButtonClick) },
         scrollBehavior = pinnedScrollBehavior(),
@@ -91,7 +93,7 @@ fun GradientTopBar(
     val containerColor = if (isOverGradient) Color.Transparent else HabitTrackerTokens.surface
 
     TopAppBar(
-        title = { Title(title, contentColor) },
+        title = { Title(title, HabitTrackerTypography.headline4, contentColor) },
         navigationIcon = { if (hasNavigationIcon) navigationIcon(onNavigationIconClick, contentColor) },
         actions = { if (hasActionButton) actionButton(onActionButtonClick) },
         scrollBehavior = pinnedScrollBehavior(),
@@ -111,11 +113,12 @@ fun GradientTopBar(
 @Composable
 private fun Title(
     title: String,
+    style: TextStyle,
     color: Color = HabitTrackerTokens.onSurface,
 ) {
     Text(
         text = title,
-        style = HabitTrackerTypography.headline4,
+        style = style,
         color = color,
     )
 }

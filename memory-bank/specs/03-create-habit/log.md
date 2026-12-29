@@ -778,3 +778,62 @@ entry that names the old one.
 - **Options to compare:** a stronger model for screens; smaller tasks for large screens; shared libraries in the first
   task; joining each task as soon as it is ready; the measures of the frames written in the plan
 - **Could have been caught by:** the size of each task in the plan
+
+## L-63 · task done: T-8 follow-up of the review (L-60), the form in two steps
+
+- **When:** 2026-12-29T02:09:32-0300
+- **Type:** task done
+- **What happened:** the items of the review are done, in the code and the tests, not on an emulator.
+  1. Back: the form, the task and the details pop only the screen that asked, and only while it is the current one
+     (`popBackStackIfCurrent`). The back is never dropped for a screen that is not resumed.
+  2. Keyboard: `imePadding` is removed from the first step. The Scaffold padding is consumed with `consumeWindowInsets`.
+     While the keyboard is open, the button and the line of what is missing hide on both steps (`WindowInsets.isImeVisible`).
+     The manifest says `adjustResize` and the activity calls `enableEdgeToEdge`: with edge-to-edge the window does not
+     resize, and the keyboard reaches the content through the IME inset, which the Scaffold padding carries. Not checked on
+     a device (assumption S-18).
+  3. "Write your own" asks for the focus once for each opening. The flag is saved with the screen, so a theme change does
+     not take the focus again (what I chose).
+  4. A text still open for one question is confirmed as its answer when another question opens. Tested (S-17).
+  5. The small title ("Make it easier", 18 sp, `subtitle1`) shows once the large title scrolled away. `TopBar` got a
+     `titleStyle` parameter with headline4 as default.
+  6. Going back a step slides from the left; going forward from the right.
+  7. `TaskEntryNavigation` keeps the form entry with `remember(backStackEntry)` and finds it with
+     `hasRoute<HabitForm>()`, imported from `NavDestination.Companion`.
+  9. Gaps measured in frame 2a (metadata, `111:2331`): title to fields 21, name to goal 12, fields to Color 28, Color
+     label to its row 10, Color to Days 28, Days label to its row 12, Days to Time 28, Time label to its field 10.
+     The Time section keeps its own inner spacing, which I did not change (it is shared with the task screen).
+  10. Tasks use `StepRowGroup` and `StepRow`, as in the details. `TaskRow` is deleted.
+  11. "Your plan" (frame 3d, metadata `111:3225`): the label is `onContainer` (#0B4F8A, sampled), the value `onSurface`,
+     the prefix comes from the string with an empty value, so the strings of the spec are not changed. Each line
+     appears in 250 ms. The background is the habit's `container`, see S-19.
+  12. `tween` is imported.
+  13. C-9: a test changes each field alone (name, goal, color, days, time, the three answers, a task, a typed text) and
+     asks for each one.
+  14. C-2: the four rows of the table are tested on the button and the missing line.
+  15. UI tests: options per question and their change with the name, the plan with the written answer and after clearing it,
+     "Try again", the field in use above the keyboard.
+  16. C-26 test: `ThemeChangeTest` changes the theme in both steps, with answers, a task and an open own field with text.
+  17. Database: the tasks come back in the order they were added, also after one is edited, with times and IDs that would
+     sort them another way.
+  18. Maestro: `03-create-habit` (C-1 with the starting values, the arrow and the back of the phone),
+     `03-everything-is-saved` (C-3, C-20 at 18:00 with the task at 07:00, C-24 at 08:00 with killApp),
+     `03-closed-by-the-system` (killApp after Home, with an answer and a task), and the sample habits of
+     `03-delete-habit` and `03-tasks-from-details` set purple and weekdays. Tap before typing in every field.
+  Previews: every composable that draws has one: `NewHabitStep` (empty, filled, keyboard open, dark),
+  `MakeItEasierStep` (nothing selected, filled, could not save, saving, keyboard open, dark), `AnswerQuestion`,
+  `TasksSection`, `YourPlan`, `PlanLine`, `HabitFormScreen`. `HabitFormRoute` has none: it is the route.
+- **Evidence:**
+  - `sh gradlew ktlintFormat`: BUILD SUCCESSFUL
+  - `sh gradlew ktlintCheck testDebugUnitTest assembleDebug assembleDebugAndroidTest`: BUILD SUCCESSFUL, 90 unit tests,
+    0 failures, 0 errors
+  - `sh gradlew :app:testDebugUnitTest --rerun` ten times on `HabitFormViewModelTest` (25), `TaskEntryViewModelTest` (15),
+    `NavigationGuardTest` (3) and `PopIfCurrentTest` (3): 46 tests, 0 failures in every run
+  - `theContinueRowsOfTheTable` failed once before the fix, because the state is updated on the main thread after the
+    change; the test now waits for the value
+- **Frames compared (only the ones opened):** `2a` light (metadata and the pixels of the left column), `2b` light (image),
+  `3b` light (image and metadata), `3d` (metadata and the pixels of the plan). Differences found: the gaps above; the plan
+  background is `#B3DDFF`, which is `container`, not `surface` (`#E6F4FF`); the small title is 18 sp at 56 dp from the left.
+- **Not run:** the instrumented tests (`LargeFontTest`, `NewHabitStepTest`, `MakeItEasierStepTest`, `ThemeChangeTest`,
+  the database test in `data`) and the four Maestro flows: they run after T-11, on the emulator. The tags of the text
+  fields (`NewHabitNameTextField`) follow the field rule, which the tests have not checked on a device.
+- **Could have been caught by:** the tests above on the emulator, after T-11

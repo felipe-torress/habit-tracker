@@ -1,5 +1,6 @@
 # C-1: a habit is created in two steps. The first asks for a name and a time, the second for the answers.
-# C-2: "Continue" waits for the name and the time. The sample data is a walk at seven.
+# C-2: "Continue" waits for the name and the time. This habit keeps the starting values, as C-1 asks: every day, blue.
+# C-8: the arrow and the back of the phone go back a step, and what was typed is still there.
 appId: com.example.habittracker
 ---
 - launchApp:
@@ -11,19 +12,32 @@ appId: com.example.habittracker
 
 - tapOn: "Add habit"
 - assertVisible: "New habit"
-- assertVisible: "Continue"
-- tapOn: "Continue"
 - assertVisible: "Fill in the name and the time to continue."
+- tapOn: "What do you want to do?"
 - inputText: "Walk"
 - tapOn: "Choose a time"
+- tapOn: "Type the time"
+- inputText: "0700"
 - tapOn: "OK"
+- assertVisible: "07:00"
 - tapOn: "Continue"
-
-# Second step: the answers, then the save
 - assertVisible: "Make it easier"
-- assertVisible: "Save habit"
 - takeScreenshot: 03-create-habit-second-step
+
+# C-8: the arrow goes back a step, and the name is still there
+- tapOn: "Back"
+- assertVisible: "New habit"
+- assertVisible: "Walk"
+- tapOn: "Continue"
+- assertVisible: "Make it easier"
+
+# C-8: the back of the phone does the same
+- pressKey: Back
+- assertVisible: "New habit"
+- assertVisible: "Walk"
+- tapOn: "Continue"
 - tapOn: "Save habit"
 
 - assertVisible: "Walk"
+- assertVisible: "Every day · 07:00"
 - takeScreenshot: 03-create-habit-saved

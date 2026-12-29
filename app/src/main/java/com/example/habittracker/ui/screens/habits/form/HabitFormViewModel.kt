@@ -141,11 +141,13 @@ class HabitFormViewModel @Inject constructor(
         updateDraft { it.withAnswer(question, newAnswer) }
     }
 
-    // Opens the field with the text already written, to change it. Opening it for another question moves it
+    // Opens the field with the text already written, to change it. A text still open for another question is
+    // confirmed as that question's answer first, so it is not lost
     fun onWriteOwnClick(question: HabitQuestion) {
         if (draft.value.ownField?.question == question) return
-        val written = draft.value.answerOf(question).written.orEmpty()
-        updateDraft { it.copy(ownField = OwnAnswerEdit(question = question, text = written)) }
+        val confirmed = confirmOpenOwnField(draft.value)
+        val written = confirmed.answerOf(question).written.orEmpty()
+        updateDraft { confirmed.copy(ownField = OwnAnswerEdit(question = question, text = written)) }
     }
 
     fun onOwnTextChange(newText: String) {

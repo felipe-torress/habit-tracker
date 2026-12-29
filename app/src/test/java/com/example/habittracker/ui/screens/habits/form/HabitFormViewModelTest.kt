@@ -3,6 +3,7 @@ package com.example.habittracker.ui.screens.habits.form
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.example.data.model.Habit
+import com.example.data.model.HabitColor
 import com.example.data.repositories.HabitsRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -406,6 +407,65 @@ class HabitFormViewModelTest {
         assertNull(viewModel.findTask("missing"))
     }
     //endregion
+
+    // C-9: each thing changed alone asks before leaving the first step. Nothing is left out: the name, the goal,
+    // the color, the days, the time, the three answers, a task and a text typed but not confirmed
+    @Test
+    fun eachChangeAloneAsksBeforeLeavingTheFirstStep() {
+        val changes: List<Pair<String, (HabitFormViewModel) -> Unit>> = listOf(
+            "name" to { vm -> vm.updateName("Walk") },
+            "goal" to { vm -> vm.updateGoal("20 min") },
+            "color" to { vm -> vm.onColorClick(HabitColor.GREEN) },
+            "days" to { vm -> vm.onDayClick(DayOfWeek.MONDAY) },
+            "time" to { vm -> vm.onTimePickerConfirm(LocalTime.of(7, 0)) },
+            "preparation" to { vm -> vm.onAnswerClick(HabitQuestion.PREPARATION, "Shoes by the door") },
+            "trigger" to { vm -> vm.onAnswerClick(HabitQuestion.TRIGGER, "Wake up") },
+            "two-minute version" to { vm -> vm.onAnswerClick(HabitQuestion.TWO_MINUTE_VERSION, "Walk to the corner") },
+            "task" to { vm -> vm.addTask("Stretch", LocalTime.of(6, 50)) },
+            "typed, not confirmed" to { vm ->
+                vm.onWriteOwnClick(HabitQuestion.TRIGGER)
+                vm.onOwnTextChange("Feed the cat")
+            },
+        )
+        changes.forEach { (label, change) ->
+            val viewModel = viewModel()
+            change(viewModel)
+            viewModel.onBackClick()
+            assertTrue("Asks for: $label", viewModel.isDiscardVisible.value)
+            assertEquals("Leaves for: $label", emptyList<HabitFormViewModel.HabitFormEvent>(), recordedEvents(viewModel))
+        }
+    }
+
+    // C-2: the four rows of the table. "Continue" is enabled only with a name that is not only spaces and a time
+    @Test
+    fun theContinueRowsOfTheTable() {
+        val rows = listOf(
+            Triple("", LocalTime.of(7, 0), false),
+            Triple("   ", LocalTime.of(7, 0), false),
+            Triple("Walk", null, false),
+            Triple("Walk", LocalTime.of(7, 0), true),
+        )
+        rows.forEach { (name, time, enabled) ->
+            val viewModel = viewModel()
+            viewModel.updateName(name)
+            time?.let { viewModel.onTimePickerConfirm(it) }
+            assertEquals("name=[$name] time=$time", enabled, awaitValue(viewModel.isContinueEnabled) { it == enabled })
+        }
+    }
+
+    // C-6 and C-7: a text typed for one question, when another question opens, becomes the answer of the first one
+    @Test
+    fun aTextTypedForOneQuestionBecomesItsAnswerWhenAnotherOpens() {
+        val viewModel = viewModel()
+        viewModel.onWriteOwnClick(HabitQuestion.TRIGGER)
+        viewModel.onOwnTextChange("Feed the cat")
+
+        viewModel.onWriteOwnClick(HabitQuestion.TWO_MINUTE_VERSION)
+
+        assertEquals("Feed the cat", viewModel.draft.value.trigger.selected)
+        assertEquals(HabitQuestion.TWO_MINUTE_VERSION, viewModel.draft.value.ownField?.question)
+        assertEquals("", viewModel.draft.value.ownField?.text)
+    }
 
     //region --- Helpers ---
     private fun viewModel(

@@ -45,6 +45,27 @@ class LocalHabitTasksRepositoryTest {
             )
         }
 
+    // C-20 and the order of the tasks: they are read back in the order they were added, though their times and IDs
+    // would sort them another way. An edit keeps the place of a task.
+    @Test
+    fun tasksAreReadBackInTheOrderTheyWereAdded(): Unit =
+        runBlocking {
+            habits.saveHabit(habit())
+            tasks.createHabitTask(habitId = "health", name = "Walk", time = LocalTime.of(18, 0))
+            tasks.createHabitTask(habitId = "health", name = "Read", time = LocalTime.of(7, 0))
+            tasks.createHabitTask(habitId = "health", name = "Stretch", time = LocalTime.of(12, 0))
+
+            val walkId = habits.getHabitById("health").first()!!.tasks.single { it.name == "Walk" }.id
+            tasks.updateHabitTask(habitTaskId = walkId, name = "Walk", time = LocalTime.of(6, 0))
+
+            val names = habits.getHabitById("health").first()!!.tasks.map { it.name }
+            assertEquals(listOf("Walk", "Read", "Stretch"), names)
+            assertEquals(
+                listOf("Walk", "Read", "Stretch"),
+                tasks.getHabitTasksFromHabit("health").first()!!.map { it.name },
+            )
+        }
+
     // C-23
     @Test
     fun changingTheTimeOfATaskKeepsTheTimeOfItsHabit(): Unit =

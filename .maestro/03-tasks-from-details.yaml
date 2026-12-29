@@ -1,7 +1,7 @@
 # C-21: two tasks added to a saved habit are both kept
 # C-23: the time of a task does not change the time of its habit
 # C-28: a task asks only for a name and a time, and not for days
-# The picker is used with "Type the time" (a11y_time_typing). The way a habit is created is checked with T-8.
+# The picker is used with "Type the time" (a11y_time_typing). The habit is a sample: purple, weekdays, not the starting values.
 appId: com.example.habittracker
 ---
 - launchApp:
@@ -14,6 +14,13 @@ appId: com.example.habittracker
 - inputText: "0700"
 - tapOn: "OK"
 - tapOn: "Continue"
+- tapOn: "Purple"
+- tapOn:
+    text: "S"
+    index: 0
+- tapOn:
+    text: "S"
+    index: 1
 - tapOn: "Save habit"
 - tapOn: "Health"
 - tapOn: "Add task"

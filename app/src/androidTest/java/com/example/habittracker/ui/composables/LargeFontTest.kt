@@ -56,6 +56,7 @@ class LargeFontTest {
                             draft = Mocks.habitFormDraft_newFilled.copy(name = fortyCharacters),
                             isContinueEnabled = true,
                             isTimePickerVisible = false,
+                            isKeyboardOpen = false,
                             onNameChange = {},
                             onGoalChange = {},
                             onColorClick = {},
@@ -64,11 +65,14 @@ class LargeFontTest {
                             onTimePickerDismiss = {},
                             onTimePickerConfirm = {},
                             onContinueClick = {},
+                            onTitleVisibilityChange = {},
                         )
                         MakeItEasierStep(
                             draft = Mocks.habitFormDraft_easierFilled.copy(name = fortyCharacters),
                             isSaving = false,
                             isSaveFailed = true,
+                            isKeyboardOpen = false,
+                            onTitleVisibilityChange = {},
                             onAnswerClick = { _, _ -> },
                             onWriteOwnClick = {},
                             onOwnTextChange = {},

@@ -1,18 +1,25 @@
 package com.example.habittracker.ui.screens.habits.form.steps
 
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -38,12 +45,15 @@ import com.example.habittracker.ui.utils.testTags.TestTagState
 import java.time.DayOfWeek
 import java.time.LocalTime
 
-// The first step of the form: name, goal, color, days and time. "Continue" waits for a name and a time
+// The first step of the form: name, goal, color, days and time. "Continue" waits for a name and a time.
+// The spacing comes from the frame 2a: 21 under the title, 12 between name and goal, 28 between the groups.
+// While the keyboard is open, the button and the line of what is missing are hidden, so the field in use is seen.
 @Composable
 fun NewHabitStep(
     draft: HabitFormDraft,
     isContinueEnabled: Boolean,
     isTimePickerVisible: Boolean,
+    isKeyboardOpen: Boolean,
     onNameChange: (String) -> Unit,
     onGoalChange: (String) -> Unit,
     onColorClick: (HabitColor) -> Unit,
@@ -52,48 +62,56 @@ fun NewHabitStep(
     onTimePickerDismiss: () -> Unit,
     onTimePickerConfirm: (LocalTime) -> Unit,
     onContinueClick: () -> Unit,
+    onTitleVisibilityChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
+    scrollState: ScrollState = rememberScrollState(),
 ) {
     val testTagState = TestTagState("NewHabit")
     val color = draft.color.toColorUI()
+    var titleHeightPx by remember { mutableIntStateOf(0) }
+    // The large title is shown until the content has scrolled past it
+    val isTitleVisible by remember { derivedStateOf { titleHeightPx == 0 || scrollState.value < titleHeightPx } }
+    LaunchedEffect(isTitleVisible) { onTitleVisibilityChange(isTitleVisible) }
 
     Column(
         modifier = modifier
             .fillMaxSize()
-            .imePadding()
             .padding(horizontal = 16.dp),
     ) {
         Column(
-            verticalArrangement = Arrangement.spacedBy(24.dp),
+            verticalArrangement = Arrangement.spacedBy(28.dp),
             modifier = Modifier
                 .weight(1f)
-                .verticalScroll(rememberScrollState()),
+                .verticalScroll(scrollState),
         ) {
-            Text(
-                text = stringResource(R.string.habit_form_title_new),
-                style = HabitTrackerTypography.headline4,
-                color = HabitTrackerTokens.onSurface,
-            )
+            Column(verticalArrangement = Arrangement.spacedBy(21.dp)) {
+                Text(
+                    text = stringResource(R.string.habit_form_title_new),
+                    style = HabitTrackerTypography.headline4,
+                    color = HabitTrackerTokens.onSurface,
+                    modifier = Modifier.onSizeChanged { titleHeightPx = it.height },
+                )
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    HabitTrackerTextField(
+                        value = draft.name,
+                        onValueChange = onNameChange,
+                        testTagState = TestTagState(testTagState.origin, "Name"),
+                        label = stringResource(R.string.habit_form_name_label),
+                        placeholder = stringResource(R.string.habit_form_name_placeholder),
+                        maxCharacters = HabitFormDraft.MAX_NAME_LENGTH,
+                    )
+                    HabitTrackerTextField(
+                        value = draft.goal,
+                        onValueChange = onGoalChange,
+                        testTagState = TestTagState(testTagState.origin, "Goal"),
+                        label = stringResource(R.string.habit_form_goal_label),
+                        placeholder = stringResource(R.string.habit_form_goal_placeholder),
+                        maxCharacters = HabitFormDraft.MAX_GOAL_LENGTH,
+                    )
+                }
+            }
 
-            HabitTrackerTextField(
-                value = draft.name,
-                onValueChange = onNameChange,
-                testTagState = TestTagState(testTagState.origin, "Name"),
-                label = stringResource(R.string.habit_form_name_label),
-                placeholder = stringResource(R.string.habit_form_name_placeholder),
-                maxCharacters = HabitFormDraft.MAX_NAME_LENGTH,
-            )
-
-            HabitTrackerTextField(
-                value = draft.goal,
-                onValueChange = onGoalChange,
-                testTagState = TestTagState(testTagState.origin, "Goal"),
-                label = stringResource(R.string.habit_form_goal_label),
-                placeholder = stringResource(R.string.habit_form_goal_placeholder),
-                maxCharacters = HabitFormDraft.MAX_GOAL_LENGTH,
-            )
-
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(
                     text = stringResource(R.string.habit_form_color_title),
                     style = HabitTrackerTypography.subtitle1,
@@ -143,25 +161,27 @@ fun NewHabitStep(
             )
         }
 
-        if (!isContinueEnabled) {
-            Text(
-                text = stringResource(R.string.habit_form_missing),
-                style = HabitTrackerTypography.bodySmall,
-                color = HabitTrackerTokens.onSurfaceVariant,
-                textAlign = TextAlign.Center,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(bottom = 16.dp),
+        if (!isKeyboardOpen) {
+            if (!isContinueEnabled) {
+                Text(
+                    text = stringResource(R.string.habit_form_missing),
+                    style = HabitTrackerTypography.bodySmall,
+                    color = HabitTrackerTokens.onSurfaceVariant,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 16.dp),
+                )
+            }
+
+            PrimaryButton(
+                onClick = onContinueClick,
+                text = stringResource(R.string.habit_form_continue),
+                enabled = isContinueEnabled,
+                testTagState = TestTagState(testTagState.origin, "Continue"),
+                modifier = Modifier.padding(bottom = 16.dp),
             )
         }
-
-        PrimaryButton(
-            onClick = onContinueClick,
-            text = stringResource(R.string.habit_form_continue),
-            enabled = isContinueEnabled,
-            testTagState = TestTagState(testTagState.origin, "Continue"),
-            modifier = Modifier.padding(bottom = 16.dp),
-        )
     }
 }
 
@@ -174,6 +194,8 @@ private fun NewHabitStepEmptyPreview() {
             draft = Mocks.habitFormDraft_empty,
             isContinueEnabled = false,
             isTimePickerVisible = false,
+            isKeyboardOpen = false,
+            onTitleVisibilityChange = {},
             onNameChange = {},
             onGoalChange = {},
             onColorClick = {},
@@ -194,6 +216,30 @@ private fun NewHabitStepFilledPreview() {
             draft = Mocks.habitFormDraft_newFilled,
             isContinueEnabled = true,
             isTimePickerVisible = false,
+            isKeyboardOpen = false,
+            onTitleVisibilityChange = {},
+            onNameChange = {},
+            onGoalChange = {},
+            onColorClick = {},
+            onDayClick = {},
+            onTimeClick = {},
+            onTimePickerDismiss = {},
+            onTimePickerConfirm = {},
+            onContinueClick = {},
+        )
+    }
+}
+
+@Preview
+@Composable
+private fun NewHabitStepKeyboardOpenPreview() {
+    HabitTrackerTheme {
+        NewHabitStep(
+            draft = Mocks.habitFormDraft_empty,
+            isContinueEnabled = false,
+            isTimePickerVisible = false,
+            isKeyboardOpen = true,
+            onTitleVisibilityChange = {},
             onNameChange = {},
             onGoalChange = {},
             onColorClick = {},
@@ -214,6 +260,8 @@ private fun NewHabitStepDarkPreview() {
             draft = Mocks.habitFormDraft_newFilled,
             isContinueEnabled = true,
             isTimePickerVisible = false,
+            isKeyboardOpen = false,
+            onTitleVisibilityChange = {},
             onNameChange = {},
             onGoalChange = {},
             onColorClick = {},

@@ -1,6 +1,6 @@
-# C-3: the habit and its tasks are saved together. After the app is closed and opened again, both are still there.
-# The times are typed, as in 03-tasks-from-details.
-# C-20: the tasks added in the form are saved with the habit, in the order they were added.
+# C-3: the habit and its tasks are saved together, and are still there after the app is closed and opened.
+# C-20: the task added in the form is saved with the habit, and the habit is at 18:00 and the task at 07:00.
+# C-24: a second habit, at 08:00 and with no tasks, is kept too.
 appId: com.example.habittracker
 ---
 - launchApp:
@@ -11,42 +11,63 @@ appId: com.example.habittracker
     timeout: 10000
 
 - tapOn: "Add habit"
+- tapOn: "What do you want to do?"
 - inputText: "Health"
 - tapOn: "Choose a time"
+- tapOn: "Type the time"
+- inputText: "1800"
 - tapOn: "OK"
 - tapOn: "Continue"
+- tapOn: "Purple"
+- tapOn:
+    text: "S"
+    index: 0
+- tapOn:
+    text: "S"
+    index: 1
 - tapOn: "Add task"
 - tapOn:
     id: "TaskEntryScreenTaskNameTextField"
-- inputText: "Stretch"
+- inputText: "Walk"
 - tapOn:
     id: "TaskEntryScreenTimeField"
 - tapOn: "Type the time"
-- inputText: "0650"
+- inputText: "0700"
 - tapOn: "OK"
 - tapOn:
     id: "TaskEntryScreenConfirmTaskEntryButton"
-- tapOn: "Add task"
-- tapOn:
-    id: "TaskEntryScreenTaskNameTextField"
-- inputText: "Read"
-- tapOn:
-    id: "TaskEntryScreenTimeField"
-- tapOn: "Type the time"
-- inputText: "0730"
-- tapOn: "OK"
-- tapOn:
-    id: "TaskEntryScreenConfirmTaskEntryButton"
-- assertVisible: "Stretch"
-- assertVisible: "Read"
+- assertVisible: "Walk"
 - tapOn: "Save habit"
-- assertVisible: "Health"
 
-# Close the app and open it again. The habit and its tasks are still there
-- stopApp
+- tapOn: "Health"
+- assertVisible: "18:00"
+- assertVisible: "Walk"
+- assertVisible: "07:00"
+- pressKey: Back
+
+# The app is closed and opened again: the habit and its task are still there
+- killApp
 - launchApp:
     clearState: false
 - tapOn: "Health"
-- assertVisible: "Stretch"
+- assertVisible: "Walk"
+- assertVisible: "07:00"
+- takeScreenshot: 03-everything-is-saved-after-restart
+- pressKey: Back
+
+# C-24: a second habit, at 08:00 and with no tasks, is closed and opened with the same result
+- tapOn: "Add habit"
+- tapOn: "What do you want to do?"
+- inputText: "Read"
+- tapOn: "Choose a time"
+- tapOn: "Type the time"
+- inputText: "0800"
+- tapOn: "OK"
+- tapOn: "Continue"
+- tapOn: "Save habit"
+- killApp
+- launchApp:
+    clearState: false
 - assertVisible: "Read"
-- takeScreenshot: 03-everything-is-saved
+- assertVisible: "08:00"
+- takeScreenshot: 03-everything-is-saved-second-habit

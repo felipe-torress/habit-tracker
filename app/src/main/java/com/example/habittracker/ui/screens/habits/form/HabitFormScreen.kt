@@ -6,12 +6,20 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -25,8 +33,10 @@ import com.example.habittracker.ui.screens.habits.add.task.TaskEntryFlow
 import com.example.habittracker.ui.screens.habits.form.steps.MakeItEasierStep
 import com.example.habittracker.ui.screens.habits.form.steps.NewHabitStep
 import com.example.habittracker.ui.theme.HabitTrackerTheme
+import com.example.habittracker.ui.theme.HabitTrackerTypography
 import com.example.habittracker.ui.utils.compose.ObserveEvents
 import com.example.habittracker.ui.utils.previews.Mocks
+import com.example.habittracker.R
 import java.time.DayOfWeek
 import java.time.LocalTime
 
@@ -84,6 +94,7 @@ fun HabitFormRoute(
     )
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun HabitFormScreen(
     draft: HabitFormDraft,
@@ -111,34 +122,48 @@ fun HabitFormScreen(
     onDiscardConfirm: () -> Unit,
     onKeepEditingClick: () -> Unit,
 ) {
+    // The large title is in the step. Once it has scrolled away, the small one shows in the top bar, as in the frame 3b
+    var isLargeTitleVisible by remember { mutableStateOf(true) }
+    val isKeyboardOpen = WindowInsets.isImeVisible
+    val stepTitle = if (draft.step == HabitFormStep.NEW_HABIT) {
+        stringResource(R.string.habit_form_title_new)
+    } else {
+        stringResource(R.string.habit_easier_title)
+    }
+
     Scaffold(
         topBar = {
-            // Only the arrow. The title is in the content, as in the frames
             TopBar(
-                title = "",
+                title = if (isLargeTitleVisible) "" else stepTitle,
                 hasNavigationIcon = true,
                 navigationIcon = { onClick, _ -> BackButton(onClick = onClick) },
                 onNavigationIconClick = onBackClick,
+                titleStyle = HabitTrackerTypography.subtitle1,
             )
         },
     ) { paddingValues ->
-        // The two steps slide one over the other, 300 ms
+        // The padding of the Scaffold carries the keyboard. It is consumed here, so the steps do not add it again
         AnimatedContent(
             targetState = draft.step,
             transitionSpec = {
-                slideInHorizontally(animationSpec = tween(300)) { it } togetherWith
-                    slideOutHorizontally(animationSpec = tween(300)) { -it }
+                // Going forward the step comes from the right; going back it comes from the left, as the arrow goes
+                val isForward = targetState.ordinal > initialState.ordinal
+                val direction = if (isForward) 1 else -1
+                slideInHorizontally(animationSpec = tween(300)) { direction * it } togetherWith
+                    slideOutHorizontally(animationSpec = tween(300)) { -direction * it }
             },
             label = "HabitFormStep",
             modifier = Modifier
                 .fillMaxSize()
-                .padding(paddingValues),
+                .padding(paddingValues)
+                .consumeWindowInsets(paddingValues),
         ) { step ->
             when (step) {
                 HabitFormStep.NEW_HABIT -> NewHabitStep(
                     draft = draft,
                     isContinueEnabled = isContinueEnabled,
                     isTimePickerVisible = isTimePickerVisible,
+                    isKeyboardOpen = isKeyboardOpen,
                     onNameChange = onNameChange,
                     onGoalChange = onGoalChange,
                     onColorClick = onColorClick,
@@ -147,12 +172,14 @@ fun HabitFormScreen(
                     onTimePickerDismiss = onTimePickerDismiss,
                     onTimePickerConfirm = onTimePickerConfirm,
                     onContinueClick = onContinueClick,
+                    onTitleVisibilityChange = { isLargeTitleVisible = it },
                 )
 
                 HabitFormStep.MAKE_IT_EASIER -> MakeItEasierStep(
                     draft = draft,
                     isSaving = isSaving,
                     isSaveFailed = isSaveFailed,
+                    isKeyboardOpen = isKeyboardOpen,
                     onAnswerClick = onAnswerClick,
                     onWriteOwnClick = onWriteOwnClick,
                     onOwnTextChange = onOwnTextChange,
@@ -160,6 +187,7 @@ fun HabitFormScreen(
                     onAddTaskClick = onAddTaskClick,
                     onTaskClick = onTaskClick,
                     onSaveClick = onSaveClick,
+                    onTitleVisibilityChange = { isLargeTitleVisible = it },
                 )
             }
         }

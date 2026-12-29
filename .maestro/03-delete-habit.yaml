@@ -12,21 +12,25 @@ appId: com.example.habittracker
     timeout: 10000
 
 - tapOn: "Add habit"
-- tapOn:
-    text: "What do you want to do?"
+- tapOn: "What do you want to do?"
 - inputText: "Walk"
 - tapOn: "Choose a time"
+- tapOn: "Type the time"
+- inputText: "0700"
 - tapOn: "OK"
 - tapOn: "Continue"
+- tapOn: "Purple"
 - tapOn: "Save habit"
 
 - tapOn: "Add habit"
-- tapOn:
-    text: "What do you want to do?"
+- tapOn: "What do you want to do?"
 - inputText: "Read"
 - tapOn: "Choose a time"
+- tapOn: "Type the time"
+- inputText: "0800"
 - tapOn: "OK"
 - tapOn: "Continue"
+- tapOn: "Purple"
 - tapOn: "Save habit"
 
 # Canceling asks first and deletes nothing

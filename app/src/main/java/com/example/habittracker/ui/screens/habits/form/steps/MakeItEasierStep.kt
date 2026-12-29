@@ -1,33 +1,41 @@
 package com.example.habittracker.ui.screens.habits.form.steps
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.habittracker.R
@@ -38,6 +46,8 @@ import com.example.habittracker.ui.composables.messages.SaveFailedMessage
 import com.example.habittracker.ui.composables.options.OptionChip
 import com.example.habittracker.ui.composables.options.OptionGroup
 import com.example.habittracker.ui.composables.options.WriteYourOwnChip
+import com.example.habittracker.ui.composables.rows.StepRow
+import com.example.habittracker.ui.composables.rows.StepRowGroup
 import com.example.habittracker.ui.screens.habits.form.HabitFormDraft
 import com.example.habittracker.ui.screens.habits.form.HabitQuestion
 import com.example.habittracker.ui.screens.habits.form.OwnAnswerEdit
@@ -58,12 +68,14 @@ import com.example.habittracker.ui.utils.previews.Mocks
 import com.example.habittracker.ui.utils.testTags.TestTagState
 
 // The second step: the answers that make the habit easier, the tasks, "Your plan" and the save.
-// The words that choose the group of suggestions come from the resource, and are passed to the rule.
+// The spacing comes from the frame 3d: 26 between the groups, 22 under the title, 10 between a question and its
+// options, 26 between the answers. While the keyboard is open, the button is hidden, as on the first step.
 @Composable
 fun MakeItEasierStep(
     draft: HabitFormDraft,
     isSaving: Boolean,
     isSaveFailed: Boolean,
+    isKeyboardOpen: Boolean,
     onAnswerClick: (HabitQuestion, String) -> Unit,
     onWriteOwnClick: (HabitQuestion) -> Unit,
     onOwnTextChange: (String) -> Unit,
@@ -71,7 +83,9 @@ fun MakeItEasierStep(
     onAddTaskClick: () -> Unit,
     onTaskClick: (String) -> Unit,
     onSaveClick: () -> Unit,
+    onTitleVisibilityChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
+    scrollState: ScrollState = rememberScrollState(),
 ) {
     val testTagState = TestTagState("MakeItEasy")
     val color = draft.color.toColorUI()
@@ -80,48 +94,55 @@ fun MakeItEasierStep(
     val twoMinute = stringArrayResource(group.twoMinuteResource()).toList()
     val triggers = stringArrayResource(R.array.suggestions_trigger).toList()
 
+    var titleHeightPx by remember { mutableIntStateOf(0) }
+    // The large title is shown until the content has scrolled past it
+    val isTitleVisible by remember { derivedStateOf { titleHeightPx == 0 || scrollState.value < titleHeightPx } }
+    LaunchedEffect(isTitleVisible) { onTitleVisibilityChange(isTitleVisible) }
+
     Column(
         modifier = modifier
             .fillMaxSize()
             .padding(horizontal = 16.dp),
     ) {
         Column(
-            verticalArrangement = Arrangement.spacedBy(24.dp),
+            verticalArrangement = Arrangement.spacedBy(26.dp),
             modifier = Modifier
                 .weight(1f)
-                .verticalScroll(rememberScrollState()),
+                .verticalScroll(scrollState),
         ) {
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(
-                    text = stringResource(R.string.habit_easier_title),
-                    style = HabitTrackerTypography.headline4,
-                    color = HabitTrackerTokens.onSurface,
-                )
-                Text(
-                    text = listOf(
-                        draft.name.trim(),
-                        draft.days.daysLabelText(),
-                        draft.time?.toLocalizedTime().orEmpty(),
-                    ).filter { it.isNotEmpty() }.joinToString(" · "),
-                    style = HabitTrackerTypography.bodySmall,
-                    color = HabitTrackerTokens.onSurfaceVariant,
+            Column(verticalArrangement = Arrangement.spacedBy(22.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                    Text(
+                        text = stringResource(R.string.habit_easier_title),
+                        style = HabitTrackerTypography.headline4,
+                        color = HabitTrackerTokens.onSurface,
+                        modifier = Modifier.onSizeChanged { titleHeightPx = it.height },
+                    )
+                    Text(
+                        text = listOf(
+                            draft.name.trim(),
+                            draft.days.daysLabelText(),
+                            draft.time?.toLocalizedTime().orEmpty(),
+                        ).filter { it.isNotEmpty() }.joinToString(" · "),
+                        style = HabitTrackerTypography.bodySmall,
+                        color = HabitTrackerTokens.onSurfaceVariant,
+                    )
+                }
+                AnswerQuestion(
+                    question = HabitQuestion.PREPARATION,
+                    title = stringResource(R.string.habit_easier_prep_question),
+                    hint = null,
+                    selected = draft.preparation.selected,
+                    options = nightBefore.withOwnAnswer(draft.preparation.written),
+                    ownField = draft.ownField,
+                    color = color,
+                    onAnswerClick = onAnswerClick,
+                    onWriteOwnClick = onWriteOwnClick,
+                    onOwnTextChange = onOwnTextChange,
+                    onOwnConfirm = onOwnConfirm,
+                    testTagState = TestTagState(testTagState.origin, "Preparation"),
                 )
             }
-
-            AnswerQuestion(
-                question = HabitQuestion.PREPARATION,
-                title = stringResource(R.string.habit_easier_prep_question),
-                hint = null,
-                selected = draft.preparation.selected,
-                options = nightBefore.withOwnAnswer(draft.preparation.written),
-                ownField = draft.ownField,
-                color = color,
-                onAnswerClick = onAnswerClick,
-                onWriteOwnClick = onWriteOwnClick,
-                onOwnTextChange = onOwnTextChange,
-                onOwnConfirm = onOwnConfirm,
-                testTagState = TestTagState(testTagState.origin, "Preparation"),
-            )
 
             AnswerQuestion(
                 question = HabitQuestion.TRIGGER,
@@ -174,16 +195,19 @@ fun MakeItEasierStep(
             testTagState = TestTagState(testTagState.origin, "SaveFailed"),
             modifier = Modifier.padding(top = 16.dp),
         )
-        PrimaryButton(
-            onClick = onSaveClick,
-            text = stringResource(R.string.habit_easier_save),
-            enabled = !isSaving,
-            testTagState = TestTagState(testTagState.origin, "Save"),
-            modifier = Modifier.padding(vertical = 16.dp),
-        )
+        if (!isKeyboardOpen) {
+            PrimaryButton(
+                onClick = onSaveClick,
+                text = stringResource(R.string.habit_easier_save),
+                enabled = !isSaving,
+                testTagState = TestTagState(testTagState.origin, "Save"),
+                modifier = Modifier.padding(vertical = 16.dp),
+            )
+        }
     }
 }
 
+// One question with its options. The field for the person's own answer opens under the options, with the keyboard
 @Composable
 private fun AnswerQuestion(
     question: HabitQuestion,
@@ -200,7 +224,8 @@ private fun AnswerQuestion(
     testTagState: TestTagState,
 ) {
     val isOwnOpen = ownField?.question == question
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    val focusRequester = remember { FocusRequester() }
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(text = title, style = HabitTrackerTypography.subtitle1, color = HabitTrackerTokens.onSurface)
             hint?.let {
@@ -224,22 +249,30 @@ private fun AnswerQuestion(
         }
         AnimatedVisibility(
             visible = isOwnOpen,
-            enter = expandVertically(animationSpec = androidx.compose.animation.core.tween(200)) +
-                fadeIn(animationSpec = androidx.compose.animation.core.tween(200)),
-            exit = shrinkVertically(animationSpec = androidx.compose.animation.core.tween(200)) +
-                fadeOut(animationSpec = androidx.compose.animation.core.tween(200)),
+            enter = expandVertically(animationSpec = tween(200)) + fadeIn(animationSpec = tween(200)),
+            exit = shrinkVertically(animationSpec = tween(200)) + fadeOut(animationSpec = tween(200)),
         ) {
+            // The focus is asked once for each opening. Saved with the screen, so a theme change does not take it again
+            var isFocusRequested by rememberSaveable(question.name) { mutableStateOf(false) }
+            LaunchedEffect(Unit) {
+                if (!isFocusRequested) {
+                    focusRequester.requestFocus()
+                    isFocusRequested = true
+                }
+            }
             OwnAnswerField(
                 value = ownField?.text.orEmpty(),
                 onValueChange = onOwnTextChange,
                 onConfirm = onOwnConfirm,
                 maxCharacters = HabitFormDraft.MAX_ANSWER_LENGTH,
                 testTagState = TestTagState(testTagState.origin, "OwnAnswer"),
+                focusRequester = focusRequester,
             )
         }
     }
 }
 
+// The tasks of the form, in the same group as the details. Tapping one opens it to change it
 @Composable
 private fun TasksSection(
     tasks: List<TaskDraft>,
@@ -261,13 +294,19 @@ private fun TasksSection(
                 color = HabitTrackerTokens.onSurfaceVariant,
             )
         }
-        tasks.forEachIndexed { index, task ->
-            TaskRow(
-                task = task,
-                color = color,
-                onClick = { onTaskClick(task.id) },
-                testTagState = TestTagState(testTagState.origin, "Task").index(index),
-            )
+        if (tasks.isNotEmpty()) {
+            StepRowGroup {
+                tasks.forEachIndexed { index, task ->
+                    StepRow(
+                        iconResId = R.drawable.ic_clock_20dp,
+                        label = task.time.toLocalizedTime(),
+                        text = task.name,
+                        color = color,
+                        testTagState = TestTagState(testTagState.origin, "Task").index(index),
+                        onClick = { onTaskClick(task.id) },
+                    )
+                }
+            }
         }
         AddTaskButton(
             color = color,
@@ -277,59 +316,8 @@ private fun TasksSection(
     }
 }
 
-// A task of the form: the whole row is the touch area. The pencil opens the task too
-@Composable
-private fun TaskRow(
-    task: TaskDraft,
-    color: ColorUI,
-    onClick: () -> Unit,
-    testTagState: TestTagState,
-) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        modifier = Modifier
-            .testTag(testTagState.origin + "Row")
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
-            .background(HabitTrackerTokens.surfaceContainer)
-            .clickable(onClick = onClick)
-            .padding(12.dp),
-    ) {
-        Box(
-            contentAlignment = Alignment.Center,
-            modifier = Modifier
-                .size(40.dp)
-                .clip(RoundedCornerShape(20.dp))
-                .background(color.tokens.container),
-        ) {
-            Icon(
-                painter = painterResource(R.drawable.ic_clock_20dp),
-                contentDescription = null,
-                tint = color.tokens.onContainer,
-            )
-        }
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = task.time.toLocalizedTime(),
-                style = HabitTrackerTypography.caption,
-                color = color.tokens.onContainer,
-            )
-            Text(
-                text = task.name,
-                style = HabitTrackerTypography.bodyLarge,
-                color = HabitTrackerTokens.onSurface,
-            )
-        }
-        Icon(
-            painter = painterResource(R.drawable.ic_pencil_20dp),
-            contentDescription = stringResource(R.string.a11y_edit_item, task.name),
-            tint = HabitTrackerTokens.onSurfaceVariant,
-        )
-    }
-}
-
-// "Your plan" shows the answers that are filled in, one line each. It is hidden while no answer is selected
+// "Your plan": one line for each thing filled in. The label of each line has the color of the habit, the value
+// the text color. Each line that appears does so in 250 ms
 @Composable
 private fun YourPlan(
     draft: HabitFormDraft,
@@ -339,18 +327,16 @@ private fun YourPlan(
     val hasAnswer = listOf(draft.preparation, draft.trigger, draft.twoMinuteVersion).any { it.selected != null }
     AnimatedVisibility(
         visible = hasAnswer,
-        enter = expandVertically(animationSpec = androidx.compose.animation.core.tween(250)) +
-            fadeIn(animationSpec = androidx.compose.animation.core.tween(250)),
-        exit = shrinkVertically(animationSpec = androidx.compose.animation.core.tween(250)) +
-            fadeOut(animationSpec = androidx.compose.animation.core.tween(250)),
+        enter = expandVertically(animationSpec = tween(250)) + fadeIn(animationSpec = tween(250)),
+        exit = shrinkVertically(animationSpec = tween(250)) + fadeOut(animationSpec = tween(250)),
     ) {
         Column(
-            verticalArrangement = Arrangement.spacedBy(6.dp),
+            verticalArrangement = Arrangement.spacedBy(7.dp),
             modifier = Modifier
                 .testTag(testTagState.origin)
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(16.dp))
-                .background(color.tokens.container.copy(alpha = PLAN_ALPHA))
+                .background(color.tokens.container)
                 .padding(16.dp),
         ) {
             Text(
@@ -363,26 +349,56 @@ private fun YourPlan(
                 style = HabitTrackerTypography.bodyLarge,
                 color = HabitTrackerTokens.onSurface,
             )
-            draft.preparation.selected?.let { PlanLine(stringResource(R.string.habit_easier_plan_prep, it)) }
-            draft.trigger.selected?.let { PlanLine(stringResource(R.string.habit_easier_plan_trigger, it)) }
-            draft.time?.let { PlanLine(stringResource(R.string.habit_easier_plan_time, it.toLocalizedTime())) }
-            draft.twoMinuteVersion.selected?.let {
-                PlanLine(stringResource(R.string.habit_easier_plan_hard_days, it))
-            }
+            PlanLine(
+                visible = draft.preparation.selected != null,
+                prefix = stringResource(R.string.habit_easier_plan_prep, ""),
+                value = draft.preparation.selected.orEmpty(),
+                color = color,
+            )
+            PlanLine(
+                visible = draft.trigger.selected != null,
+                prefix = stringResource(R.string.habit_easier_plan_trigger, ""),
+                value = draft.trigger.selected.orEmpty(),
+                color = color,
+            )
+            PlanLine(
+                visible = draft.time != null,
+                prefix = stringResource(R.string.habit_easier_plan_time, ""),
+                value = draft.time?.toLocalizedTime().orEmpty(),
+                color = color,
+            )
+            PlanLine(
+                visible = draft.twoMinuteVersion.selected != null,
+                prefix = stringResource(R.string.habit_easier_plan_hard_days, ""),
+                value = draft.twoMinuteVersion.selected.orEmpty(),
+                color = color,
+            )
         }
     }
 }
 
+// One line of the plan. The prefix is the text before the value, in the color of the habit
 @Composable
-private fun PlanLine(text: String) {
-    Text(
-        text = text,
-        style = HabitTrackerTypography.bodySmall,
-        color = HabitTrackerTokens.onSurface,
-    )
+private fun PlanLine(
+    visible: Boolean,
+    prefix: String,
+    value: String,
+    color: ColorUI,
+) {
+    AnimatedVisibility(
+        visible = visible,
+        enter = expandVertically(animationSpec = tween(250)) + fadeIn(animationSpec = tween(250)),
+        exit = shrinkVertically(animationSpec = tween(250)) + fadeOut(animationSpec = tween(250)),
+    ) {
+        Text(
+            text = buildAnnotatedString {
+                withStyle(SpanStyle(color = color.tokens.onContainer)) { append(prefix) }
+                withStyle(SpanStyle(color = HabitTrackerTokens.onSurface)) { append(value) }
+            },
+            style = HabitTrackerTypography.bodySmall,
+        )
+    }
 }
-
-private const val PLAN_ALPHA = 0.5f
 
 // The texts of the groups, read from the resources. Each group has its own night before and two minute answers
 private fun SuggestionGroup.nightBeforeResource(): Int =
@@ -412,6 +428,7 @@ private fun MakeItEasierStepNothingSelectedPreview() {
             draft = Mocks.habitFormDraft_newFilled,
             isSaving = false,
             isSaveFailed = false,
+            isKeyboardOpen = false,
             onAnswerClick = { _, _ -> },
             onWriteOwnClick = {},
             onOwnTextChange = {},
@@ -419,6 +436,7 @@ private fun MakeItEasierStepNothingSelectedPreview() {
             onAddTaskClick = {},
             onTaskClick = {},
             onSaveClick = {},
+            onTitleVisibilityChange = {},
         )
     }
 }
@@ -431,6 +449,7 @@ private fun MakeItEasierStepFilledPreview() {
             draft = Mocks.habitFormDraft_easierFilled,
             isSaving = false,
             isSaveFailed = false,
+            isKeyboardOpen = false,
             onAnswerClick = { _, _ -> },
             onWriteOwnClick = {},
             onOwnTextChange = {},
@@ -438,6 +457,7 @@ private fun MakeItEasierStepFilledPreview() {
             onAddTaskClick = {},
             onTaskClick = {},
             onSaveClick = {},
+            onTitleVisibilityChange = {},
         )
     }
 }
@@ -450,6 +470,7 @@ private fun MakeItEasierStepSaveFailedPreview() {
             draft = Mocks.habitFormDraft_easierFilled,
             isSaving = false,
             isSaveFailed = true,
+            isKeyboardOpen = false,
             onAnswerClick = { _, _ -> },
             onWriteOwnClick = {},
             onOwnTextChange = {},
@@ -457,6 +478,7 @@ private fun MakeItEasierStepSaveFailedPreview() {
             onAddTaskClick = {},
             onTaskClick = {},
             onSaveClick = {},
+            onTitleVisibilityChange = {},
         )
     }
 }
@@ -469,6 +491,7 @@ private fun MakeItEasierStepSavingPreview() {
             draft = Mocks.habitFormDraft_easierFilled,
             isSaving = true,
             isSaveFailed = false,
+            isKeyboardOpen = false,
             onAnswerClick = { _, _ -> },
             onWriteOwnClick = {},
             onOwnTextChange = {},
@@ -476,6 +499,28 @@ private fun MakeItEasierStepSavingPreview() {
             onAddTaskClick = {},
             onTaskClick = {},
             onSaveClick = {},
+            onTitleVisibilityChange = {},
+        )
+    }
+}
+
+@Preview
+@Composable
+private fun MakeItEasierStepKeyboardOpenPreview() {
+    HabitTrackerTheme {
+        MakeItEasierStep(
+            draft = Mocks.habitFormDraft_easierFilled,
+            isSaving = false,
+            isSaveFailed = false,
+            isKeyboardOpen = true,
+            onAnswerClick = { _, _ -> },
+            onWriteOwnClick = {},
+            onOwnTextChange = {},
+            onOwnConfirm = {},
+            onAddTaskClick = {},
+            onTaskClick = {},
+            onSaveClick = {},
+            onTitleVisibilityChange = {},
         )
     }
 }
@@ -488,6 +533,7 @@ private fun MakeItEasierStepDarkPreview() {
             draft = Mocks.habitFormDraft_easierFilled,
             isSaving = false,
             isSaveFailed = false,
+            isKeyboardOpen = false,
             onAnswerClick = { _, _ -> },
             onWriteOwnClick = {},
             onOwnTextChange = {},
@@ -495,7 +541,71 @@ private fun MakeItEasierStepDarkPreview() {
             onAddTaskClick = {},
             onTaskClick = {},
             onSaveClick = {},
+            onTitleVisibilityChange = {},
         )
+    }
+}
+
+@Preview
+@Composable
+private fun AnswerQuestionPreview() {
+    HabitTrackerTheme {
+        Column(modifier = Modifier.padding(16.dp)) {
+            AnswerQuestion(
+                question = HabitQuestion.TRIGGER,
+                title = stringResource(R.string.habit_easier_trigger_question),
+                hint = null,
+                selected = "Wake up",
+                options = listOf("Brush my teeth", "Have coffee", "Wake up"),
+                ownField = OwnAnswerEdit(question = HabitQuestion.TRIGGER, text = "Feed the cat"),
+                color = ColorUI.BLUE,
+                onAnswerClick = { _, _ -> },
+                onWriteOwnClick = {},
+                onOwnTextChange = {},
+                onOwnConfirm = {},
+                testTagState = TestTagState("Preview"),
+            )
+        }
+    }
+}
+
+@Preview
+@Composable
+private fun TasksSectionPreview() {
+    HabitTrackerTheme {
+        Column(modifier = Modifier.padding(16.dp)) {
+            TasksSection(
+                tasks = Mocks.habitFormDraft_easierFilled.tasks,
+                color = ColorUI.BLUE,
+                onAddTaskClick = {},
+                onTaskClick = {},
+                testTagState = TestTagState("Preview"),
+            )
+        }
+    }
+}
+
+@Preview
+@Composable
+private fun YourPlanPreview() {
+    HabitTrackerTheme {
+        Column(modifier = Modifier.padding(16.dp)) {
+            YourPlan(
+                draft = Mocks.habitFormDraft_easierFilled,
+                color = ColorUI.BLUE,
+                testTagState = TestTagState("Preview"),
+            )
+        }
+    }
+}
+
+@Preview
+@Composable
+private fun PlanLinePreview() {
+    HabitTrackerTheme {
+        Column(modifier = Modifier.padding(16.dp)) {
+            PlanLine(visible = true, prefix = "After: ", value = "Feed the cat", color = ColorUI.BLUE)
+        }
     }
 }
 //endregion
