@@ -2,7 +2,7 @@
 
 **Design required:** yes. The empty Habits screen, the "Write your own" field, clearing a
 time, the discard warning, the edit version of the form, a card with nothing below its title,
-subtasks, and the details screen with them are not in Figma. "Your plan" and the cards also change.
+and where tasks appear in the new form, cards and details are not in Figma. "Your plan" and the cards also change.
 
 ## Why
 
@@ -13,18 +13,18 @@ such as "Walk", created in seconds, with optional help to make it easier to keep
 ## What changes
 
 - A habit is one action, with its own days and time.
-- Tasks are no longer required to create a habit. Optional subtasks take their place. Each
-  subtask is independent and can have its own time. The rest is still being refined.
+- Tasks stay as they are today, each with its own name, days and time, but become optional. A
+  habit works without any.
 - Creating a habit takes two steps: "New habit" (what and when) and "Make it easier"
   (optional).
 - Only the name is required.
 - The person can add a daily goal, a preparation step, a trigger and a 2-minute version.
 - The same form, already filled in, edits a habit. It opens from the pencil on the details
   screen, and replaces the dialog that only changed the name.
-- Habits already saved are converted (to be confirmed again, now that subtasks exist): each
-  task becomes a habit with the task's name, days and time, and the group's color. The group's name is lost, unless the group had no tasks.
+- Habits already saved keep their name, color and tasks. Their days are the days of their
+  tasks, as the cards show today, or every day when there are no tasks. They have no time.
 - The Habits screen gets new cards. The add button moves to the bottom right corner.
-- The details screen shows the days and time, and the subtasks when there are any. Delete stays.
+- The details screen shows the days and time, and the tasks, which can be added, edited and deleted there as today. Delete stays.
 - The app's font becomes Plus Jakarta Sans on every screen.
 
 ## Acceptance criteria
@@ -141,18 +141,19 @@ When I edit it to be only on weekdays and save
 Then "Walk" appears once, on weekdays at 07:00, with the same trigger
 ```
 
-### C-13 · Saved habits are converted
+### C-13 · Saved habits keep everything
 
 ```gherkin
 Given the version before has a blue habit "Health" with <tasks>
 When I open the new version
-Then Habits shows <habits>, in blue
+Then Habits shows "Health" in blue, <days>
+And its details show the same tasks, with the same days and times
 
 Examples:
-  | tasks                                                    | habits                                                   |
-  | no tasks                                                 | "Health", every day, with no time                        |
-  | "Walk" on Mondays at 07:00                               | "Walk", on Mondays at 07:00                              |
-  | "Walk", "Read" and "Stretch", each with its days and time | "Walk", "Read" and "Stretch", each with its days and time |
+  | tasks                                                | days                    |
+  | no tasks                                             | for every day           |
+  | "Walk" on Mondays at 07:00                           | on Mondays              |
+  | "Walk" on Mondays at 07:00, "Read" on Fridays at 21:00 | on Mondays and Fridays |
 ```
 
 ### C-14 · Cards show the preparation step, or the trigger
@@ -215,6 +216,30 @@ Then I see a message
 And the form still has everything I filled in
 ```
 
+### C-20 · A habit can be created with tasks
+
+```gherkin
+Given I am creating the habit "Health"
+When I add the task "Walk" on Mondays at 07:00 and save the habit
+Then the details of "Health" show "Walk", on Mondays at 07:00
+```
+
+### C-21 · Two tasks added to a saved habit are both kept
+
+```gherkin
+Given "Health" is saved with no tasks
+When I add "Walk" and then "Read" from its details
+Then its details show "Walk" and "Read"
+```
+
+### C-22 · Editing a habit keeps its tasks
+
+```gherkin
+Given "Health" has the tasks "Walk" and "Read"
+When I change the habit's name to "Wellness" and save
+Then the details of "Wellness" show "Walk" and "Read"
+```
+
 ## Screens
 
 | Screen | Figma |
@@ -227,11 +252,11 @@ And the form still has everything I filled in
 | New habit: nothing filled in, no time, and clearing a time | To be designed |
 | "Write your own": the open field | To be designed |
 | "Your plan" as lines | To be designed. It replaces the sentence in 33:957 |
-| Subtasks | To be designed |
+| Tasks in the form and on the cards | To be designed |
 | Discard warning | To be designed |
 | The form when editing | To be designed |
 | The form when saving fails | To be designed |
-| Habit details, with and without subtasks | To be designed. Spec 04 replaces it later |
+| Habit details, with and without tasks | To be designed. Spec 04 replaces it later |
 
 The app shows only the light theme until spec 04. The dark copies in Figma are updated with
 the design, as `figma.md` asks.
@@ -254,7 +279,7 @@ Where Figma differs from this spec, the spec wins: the cards have no count or ba
 
 - Spaces at the start and end of a text are removed.
 - The days label says "Every day", "Weekdays", "Weekends", or lists the days.
-- A converted name longer than 40 characters is kept whole. It must be shortened only if the
+- A saved name longer than 40 characters is kept whole. It must be shortened only if the
   person edits the name.
 - If the name changes, the suggestions change, but an answer already selected stays.
 - "Save habit" is always enabled. After saving a new habit, the app returns to Habits. After an
@@ -342,10 +367,12 @@ screens to be designed enter with the design approval.
 - **Answer:** Yes, with the fixes for saving a habit.
 - **Answered by:** requester, accepting the agent's suggestion
 
-### Q-2 · Does each habit become a single action, with each saved task turned into a habit?
+### Q-2 · What happens to tasks, and to habits already saved?
 
-- **Answer:** Yes. The group's name is lost.
-- **Answered by:** requester, accepting the agent's suggestion
+- **Answer:** The idea of tasks that exists today is kept, now optional. So saved habits keep
+  their tasks. An earlier answer, that each task became its own habit, no longer applies.
+- **Answered by:** requester for keeping tasks. The effect on saved habits is the agent's
+  reading of it, to be confirmed in the approval
 
 ### Q-3 · Where does the dark theme go?
 
@@ -367,17 +394,12 @@ screens to be designed enter with the design approval.
 - **Answer:** No. The form has no way to choose it.
 - **Answered by:** requester, accepting the agent's suggestion
 
-### Q-7 · What happens to a group with no tasks?
+### Q-7 · Which days does a saved habit get?
 
-- **Answer:** It becomes a habit for every day, with no time.
-- **Answered by:** agent, from the draft of this spec in Figma
+- **Answer:** The days of its tasks. With no tasks, every day.
+- **Answered by:** agent, from the cards of today and the draft of this spec in Figma
 
-### Q-8 · Can a habit have subtasks?
+### Q-8 · Do tasks have their own days and time?
 
-- **Answer:** Yes, in this spec, and they are optional.
-- **Answered by:** requester
-
-### Q-9 · Is a subtask only a short text, with no time of its own?
-
-- **Answer:** No. Subtasks are independent and can have their own time.
+- **Answer:** Yes, as today. They are independent of each other.
 - **Answered by:** requester

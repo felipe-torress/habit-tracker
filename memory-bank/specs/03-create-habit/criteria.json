@@ -111,7 +111,7 @@
     },
     {
       "id": "C-13",
-      "title": "Saved habits are converted",
+      "title": "Saved habits keep everything",
       "human_review_required": false,
       "tests": [],
       "result": "pending",
@@ -166,6 +166,33 @@
     {
       "id": "C-19",
       "title": "A failed save loses nothing",
+      "human_review_required": false,
+      "tests": [],
+      "result": "pending",
+      "evidence": null,
+      "commit": null
+    },
+    {
+      "id": "C-20",
+      "title": "A habit can be created with tasks",
+      "human_review_required": false,
+      "tests": [],
+      "result": "pending",
+      "evidence": null,
+      "commit": null
+    },
+    {
+      "id": "C-21",
+      "title": "Two tasks added to a saved habit are both kept",
+      "human_review_required": false,
+      "tests": [],
+      "result": "pending",
+      "evidence": null,
+      "commit": null
+    },
+    {
+      "id": "C-22",
+      "title": "Editing a habit keeps its tasks",
       "human_review_required": false,
       "tests": [],
       "result": "pending",

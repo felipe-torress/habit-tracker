@@ -51,3 +51,14 @@ entry that names the old one.
   This settles the doubt in L-03 about whether they are wanted. It can change the conversion of
   saved habits (Q-2, C-13), so that has to be confirmed again.
 - **Evidence:** in the chat
+
+## L-06 · Tasks are kept, not replaced
+
+- **When:** 2026-12-28T22:43:40-03:00
+- **Type:** finding
+- **What happened:** the requester said that "subtasks" meant the tasks that exist today, and
+  asked to reuse them. This corrects L-03 and L-05: the table of tasks stays, and tasks are not
+  turned into habits. In the code, a task needs a name, at least one day and a time, and a
+  habit's days are worked out from its tasks. The second problem in L-02, where a new task
+  replaces the one before, now matters for C-21.
+- **Evidence:** in the chat, `TaskEntryUIData.isValidToSave`, `HabitUIData.kt`

@@ -3,7 +3,7 @@
   "branch": "feature/03-create-habit",
   "target_branch": "develop",
   "pull_request": null,
-  "updated_at": "2026-12-28T22:42:58-03:00",
+  "updated_at": "2026-12-28T22:43:40-03:00",
   "design_required": true,
   "phase": "refine",
   "status": "in_progress",
@@ -16,5 +16,5 @@
   "tasks": {},
   "last_check": null,
   "blocker": null,
-  "next_step": "Finish refining subtasks with the requester, one question at a time: whether they also have their own days, whether a saved group becomes one habit with subtasks (would replace Q-2), how subtasks relate to completing the habit, and where they are added. Then write their criteria and ask for the approval"
+  "next_step": "Settle with the requester what completes a habit that has tasks, and where tasks are added in the form. Then ask for the approval, naming that saved habits keep their tasks"
 }
