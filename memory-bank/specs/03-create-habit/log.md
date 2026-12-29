@@ -1431,3 +1431,45 @@ entry that names the old one.
   - Not run: the UI tests, the new one included, and the database tests (L-86). The other flows run in the validation. The
     case of a save that ends under the task screen was not produced on a device
 - **Assumptions:** S-35 to S-38
+
+## L-101 · Second independent review: 1 serious problem, 2 medium
+
+- **When:** 2026-12-29T14:29:26-03:00
+- **Type:** review
+- **What happened:** the fixes of T-14 were reviewed at `45be455`, only by reading. L-90 and L-91 are solved. L-92 is solved when the
+  save comes first, and not when the task comes first.
+- **No path found that closes two screens** with `popWhenCurrent`, which the details and the task screens also use.
+- **Not read in this review:** the other screens and components, the theme, the texts, the other tests and flows, the images and
+  the fonts. For those, only the first review counts. Nothing was seen on a device.
+
+## L-102 · A task opened just before the save is lost, and the form can still get stuck
+
+- **When:** 2026-12-29T14:29:26-03:00
+- **Type:** problem
+- **Rating:** serious. Criterion C-20, and the rule that the tasks of the form are saved with the habit
+- **What happened:** with "Add task" and "Save habit" tapped almost at the same time, the task screen opens and the habit is saved
+  under it. The task confirmed after that is lost, with no message. If the phone recreates the screen meanwhile, for example with a
+  change of theme, the back that waits is gone and the form gets stuck.
+- **Evidence:** `HabitFormViewModel.onSaveClick` does not know that a task is opening, and `popWhenCurrent` keeps the back only in an
+  observer. Not seen on a device
+- **Could have been caught by:** the plan of T-14, which only names the other order
+
+## L-103 · Clearing the old answer while typing a new one saves no answer
+
+- **When:** 2026-12-29T14:29:26-03:00
+- **Type:** problem
+- **Rating:** medium, but it came with the fix of L-90 and goes against the approved spec, so it is fixed in the same task
+- **What happened:** with "Wake up" selected, the person types "Stretch" in "Write your own" and taps "Wake up" to clear it. The
+  habit is saved with no trigger. The spec says that a text typed and not confirmed becomes the answer on a save. In the same way, an own answer
+  that was being edited disappears from the options when it is cleared, and the spec says that it stays.
+- **Evidence:** `HabitFormViewModel.onAnswerClick`, S-35
+- **Could have been caught by:** the tests of T-14, which clear only with the same text in the field
+
+## L-104 · Two proofs of C-6 and C-7 were missing in criteria.json
+
+- **When:** 2026-12-29T14:29:26-03:00
+- **Type:** problem
+- **Rating:** medium. Corrected with this entry
+- **What happened:** the new step of `03-create-habit.yaml` and `ChoicesAccessibilityTest.kt` were not listed.
+- **Evidence:** `criteria.json`
+- **Could have been caught by:** the last step of T-14

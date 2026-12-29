@@ -3,9 +3,9 @@
   "branch": "feature/03-create-habit",
   "target_branch": "develop",
   "pull_request": null,
-  "updated_at": "2026-12-29T14:25:50-03:00",
+  "updated_at": "2026-12-29T14:29:26-03:00",
   "design_required": true,
-  "phase": "review",
+  "phase": "implement",
   "status": "in_progress",
   "approvals": {
     "spec": "2026-12-28T23:24:29-03:00",
@@ -27,7 +27,8 @@
     "T-11": "done",
     "T-12": "done",
     "T-13": "done",
-    "T-14": "done"
+    "T-14": "done",
+    "T-15": "in_progress"
   },
   "last_check": {
     "when": "2026-12-29T14:25:13-03:00",
@@ -35,5 +36,5 @@
     "result": "passed"
   },
   "blocker": null,
-  "next_step": "Do the second review, then the validation. Before the pull request, the conductor runs the database tests once (L-86). UI tests are skipped for now by decision of the requester. The medium problems (L-93 to L-97, L-81) go in the pull request. Assumptions to confirm there: S-1 to S-8, S-10 to S-17, S-20 to S-38"
+  "next_step": "Finish T-15, which fixes L-102 and L-103. Then review the fix and validate. Before the pull request, the conductor runs the database tests once (L-86). UI tests are skipped for now by decision of the requester. The medium problems (L-93 to L-97, L-81) go in the pull request. Assumptions to confirm there: S-1 to S-8, S-10 to S-17, S-20 to S-38"
 }

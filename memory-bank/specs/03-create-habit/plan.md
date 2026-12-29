@@ -247,6 +247,7 @@ flowchart LR
   T12["T-12 · Every composable of this spec has a preview"]
   T13["T-13 · The tests and the flows pass on the emulator"]
   T14["T-14 · The form keeps the last choice, can be used with TalkBack and never gets stuck"]
+  T15["T-15 · No task is lost when the habit is saved right after it opens"]
   T1 --> T2
   T2 --> T3
   T3 --> T4
@@ -264,6 +265,7 @@ flowchart LR
   T10 --> T12
   T11 --> T13
   T13 --> T14
+  T14 --> T15
 ```
 
 **Builds:** the app is built and the unit tests run after T-1, after T-4 and after T-11, when every screen
@@ -428,6 +430,16 @@ each task is also compiled, with its tests, before it is joined: the requester a
 - **Touches:** `HabitFormViewModel.kt`, `OptionChip.kt`, `HabitFormScreen.kt` and their tests
 - **Proved by:** unit tests that fail before the fix: an option tapped, or cleared, with the field open is what is saved; nothing opens a
   task during a save. A selected option is clickable for the accessibility services, read on the emulator
+
+### T-15 · No task is lost when the habit is saved right after it opens
+
+- **Does:** fixes L-102 and L-103
+- **Size:** large. It touches the state of the form and what is saved
+- **Criteria:** C-6, C-7, C-20
+- **Depends on:** T-14
+- **Touches:** `HabitFormViewModel.kt`, `HabitFormScreen.kt` and their tests
+- **Proved by:** unit tests that fail before the fix: a save asked after a task starts to open saves nothing, and after the return it
+  saves the habit with the task; a text typed stays the answer when another one is only cleared
 
 ## How each criterion is tested
 

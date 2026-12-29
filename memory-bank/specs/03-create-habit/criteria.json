@@ -67,7 +67,8 @@
       "human_review_required": false,
       "tests": [
         { "type": "unit", "file": "HabitFormViewModelTest.kt" },
-        { "type": "ui", "file": "MakeItEasierStepTest.kt" }
+        { "type": "ui", "file": "MakeItEasierStepTest.kt" },
+        { "type": "maestro", "file": "03-create-habit.yaml" }
       ],
       "result": "pending",
       "evidence": null,
@@ -79,7 +80,8 @@
       "human_review_required": false,
       "tests": [
         { "type": "unit", "file": "HabitFormViewModelTest.kt" },
-        { "type": "ui", "file": "MakeItEasierStepTest.kt" }
+        { "type": "ui", "file": "MakeItEasierStepTest.kt" },
+        { "type": "ui", "file": "ChoicesAccessibilityTest.kt" }
       ],
       "result": "pending",
       "evidence": null,
