@@ -627,3 +627,26 @@ entry that names the old one.
   needed it. T-6 stopped first, and then added it. T-7 and T-9 could not compile their unit tests before the join.
 - **Evidence:** "New library, permission or outside service" in `plan.md`, and the "Touches" of each task
 - **Could have been caught by:** the plan, when the tasks were split: each new library needs a task
+
+## L-53 · T-7 done
+
+- **When:** 2026-12-29T01:35:26-03:00
+- **Type:** task done
+- **What happened:** the card shows the name, the line "days · time · tasks" and, below, the preparation step or else the
+  trigger. The weekly count, the task rows and "Add task" are gone from it. With no habits, the invitation has the button
+  with its text. With habits, the button is only the icon, at the bottom right (frames 1a and 1b). Nothing calls
+  `onAddTaskClick`, `navigateToTaskEntry` of the list and `habit_list_screen_no_habits_placeholder_title` any more: T-8 and
+  T-11 remove them.
+- **Evidence:** after joining, `sh gradlew ktlintCheck testDebugUnitTest assembleDebug assembleDebugAndroidTest` passed, with 49 unit
+  tests and 0 failures. New: `HabitsListViewModelTest` (2). `HabitsListCardTest` (C-1, C-14) and `HabitsLargeFontTest` (C-16)
+  compile and did not run. The screen was not seen on an emulator.
+
+## L-54 · T-7 did not compile, lost equal events and covered the last card
+
+- **When:** 2026-12-29T01:35:26-03:00
+- **Type:** problem
+- **What happened:** the first version missed imports, and its tests called functions that do not exist and expected days in
+  English on any phone. Events were still read as a state, so an equal one could be lost, when the plan asks for a queue.
+  The add button covered the last card at the end of the list. All fixed.
+- **Evidence:** commit `ea73b05` of the branch of the task, read before joining. Fixed in `46af758` and `8c07d2c`
+- **Could have been caught by:** a build in the task, and comparing the code with "Navigation and events" of the plan

@@ -6,6 +6,7 @@ import com.example.data.model.Habit
 import com.example.data.repositories.HabitsRepository
 import com.example.habittracker.ui.screens.habits.add.task.TaskEntryFlow
 import com.example.habittracker.ui.screens.habits.model.toHabitUIData
+import com.example.habittracker.ui.utils.compose.UiEvents
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -23,7 +24,8 @@ import javax.inject.Inject
 @HiltViewModel
 class HabitsListViewModel @Inject constructor(private val habitsRepository: HabitsRepository) : ViewModel() {
     //region --- Event ---
-    val uiEvent: MutableSharedFlow<HabitsListEvent> = MutableSharedFlow()
+    // A queue: every event is received once, even when it is equal to the one before
+    val uiEvent: UiEvents<HabitsListEvent> = UiEvents()
 
     sealed class HabitsListEvent {
         data object NavigateToAddHabit : HabitsListEvent()
@@ -64,20 +66,14 @@ class HabitsListViewModel @Inject constructor(private val habitsRepository: Habi
     }
 
     fun onAddHabitClick() {
-        viewModelScope.launch {
-            uiEvent.emit(HabitsListEvent.NavigateToAddHabit)
-        }
+        uiEvent.send(HabitsListEvent.NavigateToAddHabit)
     }
 
     fun onHabitClick(habitId: String) {
-        viewModelScope.launch {
-            uiEvent.emit(HabitsListEvent.NavigateToHabitDetails(habitId))
-        }
+        uiEvent.send(HabitsListEvent.NavigateToHabitDetails(habitId))
     }
 
     fun onAddTaskClick(habitId: String) {
-        viewModelScope.launch {
-            uiEvent.emit(HabitsListEvent.NavigateToTaskEntry(TaskEntryFlow.SavedTask.Add(habitId)))
-        }
+        uiEvent.send(HabitsListEvent.NavigateToTaskEntry(TaskEntryFlow.SavedTask.Add(habitId)))
     }
 }

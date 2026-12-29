@@ -1,6 +1,5 @@
 package com.example.habittracker.ui.composables.cards
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -9,7 +8,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -18,8 +16,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
@@ -30,32 +26,31 @@ import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.dp
 import com.example.habittracker.R
-import com.example.habittracker.ui.composables.buttons.ColorfulButton
-import com.example.habittracker.ui.composables.progress.ProgressIndicator
 import com.example.habittracker.ui.screens.habits.model.ColorUI
-import com.example.habittracker.ui.screens.habits.model.HabitTaskUIData
 import com.example.habittracker.ui.screens.habits.model.tokens
 import com.example.habittracker.ui.theme.HabitColorTokens
 import com.example.habittracker.ui.theme.HabitTrackerTokens
 import com.example.habittracker.ui.theme.HabitTrackerTypography
 import com.example.habittracker.ui.utils.compose.rememberInteractionsSource
-import com.example.habittracker.ui.utils.datetime.appLocale
-import com.example.habittracker.ui.utils.datetime.toDaysOfWeekText
+import com.example.habittracker.ui.utils.datetime.daysLabelText
 import com.example.habittracker.ui.utils.datetime.toLocalizedTime
 import com.example.habittracker.ui.utils.previews.MockConstants
-import com.example.habittracker.ui.utils.previews.Mocks
 import com.example.habittracker.ui.utils.testTags.TestTagState
 import java.time.DayOfWeek
 import java.time.LocalTime
 
+// C-1, C-14: the header has the name and "days · time · tasks". Below it, the preparation step, or the trigger.
+// With neither, the card is only the header. The weekly count and the bar are not on the card.
 @Composable
 fun HabitCard(
     title: String,
     daysOfWeek: List<DayOfWeek>,
-    tasks: List<HabitTaskUIData>,
+    time: LocalTime,
+    taskCount: Int,
+    preparationStep: String?,
+    trigger: String?,
     color: ColorUI,
     onHeaderClick: () -> Unit,
-    onAddTaskClick: () -> Unit,
     testTagState: TestTagState,
     modifier: Modifier = Modifier,
 ) {
@@ -63,6 +58,15 @@ fun HabitCard(
     val localTestTagState = TestTagState(localTestTag)
 
     val colors = color.tokens
+
+    val daysText = daysOfWeek.daysLabelText()
+    val tasksText = if (taskCount > 0) {
+        pluralStringResource(R.plurals.habit_card_tasks, taskCount, taskCount)
+    } else {
+        null
+    }
+    // The separator between the three parts of the line
+    val infoText = listOfNotNull(daysText, time.toLocalizedTime(), tasksText).joinToString(" · ")
 
     Column(
         modifier = modifier
@@ -72,16 +76,15 @@ fun HabitCard(
     ) {
         Header(
             title = title,
-            daysOfWeek = daysOfWeek,
+            infoText = infoText,
             onClick = onHeaderClick,
             colors = colors,
             testTagState = localTestTagState,
         )
-        Content(
-            tasks = tasks,
-            daysPerWeek = daysOfWeek.size,
-            color = color,
-            onAddTaskClick = onAddTaskClick,
+        Detail(
+            preparationStep = preparationStep,
+            trigger = trigger,
+            colors = colors,
             testTagState = localTestTagState,
         )
     }
@@ -90,7 +93,7 @@ fun HabitCard(
 @Composable
 private fun Header(
     title: String,
-    daysOfWeek: List<DayOfWeek>,
+    infoText: String,
     onClick: () -> Unit,
     colors: HabitColorTokens,
     testTagState: TestTagState,
@@ -121,13 +124,13 @@ private fun Header(
                 modifier = Modifier.testTag("${testTagState.origin}Title"),
             )
 
-            if (daysOfWeek.isNotEmpty()) {
-                RepeatInfo(
-                    daysOfWeek = daysOfWeek,
-                    colors = colors,
-                    testTagState = testTagState,
-                )
-            }
+            Text(
+                text = infoText,
+                style = HabitTrackerTypography.bodySmall,
+                fontWeight = FontWeight.Normal,
+                color = HabitTrackerTokens.onSurface,
+                modifier = Modifier.testTag("${testTagState.origin}RepeatInformation"),
+            )
         }
 
         Icon(
@@ -139,173 +142,41 @@ private fun Header(
 }
 
 @Composable
-private fun RepeatInfo(
-    daysOfWeek: List<DayOfWeek>,
+private fun Detail(
+    preparationStep: String?,
+    trigger: String?,
     colors: HabitColorTokens,
     testTagState: TestTagState,
-    modifier: Modifier = Modifier,
 ) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        modifier = modifier,
+    val preparation = preparationStep?.takeIf { it.isNotBlank() }
+    val afterTrigger = trigger?.takeIf { it.isNotBlank() }
+
+    // The preparation step wins when there are both
+    val (label, answer) = when {
+        preparation != null -> stringResource(R.string.habit_card_prep_label) to preparation
+        afterTrigger != null -> stringResource(R.string.habit_card_trigger_label) to afterTrigger
+        else -> return
+    }
+
+    Column(
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(16.dp),
     ) {
-        Icon(
-            painter = painterResource(R.drawable.ic_repeat_16dp),
-            contentDescription = null,
-            tint = colors.onContainer,
+        Text(
+            text = label,
+            style = HabitTrackerTypography.caption,
+            fontWeight = FontWeight.Bold,
+            color = colors.onContainer,
+            modifier = Modifier.testTag("${testTagState.origin}DetailLabel"),
         )
         Text(
-            text = daysOfWeek.toDaysOfWeekText(appLocale()),
+            text = answer,
             style = HabitTrackerTypography.bodySmall,
             fontWeight = FontWeight.Normal,
             color = HabitTrackerTokens.onSurface,
-            modifier = Modifier.testTag("${testTagState.origin}RepeatInformation"),
-        )
-    }
-}
-
-@Composable
-private fun Content(
-    tasks: List<HabitTaskUIData>,
-    daysPerWeek: Int,
-    color: ColorUI,
-    testTagState: TestTagState,
-    onAddTaskClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val iconColor = color.tokens.onContainer
-
-    Column(
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-        modifier = modifier
-            .padding(16.dp)
-            .fillMaxWidth(),
-    ) {
-        if (tasks.isNotEmpty()) {
-            TasksSection(
-                tasks = tasks,
-                daysPerWeek = daysPerWeek,
-                iconColor = iconColor,
-                color = color,
-                testTagState = testTagState,
-            )
-        } else {
-            AddTaskSection(
-                color = color,
-                onAddTaskClick = onAddTaskClick,
-                testTagState = testTagState,
-            )
-        }
-    }
-}
-
-@Composable
-private fun TasksSection(
-    tasks: List<HabitTaskUIData>,
-    daysPerWeek: Int,
-    iconColor: Color,
-    color: ColorUI,
-    testTagState: TestTagState,
-) {
-    Text(
-        text = pluralStringResource(R.plurals.habit_card_tasks_header_title, tasks.size),
-        style = HabitTrackerTypography.bodyLarge,
-        fontWeight = FontWeight.Bold,
-        color = iconColor,
-    )
-
-    tasks.forEachIndexed { index, task ->
-        TaskItem(
-            name = task.name,
-            time = task.time,
-            maximumProgress = daysPerWeek,
-            // Nothing records what was done yet
-            currentProgress = 0,
-            color = color,
-            testTagState = testTagState.index(index),
-        )
-    }
-}
-
-@Composable
-fun TaskItem(
-    name: String,
-    maximumProgress: Int,
-    currentProgress: Int,
-    time: LocalTime,
-    color: ColorUI,
-    testTagState: TestTagState,
-    modifier: Modifier = Modifier,
-) {
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .testTag("${testTagState.origin}Task${testTagState.index}"),
-    ) {
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = name,
-                style = HabitTrackerTypography.bodySmall,
-                color = HabitTrackerTokens.onSurface,
-                modifier = Modifier.testTag("${testTagState.origin}Task${testTagState.index}Name"),
-            )
-            Text(
-                text = time.toLocalizedTime(),
-                style = HabitTrackerTypography.caption,
-                fontWeight = FontWeight.Normal,
-                color = HabitTrackerTokens.onSurface,
-                modifier = Modifier.testTag("${testTagState.origin}Task${testTagState.index}Time"),
-            )
-        }
-
-        ProgressIndicator(
-            maximum = maximumProgress,
-            current = currentProgress,
-            color = color,
-            testTagState = testTagState,
-        )
-    }
-}
-
-@Composable
-private fun AddTaskSection(
-    color: ColorUI,
-    onAddTaskClick: () -> Unit,
-    testTagState: TestTagState,
-) {
-    val contentColor = color.tokens.onContainer
-
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-        modifier = Modifier.fillMaxWidth(),
-    ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(space = 8.dp, alignment = Alignment.CenterHorizontally),
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            Image(
-                painter = painterResource(R.drawable.ic_alert_16dp),
-                contentDescription = null,
-                colorFilter = ColorFilter.tint(contentColor),
-                modifier = Modifier.size(16.dp),
-            )
-
-            Text(
-                text = stringResource(R.string.habit_list_screen_no_tasks_for_habit_warning_message),
-                style = HabitTrackerTypography.bodySmall,
-                color = contentColor,
-            )
-        }
-
-        ColorfulButton(
-            onClick = onAddTaskClick,
-            color = color,
-            iconResId = R.drawable.ic_progress_24dp,
-            text = stringResource(R.string.add_habit_screen_add_task_button_title),
-            testTagState = testTagState.action("AddTask"),
+            modifier = Modifier.testTag("${testTagState.origin}Detail"),
         )
     }
 }
@@ -313,23 +184,20 @@ private fun AddTaskSection(
 //region --- Previews ---
 private data class HabitCardPreviewData(
     val title: String = MockConstants.habit_title_1,
-    val daysOfWeek: List<DayOfWeek> = MockConstants.daysOfWeek_1,
-    val tasks: List<HabitTaskUIData> = listOf(
-        Mocks.habitTaskUIData_1,
-        Mocks.habitTaskUIData_2,
-        Mocks.habitTaskUIData_3,
-    ),
+    val taskCount: Int = 2,
+    val preparationStep: String? = null,
+    val trigger: String? = null,
     val color: ColorUI = ColorUI.BLUE,
 )
 
 private class HabitCardPreviewParameterProvider : PreviewParameterProvider<HabitCardPreviewData> {
     override val values = sequenceOf(
-        // Blue
-        HabitCardPreviewData(),
-        // Purple
-        HabitCardPreviewData(color = ColorUI.PURPLE),
-        // Green
-        HabitCardPreviewData(color = ColorUI.GREEN),
+        // Preparation step
+        HabitCardPreviewData(preparationStep = "Shoes and clothes by the door"),
+        // Trigger, purple
+        HabitCardPreviewData(trigger = "Have coffee", color = ColorUI.PURPLE),
+        // Neither, green
+        HabitCardPreviewData(taskCount = 0, color = ColorUI.GREEN),
     )
 }
 
@@ -340,11 +208,13 @@ private fun HabitCardPreview(
 ) {
     HabitCard(
         title = previewData.title,
-        daysOfWeek = previewData.daysOfWeek,
-        tasks = previewData.tasks,
+        daysOfWeek = MockConstants.daysOfWeek_1,
+        time = MockConstants.localTime_11_00_AM,
+        taskCount = previewData.taskCount,
+        preparationStep = previewData.preparationStep,
+        trigger = previewData.trigger,
         color = previewData.color,
         onHeaderClick = {},
-        onAddTaskClick = {},
         testTagState = TestTagState(""),
     )
 }

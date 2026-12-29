@@ -3,7 +3,7 @@
   "branch": "feature/03-create-habit",
   "target_branch": "develop",
   "pull_request": null,
-  "updated_at": "2026-12-29T01:34:55-03:00",
+  "updated_at": "2026-12-29T01:35:26-03:00",
   "design_required": true,
   "phase": "implement",
   "status": "in_progress",
@@ -20,17 +20,17 @@
     "T-4": "done",
     "T-5": "done",
     "T-6": "done",
-    "T-7": "in_progress",
+    "T-7": "done",
     "T-8": "pending",
     "T-9": "in_progress",
     "T-10": "pending",
     "T-11": "pending"
   },
   "last_check": {
-    "when": "2026-12-29T01:34:55-03:00",
+    "when": "2026-12-29T01:35:26-03:00",
     "command": "sh gradlew ktlintCheck testDebugUnitTest assembleDebug assembleDebugAndroidTest",
     "result": "passed"
   },
   "blocker": null,
-  "next_step": "Join task/03-T-7 and then task/03-T-9 in this branch, as parallel-tasks.md says, with the full check after each one (L-48). Then start T-8."
+  "next_step": "Join task/03-T-9 in this branch, as parallel-tasks.md says, with the full check after it (L-48). Then start T-8."
 }
