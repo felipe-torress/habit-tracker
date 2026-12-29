@@ -3,7 +3,7 @@
   "branch": "feature/03-create-habit",
   "target_branch": "develop",
   "pull_request": null,
-  "updated_at": "2026-12-29T01:35:26-03:00",
+  "updated_at": "2026-12-29T01:43:16-03:00",
   "design_required": true,
   "phase": "implement",
   "status": "in_progress",
@@ -22,15 +22,15 @@
     "T-6": "done",
     "T-7": "done",
     "T-8": "pending",
-    "T-9": "in_progress",
+    "T-9": "done",
     "T-10": "pending",
     "T-11": "pending"
   },
   "last_check": {
-    "when": "2026-12-29T01:35:26-03:00",
+    "when": "2026-12-29T01:43:16-03:00",
     "command": "sh gradlew ktlintCheck testDebugUnitTest assembleDebug assembleDebugAndroidTest",
     "result": "passed"
   },
   "blocker": null,
-  "next_step": "Join task/03-T-9 in this branch, as parallel-tasks.md says, with the full check after it (L-48). Then start T-8."
+  "next_step": "Start T-8, the form in two steps, in this branch. It also fixes the name with separate accents (L-47) and the two taps that open a screen twice. Compile each task with its tests before accepting it (L-48). Assumptions to confirm in the pull request: S-1 to S-8 and S-10 to S-15"
 }

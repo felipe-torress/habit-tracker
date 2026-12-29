@@ -650,3 +650,51 @@ entry that names the old one.
   The add button covered the last card at the end of the list. All fixed.
 - **Evidence:** commit `ea73b05` of the branch of the task, read before joining. Fixed in `46af758` and `8c07d2c`
 - **Could have been caught by:** a build in the task, and comparing the code with "Navigation and events" of the plan
+
+## L-55 · T-9 done
+
+- **When:** 2026-12-29T01:43:16-03:00
+- **Type:** task done
+- **What happened:** the details show the gradient of the color of the habit from the top of the screen, with the name, the
+  time and the days, then the answers filled in, the tasks and "Delete habit". A failed deletion shows the dialog and stays.
+  Two taps on "Delete" or on the close icon go back once. The pencil still opens the old dialog, until T-10. For the gradient
+  to reach the status bar, `HabitTrackerApp.kt` no longer adds the space at the top: the top bar of each other screen adds it,
+  checked by reading. `containerStrong` has no use left, for T-11. The log with a person's name in the navigation is gone.
+- **Evidence:** after joining, `sh gradlew ktlintCheck testDebugUnitTest assembleDebug assembleDebugAndroidTest` passed, with 59 unit
+  tests and 0 failures. New: `HabitDetailsViewModelTest` and `HabitDeletionTest` (C-15, failures, logs). `HabitDetailsAnswersTest`
+  (C-31) and `HabitDetailsHeaderTest` (200%) compile and did not run, as `03-delete-habit.yaml`. No screen was seen on an
+  emulator: the space at the top of **every** screen, and the icons of the status bar, need a look there.
+- **Assumptions:** S-13, S-14, S-15
+
+## L-56 · T-9 did not compile, and its layout was not the one of the frames
+
+- **When:** 2026-12-29T01:43:16-03:00
+- **Type:** problem
+- **What happened:** the first version missed imports. The gradient started below the status bar, with white icons over the
+  light surface. The first section was about 70 dp too low, the name grew out of the header at 200%, and two quick taps could
+  close Habits too. Two tests of the plan were missing. The notes said that the layout matched the frames, when most of them
+  had not been compared. All fixed.
+- **Evidence:** commit `1ed4aed` of the branch of the task, fixed in `4efeb9c` and `7bbdfc1`
+- **Could have been caught by:** a build in the task, reading the screen that wraps every other one (`HabitTrackerApp.kt`),
+  and measuring the frames before writing the layout
+
+## L-57 · Two quick taps can open the same screen twice
+
+- **When:** 2026-12-29T01:43:16-03:00
+- **Type:** problem
+- **What happened:** the queue of events gives every event, and the navigation opens a screen for each. Two quick taps on a
+  habit, on "Add habit", on "Add task" or on a task can open it twice. T-8, which changes this navigation, fixes it, with a test.
+- **Evidence:** read in `HabitsListNavigation.kt`, `HabitDetailsNavigation.kt` and `AddHabitNavigation.kt`. Not reproduced yet
+- **Could have been caught by:** the plan, in "Navigation and events", which chose the queue and did not say what two taps do
+
+## L-58 · Two view model tests left work running, and broke other tests
+
+- **When:** 2026-12-29T01:43:16-03:00
+- **Type:** problem
+- **What happened:** at the first join, 1 of 58 unit tests failed. `HabitDetailsViewModelTest` ended each test while the view
+  model still had work on another thread, and that work failed inside the next test. `TaskEntryViewModelTest`, already
+  joined, had the same problem and failed in 4 of 20 runs. The app was right, and the tests were unstable. Now each test
+  ends the work of its view models before it finishes, and the agent of T-9 got 20 of 20 runs passing.
+- **Evidence:** `aDoubleTapOnTheCloseIconGoesBackOnce` failed with `UncaughtExceptionsBeforeTest`, from the first full check
+- **Could have been caught by:** running the test in the task. The one of the details could not compile there, as
+  the library was in T-6. For T-6, running it several times, as two runs did not show it

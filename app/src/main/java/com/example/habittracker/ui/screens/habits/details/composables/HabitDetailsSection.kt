@@ -1,68 +1,37 @@
 package com.example.habittracker.ui.screens.habits.details.composables
 
 import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.habittracker.ui.screens.habits.model.ColorUI
-import com.example.habittracker.ui.screens.habits.model.tokens
 import com.example.habittracker.ui.theme.HabitTrackerTokens
 import com.example.habittracker.ui.theme.HabitTrackerTypography
 
-fun LazyListScope.habitDetailsSection(
+/** The title of a section, in the color of the text, then its [content]. The title starts 24 dp from the side. */
+@Composable
+fun DetailsSection(
     @StringRes titleResId: Int,
-    @StringRes descriptionResId: Int,
-    color: ColorUI,
-    isFirstSection: Boolean,
-    content: LazyListScope.() -> Unit,
+    content: @Composable ColumnScope.() -> Unit,
 ) {
-    title(
-        titleResId = titleResId,
-        color = color,
-        isFirstSection = isFirstSection,
-    )
-
-    description(descriptionResId = descriptionResId)
-
-    content()
-}
-
-private fun LazyListScope.title(
-    @StringRes titleResId: Int,
-    color: ColorUI,
-    isFirstSection: Boolean,
-    modifier: Modifier = Modifier,
-) {
-    item {
-        val textColor = color.tokens.onContainer
-
+    Column {
         Text(
             text = stringResource(titleResId),
             style = HabitTrackerTypography.subtitle1.copy(fontSize = 20.sp),
-            color = textColor,
-            textAlign = TextAlign.Start,
-            modifier = modifier
-                .fillMaxWidth()
-                .padding(top = if (isFirstSection) 0.dp else 24.dp),
-        )
-    }
-}
-
-private fun LazyListScope.description(
-    @StringRes descriptionResId: Int,
-) {
-    item {
-        Text(
-            text = stringResource(descriptionResId),
-            style = HabitTrackerTypography.bodySmall,
             color = HabitTrackerTokens.onSurface,
-            modifier = Modifier.padding(top = 4.dp),
+            textAlign = TextAlign.Start,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(start = 24.dp, top = 24.dp, end = 24.dp),
         )
+
+        content()
     }
 }

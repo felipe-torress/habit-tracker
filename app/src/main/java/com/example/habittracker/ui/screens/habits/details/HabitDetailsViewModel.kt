@@ -7,6 +7,7 @@ import com.example.data.repositories.HabitsRepository
 import com.example.habittracker.ui.composables.dialogs.DialogCallbacks
 import com.example.habittracker.ui.screens.habits.add.task.TaskEntryFlow
 import com.example.habittracker.ui.screens.habits.model.toHabitUIData
+import com.example.habittracker.ui.utils.compose.UiEvents
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -30,7 +31,7 @@ class HabitDetailsViewModel @Inject constructor(
     private val habitsRepository: HabitsRepository,
 ) : ViewModel() {
     //region --- UI Events ---
-    val uiEvent: MutableSharedFlow<HabitDetailsEvent> = MutableSharedFlow()
+    val uiEvents = UiEvents<HabitDetailsEvent>()
 
     sealed class HabitDetailsEvent {
         data object NavigateBack : HabitDetailsEvent()
@@ -41,6 +42,9 @@ class HabitDetailsViewModel @Inject constructor(
 
     private val habit = MutableStateFlow<Habit?>(null)
     private var isDeleting: Boolean = false
+
+    // A second tap that leaves the screen again would go back one screen too far
+    private var isLeaving: Boolean = false
 
     private val _temporaryHabitName = MutableStateFlow("")
     val temporaryHabitName: StateFlow<String> get() = _temporaryHabitName.asStateFlow()
@@ -76,9 +80,7 @@ class HabitDetailsViewModel @Inject constructor(
     fun onDeleteClick() = showDialog(HabitDetailsDialogType.BasicDialog.DeleteHabit)
 
     fun onEditTaskClick(taskId: String) {
-        viewModelScope.launch {
-            uiEvent.emit(HabitDetailsEvent.NavigateToTaskEntry(taskEntryFlow = TaskEntryFlow.SavedTask.Edit(taskId)))
-        }
+        uiEvents.send(HabitDetailsEvent.NavigateToTaskEntry(taskEntryFlow = TaskEntryFlow.SavedTask.Edit(taskId)))
     }
 
     fun onEditNameClick() {
@@ -94,32 +96,38 @@ class HabitDetailsViewModel @Inject constructor(
 
     fun onAddTask() {
         habit.value?.let { habit ->
-            viewModelScope.launch {
-                uiEvent.emit(
-                    HabitDetailsEvent.NavigateToTaskEntry(
-                        taskEntryFlow = TaskEntryFlow.SavedTask.Add(habitId = habit.id),
-                    ),
-                )
-            }
+            uiEvents.send(
+                HabitDetailsEvent.NavigateToTaskEntry(
+                    taskEntryFlow = TaskEntryFlow.SavedTask.Add(habitId = habit.id),
+                ),
+            )
         } ?: Timber.w("Not able to add task: habit is null")
     }
     //endregion
 
+    // Only the habit that was opened is deleted. If that fails, the dialog says so and the screen stays.
     private fun deleteHabit() {
+        val habitUIState = habitUIState.value
+        // A second tap while the habit is being deleted does nothing
+        if (isDeleting || habitUIState !is HabitDetailsUIState.Success) return
+        isDeleting = true
+
         viewModelScope.launch {
-            val habitUIState = habitUIState.value
-            if (habitUIState is HabitDetailsUIState.Success) {
-                isDeleting = true
-                habitsRepository.deleteHabit(habitUIState.habit.id)
+            val isDeleted = deleteOneHabit(habitUIState.habit.id, habitsRepository::deleteHabit)
+            if (isDeleted) {
+                dismissDialog()
                 navigateBack()
+            } else {
+                isDeleting = false
+                showDialog(HabitDetailsDialogType.BasicDialog.DeleteHabitFailed)
             }
         }
     }
 
     private fun navigateBack() {
-        viewModelScope.launch {
-            uiEvent.emit(HabitDetailsEvent.NavigateBack)
-        }
+        if (isLeaving) return
+        isLeaving = true
+        uiEvents.send(HabitDetailsEvent.NavigateBack)
     }
 
     private fun renameHabit() {
@@ -154,6 +162,11 @@ class HabitDetailsViewModel @Inject constructor(
             HabitDetailsDialogType.BasicDialog.DeleteHabit -> DialogCallbacks.BasicDialog(
                 onPositiveAction = ::deleteHabit,
                 onNegativeAction = ::dismissDialog,
+                onDismiss = ::dismissDialog,
+            )
+
+            HabitDetailsDialogType.BasicDialog.DeleteHabitFailed -> DialogCallbacks.BasicDialog(
+                onPositiveAction = ::dismissDialog,
                 onDismiss = ::dismissDialog,
             )
 

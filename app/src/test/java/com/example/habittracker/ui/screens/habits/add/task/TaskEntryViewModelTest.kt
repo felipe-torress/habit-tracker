@@ -1,6 +1,7 @@
 package com.example.habittracker.ui.screens.habits.add.task
 
 import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.viewModelScope
 import com.example.data.model.HabitColor
 import com.example.data.model.HabitTask
 import com.example.data.repositories.HabitTasksRepository
@@ -8,6 +9,7 @@ import com.example.data.repositories.temporary.TemporaryHabitRepository
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.asCoroutineDispatcher
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -15,6 +17,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
@@ -38,6 +41,7 @@ import java.util.concurrent.Executors
 // only after they are awaited, because they are updated on that thread.
 class TaskEntryViewModelTest {
     private lateinit var mainThread: ExecutorService
+    private val viewModels = mutableListOf<TaskEntryViewModel>()
 
     @Before
     fun setUp() {
@@ -45,8 +49,12 @@ class TaskEntryViewModelTest {
         Dispatchers.setMain(mainThread.asCoroutineDispatcher())
     }
 
+    // The view models of a test keep running on the main thread (the entry state is collected at once), so they
+    // are cancelled and waited for before the main thread is reset and shut down
     @After
     fun tearDown() {
+        viewModels.forEach { it.viewModelScope.cancel() }
+        runBlocking { viewModels.forEach { it.viewModelScope.coroutineContext.job.join() } }
         Dispatchers.resetMain()
         mainThread.shutdown()
     }
@@ -357,11 +365,15 @@ class TaskEntryViewModelTest {
     private fun viewModel(
         repository: FakeHabitTasksRepository = FakeHabitTasksRepository(),
         savedState: SavedStateHandle = SavedStateHandle(),
-    ) = TaskEntryViewModel(
-        savedStateHandle = savedState,
-        temporaryHabitRepository = FakeTemporaryHabitRepository(),
-        habitTasksRepository = repository,
-    )
+    ): TaskEntryViewModel {
+        val viewModel = TaskEntryViewModel(
+            savedStateHandle = savedState,
+            temporaryHabitRepository = FakeTemporaryHabitRepository(),
+            habitTasksRepository = repository,
+        )
+        viewModels += viewModel
+        return viewModel
+    }
 
     private fun task(
         id: String,

@@ -11,6 +11,9 @@ sealed interface HabitDetailsDialogType {
     sealed interface BasicDialog : HabitDetailsDialogType {
         data object DeleteHabit : BasicDialog
 
+        // "Something went wrong": its OK only closes it, and the habit stays
+        data object DeleteHabitFailed : BasicDialog
+
         data object LoadHabitFailed : BasicDialog
 
         data object Generic : BasicDialog
@@ -52,6 +55,7 @@ sealed interface HabitDetailsDialogType {
             return when (dialogType) {
                 BasicDialog.Generic -> genericDialog()
                 BasicDialog.DeleteHabit -> deleteHabitDialog()
+                BasicDialog.DeleteHabitFailed -> genericDialog()
                 BasicDialog.LoadHabitFailed -> loadHabitFailedDialog()
                 InputDialog.RenameHabit -> renameHabitDialog()
             }

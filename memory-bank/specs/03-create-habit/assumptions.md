@@ -147,3 +147,38 @@ request. Doubts with a high impact are not here: they stop the work.
 - **Affects:** `DayOfWeekPicker`, on the form of T-8
 - **To undo:** give each day an equal part of the row, in `DayOfWeekPicker`
 - **Answer:** none yet
+
+## S-13 · "Delete habit" is at the bottom when the content is short
+
+- **Status:** waiting
+- **When:** 2026-12-29T01:43:16-03:00
+- **Question:** the spec says that "Delete habit" is the last item and scrolls with the content. In frame 6b, with little
+  content, it is at the bottom of the screen. Where does it go?
+- **Why this answer:** both hold: it is the last item and scrolls, and with short content it is at the bottom.
+- **Other option:** always right after "Add task"
+- **Affects:** `HabitDetailsScreen.kt`
+- **To undo:** remove the minimum height of the content
+- **Answer:** none yet
+
+## S-14 · The name in the details does not grow with the font
+
+- **Status:** waiting
+- **When:** 2026-12-29T01:43:16-03:00
+- **Question:** the spec limits the time and the days at 200%, and not the name. In frame 8d a name in two lines stays at 32.
+  And a name in one line?
+- **Why this answer:** it stays at 44, so that the header does not reach the part where the gradient fades out.
+- **Other option:** let a short name grow up to the width of the screen
+- **Affects:** `Header.kt` of the details
+- **To undo:** give the name in one line a larger limit
+- **Answer:** none yet
+
+## S-15 · On a phone of another width, the gradient stays centered
+
+- **Status:** waiting
+- **When:** 2026-12-29T01:43:16-03:00
+- **Question:** the gradient is defined for a screen 412 wide. What happens on others?
+- **Why this answer:** it takes the width of the screen, with the same center, radius and height, so the text stays over it.
+- **Other option:** stretch it with the width
+- **Affects:** `HeaderGradient.kt`
+- **To undo:** scale the radius across with the width
+- **Answer:** none yet
