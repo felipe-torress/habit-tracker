@@ -13,6 +13,8 @@
 # The four runs: THEME=light FONT=100, THEME=dark FONT=100, THEME=light FONT=200, THEME=dark FONT=200.
 # At the end, put back the theme and the font size the phone had before (usually "auto" and 1.0).
 #
+# At 200% much of each screen is below its end, so the flow scrolls to what it taps or looks for, also at 100%.
+#
 # The flow clears the state of the app at the start, so it begins with the empty list of 1a.
 #
 # Frames that this flow cannot reach, and why:
@@ -20,7 +22,7 @@
 #   7b (a saved name longer than 40 characters): the app only lets a name of 40 characters or less be saved.
 #       The rule that a longer saved name stays until it is edited is proved by unit tests.
 #   The "Something went wrong" dialog of a habit that could not be opened: needs a failing load.
-#   The long name of 8d is the 40-character name "Walk the dog around the lake before work", used on purpose.
+#   The long name of 8d is the 40-character name "Go for a walk around the lake after work", used on purpose.
 appId: com.example.habittracker
 ---
 - launchApp:
@@ -42,22 +44,40 @@ appId: com.example.habittracker
 # 2b: the name is typed, with the keyboard open. 8d uses the longest name the form accepts, 40 characters
 - tapOn:
     id: "NewHabitNameTextField"
-- inputText: "Walk the dog around the lake before work"
+- inputText: "Go for a walk around the lake after work"
+# The keyboard of the phone can correct a word as it is typed. A changed name stops here, not later
+- assertVisible: "Go for a walk around the lake after work"
 - takeScreenshot: 2b-new-habit-typing-name-${THEME}-${FONT}
 - pressKey: Enter
+- scrollUntilVisible:
+    element:
+      id: "NewHabitGoalTextField"
+    direction: DOWN
 - tapOn:
     id: "NewHabitGoalTextField"
 - inputText: "20 min in the park"
 - pressKey: Enter
+- scrollUntilVisible:
+    element:
+      text: "Green"
+    direction: DOWN
 - tapOn: "Green"
 
 # 2e: the days, with Saturday and Sunday taken off
+- scrollUntilVisible:
+    element:
+      text: "Saturday"
+    direction: DOWN
 - tapOn: "Saturday"
 - tapOn: "Sunday"
 - assertVisible: "Weekdays"
 - takeScreenshot: 2e-new-habit-choosing-days-${THEME}-${FONT}
 
 # 2c: the time picker, then the time typed in it
+- scrollUntilVisible:
+    element:
+      text: "Choose a time"
+    direction: DOWN
 - tapOn: "Choose a time"
 - takeScreenshot: 2c-new-habit-time-picker-${THEME}-${FONT}
 - tapOn: "Type the time"
@@ -73,14 +93,31 @@ appId: com.example.habittracker
 - takeScreenshot: 3a-make-it-easier-nothing-selected-${THEME}-${FONT}
 
 # 3c: one answer chosen, so "Your plan" shows
+- scrollUntilVisible:
+    element:
+      text: "Shoes and clothes by the door"
+    direction: DOWN
 - tapOn: "Shoes and clothes by the door"
+- scrollUntilVisible:
+    element:
+      text: "Your plan"
+    direction: DOWN
 - assertVisible: "Your plan"
 - takeScreenshot: 3c-make-it-easier-one-answer-${THEME}-${FONT}
 
-# 3b: "Write your own" for the trigger, the second one on the screen, with the field open
+# 3b: "Write your own" for the trigger, the first one below its suggestions, with the field open
+- scrollUntilVisible:
+    element:
+      text: "Wake up"
+    direction: UP
+- scrollUntilVisible:
+    element:
+      text: "Write your own"
+    direction: DOWN
 - tapOn:
     text: "Write your own"
-    index: 1
+    below:
+      text: "Wake up"
 - takeScreenshot: 3b-make-it-easier-write-your-own-${THEME}-${FONT}
 - inputText: "Feed the cat"
 - pressKey: Enter
@@ -103,6 +140,10 @@ appId: com.example.habittracker
     id: "TaskEntryScreenTaskNameTextField"
 - inputText: "Stretch"
 - pressKey: Enter
+- scrollUntilVisible:
+    element:
+      id: "TaskEntryScreenTimeField"
+    direction: DOWN
 - tapOn:
     id: "TaskEntryScreenTimeField"
 - tapOn: "Type the time"
@@ -142,7 +183,15 @@ appId: com.example.habittracker
 - assertVisible: "Discard changes?"
 - takeScreenshot: 5a-discard-warning-new-habit-${THEME}-${FONT}
 - tapOn: "Keep editing"
+- scrollUntilVisible:
+    element:
+      text: "Blue"
+    direction: DOWN
 - tapOn: "Blue"
+- scrollUntilVisible:
+    element:
+      text: "Choose a time"
+    direction: DOWN
 - tapOn: "Choose a time"
 - tapOn: "Type the time"
 - inputText: "2100"
@@ -161,7 +210,15 @@ appId: com.example.habittracker
     id: "NewHabitNameTextField"
 - inputText: "Meditate"
 - pressKey: Enter
+- scrollUntilVisible:
+    element:
+      text: "Purple"
+    direction: DOWN
 - tapOn: "Purple"
+- scrollUntilVisible:
+    element:
+      text: "Choose a time"
+    direction: DOWN
 - tapOn: "Choose a time"
 - tapOn: "Type the time"
 - inputText: "0800"
@@ -169,35 +226,78 @@ appId: com.example.habittracker
 - tapOn: "Continue"
 - tapOn: "Save habit"
 
-# 1b: the list with the three colors, and the cards with and without answers and tasks
-- assertVisible: "Weekdays · 07:00 · 1 task"
-- assertVisible: "Every day · 21:00"
-- assertVisible: "Every day · 08:00"
+# 1b: the list with the three colors, and the cards with and without answers and tasks. The list is shown from the top
+# and, when it does not fit, from its end too
+- scrollUntilVisible:
+    element:
+      text: "Weekdays · 07:00 · 1 task"
+    direction: UP
 - takeScreenshot: 1b-habits-list-${THEME}-${FONT}
+- scrollUntilVisible:
+    element:
+      text: "Every day · 21:00"
+    direction: DOWN
+- scrollUntilVisible:
+    element:
+      text: "Every day · 08:00"
+    direction: DOWN
+- takeScreenshot: 1b-habits-list-end-${THEME}-${FONT}
 
 # 6a: the details of the green habit, with answers and a task. 8d is this screen at 200%
-- tapOn: "Walk the dog around the lake before work"
-- assertVisible: "Stretch"
+- scrollUntilVisible:
+    element:
+      text: "Go for a walk around the lake after work"
+    direction: UP
+- tapOn: "Go for a walk around the lake after work"
 - takeScreenshot: 6a-details-green-answers-and-tasks-${THEME}-${FONT}
+- scrollUntilVisible:
+    element:
+      text: "Stretch"
+    direction: DOWN
+- takeScreenshot: 6a-details-green-answers-and-tasks-end-${THEME}-${FONT}
 - pressKey: Back
 
 # 6d: the details of the blue habit, with an answer and no task
+- scrollUntilVisible:
+    element:
+      text: "Read"
+    direction: DOWN
 - tapOn: "Read"
-- assertVisible: "Have coffee"
 - takeScreenshot: 6d-details-blue-answers-no-tasks-${THEME}-${FONT}
+- scrollUntilVisible:
+    element:
+      text: "Have coffee"
+    direction: DOWN
+- assertVisible: "Have coffee"
 - pressKey: Back
 
 # 6b and 6c: the details of the purple habit, with nothing else. "Delete habit" asks first, and "Cancel" keeps it
+- scrollUntilVisible:
+    element:
+      text: "Meditate"
+    direction: DOWN
 - tapOn: "Meditate"
 - takeScreenshot: 6b-details-purple-no-answers-no-tasks-${THEME}-${FONT}
+- scrollUntilVisible:
+    element:
+      text: "Delete habit"
+    direction: DOWN
 - tapOn: "Delete habit"
 - assertVisible: "Delete habit?"
 - takeScreenshot: 6c-delete-habit-asking-${THEME}-${FONT}
 - tapOn: "Cancel"
+- scrollUntilVisible:
+    element:
+      text: "Meditate"
+    direction: UP
 - assertVisible: "Meditate"
 - pressKey: Back
 
 # 7a, 7c: the blue habit is edited. The first step, then the second one
+- scrollUntilVisible:
+    element:
+      text: "Read"
+    direction: DOWN
 - tapOn: "Read"
 - tapOn:
     id: "HabitDetailsScreenEditButton"
@@ -217,5 +317,9 @@ appId: com.example.habittracker
 - assertVisible: "Discard changes?"
 - takeScreenshot: 5a-discard-warning-edit-habit-${THEME}-${FONT}
 - tapOn: "Discard"
+- scrollUntilVisible:
+    element:
+      text: "Have coffee"
+    direction: DOWN
 - assertVisible: "Have coffee"
 - assertNotVisible: "ReadX"

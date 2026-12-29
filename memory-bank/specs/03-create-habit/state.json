@@ -3,7 +3,7 @@
   "branch": "feature/03-create-habit",
   "target_branch": "develop",
   "pull_request": null,
-  "updated_at": "2026-12-29T04:58:07-03:00",
+  "updated_at": "2026-12-29T06:02:47-03:00",
   "design_required": true,
   "phase": "implement",
   "status": "in_progress",
@@ -29,10 +29,10 @@
     "T-13": "in_progress"
   },
   "last_check": {
-    "when": "2026-12-29T04:58:07-03:00",
+    "when": "2026-12-29T06:01:16-03:00",
     "command": "sh gradlew ktlintCheck testDebugUnitTest assembleDebug assembleDebugAndroidTest",
     "result": "passed"
   },
   "blocker": null,
-  "next_step": "Finish T-13: every emulator test and flow passes. Then the independent review. Assumptions to confirm in the pull request: S-1 to S-8, S-10 to S-17 and S-20 to S-29"
+  "next_step": "Finish T-13: run all UI tests in one run and the flows again on the final code (see L-78). Then bring in develop and the independent review"
 }

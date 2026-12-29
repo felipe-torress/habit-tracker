@@ -18,6 +18,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
@@ -32,7 +33,6 @@ import com.example.habittracker.ui.utils.previews.Mocks
 import com.example.habittracker.ui.utils.testTags.TestTagState
 import java.time.DayOfWeek
 import java.time.LocalTime
-import kotlin.math.min
 
 // The header takes the top of the list. The first section title starts 24 dp below its end, over the gradient.
 val HEADER_HEIGHT: Dp = 360.dp
@@ -61,13 +61,13 @@ fun Header(
     testTagState: TestTagState,
     modifier: Modifier = Modifier,
 ) {
-    val fontScale = LocalDensity.current.fontScale
+    val density = LocalDensity.current
     // A name that does not fit in one line goes to 32 in two lines, and stays there
     var isTwoLines by remember(name) { mutableStateOf(false) }
     val nameSize = if (isTwoLines) {
-        capped(NAME_SIZE_IN_TWO_LINES, NAME_SIZE_IN_TWO_LINES, fontScale)
+        density.capped(NAME_SIZE_IN_TWO_LINES, NAME_SIZE_IN_TWO_LINES)
     } else {
-        capped(NAME_SIZE, NAME_SIZE, fontScale)
+        density.capped(NAME_SIZE, NAME_SIZE)
     }
 
     Column(
@@ -93,14 +93,14 @@ fun Header(
 
         Text(
             text = time.toLocalizedTime(),
-            style = HabitTrackerTypography.headline4.copy(fontSize = capped(TIME_SIZE, TIME_MAX_SCALED, fontScale)),
+            style = HabitTrackerTypography.headline4.copy(fontSize = density.capped(TIME_SIZE, TIME_MAX_SCALED)),
             color = Color.White,
             modifier = Modifier.testTag("${testTagState.origin}HabitTime"),
         )
 
         Text(
             text = daysOfWeek.daysLabelText(),
-            style = HabitTrackerTypography.subtitle1.copy(fontSize = capped(DAYS_SIZE, DAYS_MAX_SCALED, fontScale)),
+            style = HabitTrackerTypography.subtitle1.copy(fontSize = density.capped(DAYS_SIZE, DAYS_MAX_SCALED)),
             color = Color.White,
             textAlign = TextAlign.Center,
             modifier = Modifier.testTag("${testTagState.origin}HabitDays"),
@@ -108,13 +108,12 @@ fun Header(
     }
 }
 
-// The size is in sp, and the system multiplies it by the font scale: the largest size is the one
-// that stays at `maxScaled` once multiplied.
-private fun capped(
+// The size is in sp, and the system makes it larger with the font of the phone, not by the same amount for every
+// size. So the density is asked how large the size gets, and the largest one is `maxScaled` on the screen.
+private fun Density.capped(
     size: Float,
     maxScaled: Float,
-    fontScale: Float,
-): TextUnit = min(size, maxScaled / fontScale).sp
+): TextUnit = if (size.sp.toPx() > maxScaled.dp.toPx()) maxScaled.dp.toSp() else size.sp
 
 //region --- Preview ---
 @Preview

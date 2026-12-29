@@ -1100,3 +1100,37 @@ entry that names the old one.
   found in one run what several readings of the code had not.
 - **For the retro:** evidence for the option in L-67
 - **Could have been caught by:** nothing to catch
+
+## L-77 · Option rows touched each other with a large font
+
+- **When:** 2026-12-29T06:02:47-03:00
+- **Type:** problem
+- **What happened:** at 200% the chips of one row grow past the 48 dp of their touch area, so the rows of options had no space
+  between them. Frame 8c shows them apart. Fixed with 6 dp above and below each chip, which keeps the 100% look.
+- **Evidence:** the images of `03-every-screen` at 200%, and `LargeFontTest.theRowsOfOptionsStayApartAtTwiceTheFontSize`, which
+  failed before the fix (42 px, at least 73.5 expected)
+- **Could have been caught by:** a preview or a UI test at 200% of a group with two rows, when the chips were built
+
+## L-78 · T-13 progress: what passes, what is left and what took the time
+
+- **When:** 2026-12-29T06:02:47-03:00
+- **Type:** finding
+- **What happened:** first commit of the fixes of L-72 to L-75 and L-77, before the final check.
+  - L-74 is now proven: the log showed "done" of the field and, 9 ms later, the click of the back arrow. The new `EnterKeyTest`
+    failed for the name of the habit and of the task without the fix.
+  - L-75: the tests now measure each text again (`ui/utils/TextCut.kt`), and `TextCutTest` shows that a text cut on purpose in
+    width, height or lines still counts as cut.
+- **Passes:** `ktlintCheck testDebugUnitTest assembleDebug assembleDebugAndroidTest` (115 unit tests); 20 database tests; the
+  classes `EnterKeyTest`, `TextCutTest`, `LargeFontTest`, `HabitsLargeFontTest`, `HabitsListCardTest`, `HabitDetailsHeaderTest`
+  and `EnglishScreensTest`, each run alone. Flows `03-create-habit`, `03-discard`, `03-closed-by-the-system`,
+  `03-everything-is-saved`, `03-edit-habit`, `03-delete-habit`, `03-tasks-from-details`, `03-opening` (light), `03-every-screen`
+  (light and dark, 100% and 200%), `03-update-from-version-1` and `03-app-language` (English, Portuguese, Spanish).
+- **Fails:** nothing at the last run of each.
+- **Left:** all UI tests in one run, `03-opening` in dark, and the flows again on the final code. The flows before
+  `03-update-from-version-1` ran before the fix of L-77.
+- **Time:** all UI tests, about 2 to 3 minutes (170 s with 61 tests, 112 s with 70). Database tests, 4 s. Flows, in seconds:
+  create-habit 100, discard 33, closed-by-the-system 68, everything-is-saved 117, edit-habit 162, delete-habit 104,
+  tasks-from-details 111, opening 5, every-screen 178 to 207 in each of four runs, update about 11, app-language about 10.
+- **What cost the most:** repeating flows and classes after test-side mistakes (`EnglishScreensTest`, `selected` against
+  `checked`, scrolling at 200%), and preparing by hand the old version's data and the languages of the phone.
+- **For the retro:** a script that prepares those two, and running each class when its task ends.

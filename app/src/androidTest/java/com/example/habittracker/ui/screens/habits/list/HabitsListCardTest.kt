@@ -135,7 +135,10 @@ class HabitsListCardTest {
         }
 
         composeTestRule.onNodeWithText(context.getString(R.string.habits_empty_title)).assertIsDisplayed()
-        composeTestRule.onNodeWithText(context.getString(R.string.habits_add)).assertIsDisplayed()
+        // Material hides the drawn text of the button from TalkBack, so it is read from the unmerged tree, and the
+        // icon carries the name
+        composeTestRule.onNodeWithText(context.getString(R.string.habits_add), useUnmergedTree = true).assertIsDisplayed()
+        composeTestRule.onNodeWithContentDescription(context.getString(R.string.habits_add)).assertIsDisplayed()
     }
 
     // Habits: with one habit, the add button is only the icon, with its name for TalkBack

@@ -145,6 +145,8 @@ private fun ChipContent(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
+            // The 6 above and below complete the touch area of 48, and keep the rows 12 apart when a chip grows
+            .padding(vertical = 6.dp)
             .heightIn(min = 36.dp)
             .clip(shape)
             .background(container)

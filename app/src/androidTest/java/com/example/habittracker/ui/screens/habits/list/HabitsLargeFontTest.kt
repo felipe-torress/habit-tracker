@@ -3,21 +3,16 @@ package com.example.habittracker.ui.screens.habits.list
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.semantics.SemanticsActions
-import androidx.compose.ui.semantics.SemanticsNode
-import androidx.compose.ui.semantics.SemanticsProperties
-import androidx.compose.ui.semantics.getOrNull
-import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performScrollToIndex
-import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
 import com.example.habittracker.ui.screens.habits.model.ColorUI
 import com.example.habittracker.ui.screens.habits.model.HabitUIData
 import com.example.habittracker.ui.theme.HabitTrackerTheme
-import org.junit.Assert.assertFalse
+import com.example.habittracker.ui.utils.cutTexts
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -115,10 +110,7 @@ class HabitsLargeFontTest {
     }
 
     private fun assertNoCutText() {
-        val texts = composeTestRule
-            .onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult), useUnmergedTree = true)
-            .fetchSemanticsNodes()
-        texts.forEach { node -> assertFalse("Cut: ${node.textOrNull()}", node.layout().hasVisualOverflow) }
+        assertEquals("Cut texts", emptyList<String>(), composeTestRule.cutTexts())
     }
 
     private fun Rect.overlapArea(other: Rect): Float {
@@ -126,12 +118,4 @@ class HabitsLargeFontTest {
         val height = minOf(bottom, other.bottom) - maxOf(top, other.top)
         return if (width > 0f && height > 0f) width * height else 0f
     }
-
-    private fun SemanticsNode.layout(): TextLayoutResult {
-        val results = mutableListOf<TextLayoutResult>()
-        config[SemanticsActions.GetTextLayoutResult].action?.invoke(results)
-        return results.first()
-    }
-
-    private fun SemanticsNode.textOrNull() = config.getOrNull(SemanticsProperties.Text)
 }

@@ -22,6 +22,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -100,7 +105,14 @@ fun HabitTrackerTextField(
             interactionSource = interactionSource,
             modifier = Modifier
                 .fillMaxWidth()
-                .testTag(testTag),
+                .testTag(testTag)
+                // Enter on a physical keyboard. The typing ends only when the key is let go: ending it on the press
+                // gives the focus to the arrow of the screen, which the release of the same key then presses
+                .onPreviewKeyEvent { event ->
+                    val isEnter = event.key == Key.Enter || event.key == Key.NumPadEnter
+                    if (isEnter && event.type == KeyEventType.KeyUp) done()
+                    isEnter
+                },
             decorationBox = { innerTextField ->
                 Column(
                     verticalArrangement = Arrangement.spacedBy(5.dp),

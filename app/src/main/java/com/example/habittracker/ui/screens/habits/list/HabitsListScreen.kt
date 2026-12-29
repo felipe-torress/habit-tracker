@@ -133,7 +133,8 @@ private fun AddHabitButton(
             shape = shape,
             containerColor = HabitTrackerTokens.action,
             contentColor = HabitTrackerTokens.onAction,
-            icon = { Icon(painter = iconPainter, contentDescription = null) },
+            // The button hides its text from TalkBack, and takes its name from the icon
+            icon = { Icon(painter = iconPainter, contentDescription = addText) },
             text = { Text(text = addText, style = HabitTrackerTypography.button) },
             modifier = Modifier.testTag("${testTagState.origin}AddHabitButton"),
         )

@@ -14,8 +14,9 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.toSize
 import com.example.habittracker.R
 import com.example.habittracker.ui.composables.datetime.DayOfWeekPicker
@@ -29,9 +30,10 @@ import com.example.habittracker.ui.screens.habits.form.steps.MakeItEasierStep
 import com.example.habittracker.ui.screens.habits.form.steps.NewHabitStep
 import com.example.habittracker.ui.screens.habits.model.ColorUI
 import com.example.habittracker.ui.theme.HabitTrackerTheme
+import com.example.habittracker.ui.utils.cutTexts
 import com.example.habittracker.ui.utils.previews.Mocks
 import com.example.habittracker.ui.utils.testTags.TestTagState
-import org.junit.Assert.assertFalse
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -93,6 +95,24 @@ class LargeFontTest {
         assertNoCutAndNoOverlap()
     }
 
+    // Frame 8c: the chips of an answer keep a gap between their rows, also when they grow with the font. From the text
+    // of one row to the text of the next there are 8 and 8 inside the two chips, and the 12 between them
+    @Test
+    fun theRowsOfOptionsStayApartAtTwiceTheFontSize() {
+        setContentAtTwiceTheFontSize {
+            OptionGroup {
+                OptionChip(fortyCharacters, false, {}, ColorUI.BLUE, TestTagState("Test").index(0))
+                OptionChip(fortyCharacters.reversed(), false, {}, ColorUI.BLUE, TestTagState("Test").index(1))
+            }
+        }
+
+        val first = composeTestRule.onNodeWithText(fortyCharacters, useUnmergedTree = true).fetchSemanticsNode()
+        val second = composeTestRule.onNodeWithText(fortyCharacters.reversed(), useUnmergedTree = true).fetchSemanticsNode()
+        val gap = second.boundsInRoot.top - first.boundsInRoot.bottom
+        val expected = with(composeTestRule.density) { 28.dp.toPx() }
+        assertTrue("The texts of the two rows are $gap apart, and not $expected", gap >= expected - 1f)
+    }
+
     private fun setContentAtTwiceTheFontSize(content: @Composable () -> Unit) {
         composeTestRule.setContent {
             val density = LocalDensity.current
@@ -135,10 +155,7 @@ class LargeFontTest {
     }
 
     private fun assertNoCutAndNoOverlap() {
-        val texts = composeTestRule
-            .onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult), useUnmergedTree = true)
-            .fetchSemanticsNodes()
-        texts.forEach { node -> assertFalse("Cut: ${node.textOrNull()}", node.layout().hasVisualOverflow) }
+        assertEquals("Cut texts", emptyList<String>(), composeTestRule.cutTexts())
 
         // The things a person can tap or type in, one below or beside the other
         val targets = composeTestRule
@@ -171,12 +188,4 @@ class LargeFontTest {
         val height = minOf(bottom, other.bottom) - maxOf(top, other.top)
         return if (width > 0f && height > 0f) width * height else 0f
     }
-
-    private fun SemanticsNode.layout(): TextLayoutResult {
-        val results = mutableListOf<TextLayoutResult>()
-        config[SemanticsActions.GetTextLayoutResult].action?.invoke(results)
-        return results.first()
-    }
-
-    private fun SemanticsNode.textOrNull() = config.getOrNull(SemanticsProperties.Text)
 }

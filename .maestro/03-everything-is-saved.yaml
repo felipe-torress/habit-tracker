@@ -98,21 +98,26 @@ appId: com.example.habittracker
 - assertVisible: "Edit habit"
 - assertVisible: "Health"
 - assertVisible: "Sleep better"
+# Android gives a selected choice as a checked one. The name of a color is on the circle itself, and the text of an answer
+# is inside its chip
 - assertVisible:
     text: "Purple"
-    selected: true
+    checked: true
 - assertVisible: "Weekdays"
 - assertVisible: "18:00"
 - tapOn: "Continue"
 - assertVisible:
-    text: "Leave what you need in sight"
-    selected: true
+    checked: true
+    containsChild:
+      text: "Leave what you need in sight"
 - assertVisible:
-    text: "Feed the cat"
-    selected: true
+    checked: true
+    containsChild:
+      text: "Feed the cat"
 - assertVisible:
-    text: "Do it for two minutes"
-    selected: true
+    checked: true
+    containsChild:
+      text: "Do it for two minutes"
 - assertVisible: "Walk"
 - pressKey: Back
 - pressKey: Back

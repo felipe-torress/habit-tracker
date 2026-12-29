@@ -49,9 +49,12 @@ class EnglishScreensTest {
             shell("cmd locale set-app-locales $PACKAGE --user current --locales en-US")
         }
 
+        // "und" or nothing means the app had no language of its own. Without --locales the command clears it: there is
+        // no shell to take quotes away from an empty value
         override fun after() {
             val locales = Regex("\\[(.*)]").find(original)?.groupValues?.get(1)?.trim().orEmpty()
-            shell("cmd locale set-app-locales $PACKAGE --user current --locales ${locales.ifEmpty { "\"\"" }}")
+            val restored = if (locales.isEmpty() || locales == "und") "" else " --locales $locales"
+            shell("cmd locale set-app-locales $PACKAGE --user current$restored")
         }
     }
 
@@ -62,7 +65,11 @@ class EnglishScreensTest {
     val app = createAndroidComposeRule<MainActivity>()
 
     private val english = englishContext()
-    private val englishTexts = englishPatterns(english)
+
+    // The time picker is a component of Material, and brings its own texts and descriptions
+    private val englishTexts =
+        englishPatterns(english, R.string::class.java, androidx.compose.material3.R.string::class.java)
+    private val englishWholeTexts = R.string::class.java.fields.map { english.getString(it.getInt(null)) }.toSet()
 
     @Test
     fun everyScreenAndDialogOnTheWayShowsOnlyEnglish() {
@@ -109,7 +116,8 @@ class EnglishScreensTest {
         checkEnglish("add task, filled in")
         app.onNodeWithTag("TaskEntryScreenConfirmTaskEntryButton").performClick()
 
-        app.onNodeWithText(english.getString(R.string.habit_easier_save)).performScrollTo().performClick()
+        // The task screen has to leave first: the form comes back with an animation
+        app.clickWhenShown(english.getString(R.string.habit_easier_save))
         app.waitFor(hasText(NAME))
         checkEnglish("the list, with the new habit")
 
@@ -127,9 +135,7 @@ class EnglishScreensTest {
 
         app.onAllNodes(hasText(TASK) and hasClickAction()).onFirst().performScrollTo().performClick()
         checkEnglish("edit task")
-        app.onNodeWithText(
-            english.getString(R.string.task_entry_screen_delete_task_button_title),
-        ).performScrollTo().performClick()
+        app.onNodeWithText(english.getString(R.string.task_entry_screen_delete_task_button_title)).performClick()
         checkEnglish("the delete task warning")
         app.onNodeWithText(english.getString(R.string.dialog_text_cancel)).performClick()
         app.waitFor(hasTestTag("TaskEntryScreenConfirmTaskEntryButton"))
@@ -159,19 +165,22 @@ class EnglishScreensTest {
         }
 
         assertTrue("$screen: no text was found, so the check would prove nothing", texts.isNotEmpty())
-        val notEnglish = (texts + descriptions).filterNot(::isEnglish).distinct()
+        // An empty text, such as the title of the top bar while the large one shows, says nothing in any language
+        val notEnglish = (texts + descriptions).filter { it.isNotBlank() }.filterNot(::isEnglish).distinct()
         assertTrue("$screen shows texts that are not English: $notEnglish", notEnglish.isEmpty())
     }
 
-    // A text is English when each of its parts is: a text of the app, a day name, a time, a number, or a typed one
+    // Punctuation and digits alone, such as the ":" of the time picker, are in no language. Otherwise a text is English when it is, whole, a text of the app, such as a sentence with commas. Otherwise each of its
+    // parts must be: a text of the app, a day name, a time, a number, or a typed one
     private fun isEnglish(text: String): Boolean {
-        return text.split(" · ", ", ").map { it.trim() }.all { part ->
-            part in TYPED ||
-                part in ENGLISH_DAY_NAMES ||
-                TIME.matches(part) ||
-                NUMBER.matches(part) ||
-                englishTexts.any { it.matches(part) }
-        }
+        return text.none { it.isLetter() } ||
+            text in englishWholeTexts || text.split(" · ", ", ").map { it.trim() }.all { part ->
+                part in TYPED ||
+                    part in ENGLISH_DAY_NAMES ||
+                    TIME.matches(part) ||
+                    NUMBER.matches(part) ||
+                    englishTexts.any { it.matches(part) }
+            }
     }
 
     private fun dayName(day: DayOfWeek): String = day.getDisplayName(TextStyle.FULL, Locale.ENGLISH)
@@ -198,10 +207,13 @@ class EnglishScreensTest {
         }
 
         // Every English text of the app, as a pattern: "%d" and "%s" match any text
-        fun englishPatterns(context: Context): List<Regex> {
+        fun englishPatterns(
+            context: Context,
+            vararg stringClasses: Class<*>,
+        ): List<Regex> {
             val resources = context.resources
             val texts = mutableListOf<String>()
-            R.string::class.java.fields.forEach { texts += resources.getString(it.getInt(null)) }
+            stringClasses.flatMap { it.fields.toList() }.forEach { texts += resources.getString(it.getInt(null)) }
             R.plurals::class.java.fields.forEach { field ->
                 texts += resources.getQuantityText(field.getInt(null), 1).toString()
                 texts += resources.getQuantityText(field.getInt(null), 2).toString()
