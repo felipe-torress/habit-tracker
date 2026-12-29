@@ -3,7 +3,7 @@
   "branch": "feature/03-create-habit",
   "target_branch": "develop",
   "pull_request": null,
-  "updated_at": "2026-12-29T00:54:03-03:00",
+  "updated_at": "2026-12-29T00:54:38-03:00",
   "design_required": true,
   "phase": "implement",
   "status": "in_progress",
@@ -17,8 +17,8 @@
     "T-1": "done",
     "T-2": "done",
     "T-3": "done",
-    "T-4": "pending",
-    "T-5": "pending",
+    "T-4": "in_progress",
+    "T-5": "in_progress",
     "T-6": "pending",
     "T-7": "pending",
     "T-8": "pending",
@@ -32,5 +32,5 @@
     "result": "passed"
   },
   "blocker": null,
-  "next_step": "T-3 is done, with the label of the days, the full names and the suggestion arrays (L-41). T-4 and T-5 can start. The first build runs after T-4. Assumptions to confirm in the pull request: S-3 to S-8 and S-10."
+  "next_step": "T-4 and T-5 run at the same time, in the branches task/03-T-4 and task/03-T-5. Join them in this branch, T-4 first, as parallel-tasks.md says. T-4 runs the first build since T-1. Assumptions to confirm in the pull request: S-3 to S-8 and S-10"
 }
