@@ -47,6 +47,14 @@ class HabitSuggestionsTest {
         assertEquals(SuggestionGroup.READING, suggestionGroupFor("Ler à noite", words))
     }
 
+    // L-47: an accent stored as its own character, as in some pasted texts, must not cut the word
+    @Test
+    fun anAccentStoredApartDoesNotCutTheWord() {
+        assertEquals(SuggestionGroup.WATER, suggestionGroupFor("A\u0301gua", words))
+        assertEquals(SuggestionGroup.WATER, suggestionGroupFor("a\u0301gua", words))
+        assertEquals(SuggestionGroup.MEDITATING, suggestionGroupFor("medita\u0063\u0327a\u0303o", words))
+    }
+
     @Test
     fun onlyWholeWordsMatch() {
         assertEquals(SuggestionGroup.ANYTHING_ELSE, suggestionGroupFor("bread", words))

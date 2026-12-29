@@ -4,7 +4,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.data.model.Habit
 import com.example.data.repositories.HabitsRepository
-import com.example.habittracker.ui.screens.habits.add.task.TaskEntryFlow
 import com.example.habittracker.ui.screens.habits.model.toHabitUIData
 import com.example.habittracker.ui.utils.compose.UiEvents
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -31,8 +30,6 @@ class HabitsListViewModel @Inject constructor(private val habitsRepository: Habi
         data object NavigateToAddHabit : HabitsListEvent()
 
         data class NavigateToHabitDetails(val habitId: String) : HabitsListEvent()
-
-        data class NavigateToTaskEntry(val taskEntryFlow: TaskEntryFlow.SavedTask) : HabitsListEvent()
     }
     //endregion
 
@@ -71,9 +68,5 @@ class HabitsListViewModel @Inject constructor(private val habitsRepository: Habi
 
     fun onHabitClick(habitId: String) {
         uiEvent.send(HabitsListEvent.NavigateToHabitDetails(habitId))
-    }
-
-    fun onAddTaskClick(habitId: String) {
-        uiEvent.send(HabitsListEvent.NavigateToTaskEntry(TaskEntryFlow.SavedTask.Add(habitId)))
     }
 }

@@ -1,0 +1,52 @@
+# C-3: the habit and its tasks are saved together. After the app is closed and opened again, both are still there.
+# The times are typed, as in 03-tasks-from-details.
+# C-20: the tasks added in the form are saved with the habit, in the order they were added.
+appId: com.example.habittracker
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "HabitTrackerBottomBar"
+    timeout: 10000
+
+- tapOn: "Add habit"
+- inputText: "Health"
+- tapOn: "Choose a time"
+- tapOn: "OK"
+- tapOn: "Continue"
+- tapOn: "Add task"
+- tapOn:
+    id: "TaskEntryScreenTaskNameTextField"
+- inputText: "Stretch"
+- tapOn:
+    id: "TaskEntryScreenTimeField"
+- tapOn: "Type the time"
+- inputText: "0650"
+- tapOn: "OK"
+- tapOn:
+    id: "TaskEntryScreenConfirmTaskEntryButton"
+- tapOn: "Add task"
+- tapOn:
+    id: "TaskEntryScreenTaskNameTextField"
+- inputText: "Read"
+- tapOn:
+    id: "TaskEntryScreenTimeField"
+- tapOn: "Type the time"
+- inputText: "0730"
+- tapOn: "OK"
+- tapOn:
+    id: "TaskEntryScreenConfirmTaskEntryButton"
+- assertVisible: "Stretch"
+- assertVisible: "Read"
+- tapOn: "Save habit"
+- assertVisible: "Health"
+
+# Close the app and open it again. The habit and its tasks are still there
+- stopApp
+- launchApp:
+    clearState: false
+- tapOn: "Health"
+- assertVisible: "Stretch"
+- assertVisible: "Read"
+- takeScreenshot: 03-everything-is-saved

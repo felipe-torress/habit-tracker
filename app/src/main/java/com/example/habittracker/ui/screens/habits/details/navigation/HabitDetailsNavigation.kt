@@ -4,6 +4,8 @@ import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
+import com.example.habittracker.navigation.navigateOnce
+import com.example.habittracker.navigation.popBackStackOnce
 import com.example.habittracker.ui.screens.habits.add.task.navigation.TaskEntry
 import com.example.habittracker.ui.screens.habits.details.HabitDetailsRoute
 import kotlinx.serialization.Serializable
@@ -13,9 +15,9 @@ fun NavGraphBuilder.habitDetailsScreen(navController: NavController) =
         val habitDetailsRoute: HabitDetails = backStackEntry.toRoute()
         HabitDetailsRoute(
             habitId = habitDetailsRoute.habitId,
-            navigateBack = { navController.popBackStack() },
+            navigateBack = { navController.popBackStackOnce() },
             navigateToTaskEntry = { taskEntryFlow ->
-                navController.navigate(TaskEntry(taskEntryFlow))
+                navController.navigateOnce(TaskEntry(taskEntryFlow))
             },
         )
     }

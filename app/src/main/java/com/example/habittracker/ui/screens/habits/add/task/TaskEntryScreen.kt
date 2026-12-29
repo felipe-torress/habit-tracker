@@ -38,6 +38,7 @@ import com.example.habittracker.ui.composables.topbar.TopBar
 import com.example.habittracker.ui.screens.habits.add.task.composables.ConfirmTaskButton
 import com.example.habittracker.ui.screens.habits.add.task.composables.DeleteTaskButton
 import com.example.habittracker.ui.screens.habits.add.task.section.TimeSection
+import com.example.habittracker.ui.screens.habits.form.HabitFormTasks
 import com.example.habittracker.ui.screens.habits.model.TaskEntryUIData
 import com.example.habittracker.ui.theme.HabitTrackerTokens
 import com.example.habittracker.ui.theme.HabitTrackerTypography
@@ -52,6 +53,7 @@ fun TaskEntryRoute(
     viewModel: TaskEntryViewModel = hiltViewModel(),
     taskEntryFlow: TaskEntryFlow,
     navigateBack: () -> Unit,
+    formTasks: HabitFormTasks? = null,
 ) {
     val taskEntryData by viewModel.taskEntryData.collectAsStateWithLifecycle()
     val isTimePickerVisible by viewModel.isTimePickerVisible.collectAsStateWithLifecycle()
@@ -65,7 +67,7 @@ fun TaskEntryRoute(
     val dialogType by viewModel.dialogType.collectAsStateWithLifecycle()
 
     LaunchedEffect(taskEntryFlow) {
-        viewModel.loadTask(taskEntryFlow)
+        viewModel.loadTask(taskEntryFlow, formTasks)
     }
 
     // Events wait in a queue, so none is lost while the screen is in the background

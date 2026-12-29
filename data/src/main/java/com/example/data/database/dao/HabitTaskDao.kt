@@ -36,8 +36,9 @@ interface HabitTaskDao {
     fun getHabitTaskById(taskId: String): Flow<HabitTaskEntity>
 
     /**
-     * Fetches all the tasks related to a given Habit
+     * Fetches all the tasks related to a given Habit, in the order they were added. The row number does not change
+     * when a task is updated, so editing a task does not move it
      */
-    @Query(value = "SELECT * FROM habit_tasks WHERE habit_id = :habitId")
+    @Query(value = "SELECT * FROM habit_tasks WHERE habit_id = :habitId ORDER BY rowid ASC")
     fun getHabitTasksFromHabit(habitId: String): Flow<List<HabitTaskEntity>>
 }

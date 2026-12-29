@@ -698,3 +698,37 @@ entry that names the old one.
 - **Evidence:** `aDoubleTapOnTheCloseIconGoesBackOnce` failed with `UncaughtExceptionsBeforeTest`, from the first full check
 - **Could have been caught by:** running the test in the task. The one of the details could not compile there, as
   the library was in T-6. For T-6, running it several times, as two runs did not show it
+
+## L-59 · T-8 written in part: the form in two steps, the old form removed, the tests of the view model pass
+
+- **When:** 2026-12-29T01:57:00-03:00
+- **Type:** progress
+- **What happened:** the two steps of the form are in place: `HabitFormViewModel` keeps the draft in the saved state,
+  `HabitFormScreen` draws the steps with the back handling and the discard dialog, and `MakeItEasierStep` draws the answers,
+  the tasks, "Your plan" and the save. The old form, the `add/habit` package and `TemporaryHabitRepository` are removed.
+  The item list of the task: 1 (L-47) fixed with a test that failed first; 2 suggestion words read from
+  `suggestion_words.xml` in `SuggestionWords.kt`; 3 (L-57) navigation guard with `NavigationGuard`, tested with 3 JVM tests;
+  4 `onAddTaskClick` and `navigateToTaskEntry` removed from the list; 5 tasks ordered by `rowid` (see S-16); 6 both steps
+  added to `LargeFontTest.kt`, the Maestro flows of the form created or updated; 7 old form and temporary flow removed.
+  **Not done:** keyboard rule (main button hidden while the keyboard is open), small title in the top bar when scrolled
+  (frame 3b), reduced motion (animations off), C-26 test (theme change keeps the draft), and the composables listed below
+  without a preview.
+- **Evidence:**
+  - `sh gradlew ktlintFormat`: BUILD SUCCESSFUL
+  - `sh gradlew ktlintCheck testDebugUnitTest assembleDebug assembleDebugAndroidTest`: BUILD SUCCESSFUL, 84 unit tests,
+    0 failures, 0 errors
+  - `sh gradlew :app:testDebugUnitTest --rerun` on `HabitFormViewModelTest` (22), `TaskEntryViewModelTest` (15) and
+    `NavigationGuardTest` (3), 10 runs: 40 tests, 0 failures in each run
+  - `HabitSuggestionsTest.anAccentStoredApartDoesNotCutTheWord` failed before the fix in `SuggestionGroupRule` and passed after
+  - `compileDebugAndroidTestKotlin` of app and data: successful, including `NewHabitStepTest`, `MakeItEasierStepTest`
+    and the new 200% test in `LargeFontTest`
+- **Not run:** the instrumented tests (no emulator in this task), the Maestro flows, and the keyboard and motion checks.
+  The tags in `NewHabitStepTest` and `MakeItEasierStepTest` follow the tag names of the components; they are not checked on a device.
+- **Frames compared:** all 20 light and 20 dark frames of the form, and the 200% and the make-it-easier frames (`2a` to `8d`);
+  the layout values were read from the frames (fields 68 high, gap 12; primary button 56 high; circles 48 and 44). The
+  frame 3b small title and the keyboard frames are not implemented, see above.
+- **Previews without a preview, and why:** `TaskRow`, `AnswerQuestion`, `TasksSection`, `YourPlan`, `PlanLine` (drawn by
+  the two steps, which have previews); `HabitFormRoute` (route, it draws the screen through `HabitFormScreen`);
+  `SuggestionWords.kt` (draws nothing); `SuggestionGroup` mapping functions (no UI). `HabitFormScreen` has one preview
+  (new habit), with the states covered by the step previews.
+- **Could have been caught by:** running the form on the emulator (the task did not open one)

@@ -4,8 +4,8 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.data.repositories.HabitTasksRepository
-import com.example.data.repositories.temporary.TemporaryHabitRepository
 import com.example.habittracker.ui.composables.dialogs.DialogCallbacks
+import com.example.habittracker.ui.screens.habits.form.HabitFormTasks
 import com.example.habittracker.ui.screens.habits.model.TaskEntryUIData
 import com.example.habittracker.ui.screens.habits.model.toTaskEntryUIData
 import com.example.habittracker.ui.utils.compose.UiEvents
@@ -34,13 +34,15 @@ import javax.inject.Inject
 @HiltViewModel
 class TaskEntryViewModel @Inject constructor(
     private val savedStateHandle: SavedStateHandle,
-    private val temporaryHabitRepository: TemporaryHabitRepository,
     private val habitTasksRepository: HabitTasksRepository,
 ) : ViewModel() {
     //region --- UI ---
-    private val flow = MutableStateFlow<TaskEntryFlow>(TaskEntryFlow.TemporaryTask.Add)
+    private val flow = MutableStateFlow<TaskEntryFlow>(TaskEntryFlow.FormTask.Add)
     private var habitId: String? = null
     private var taskId: String? = null
+
+    // The form the task belongs to, when it is opened from the form. Its tasks are kept there until it is saved
+    private var formTasks: HabitFormTasks? = null
 
     private val name = savedStateHandle.getStateFlow(KEY_NAME, "")
     private val time = savedStateHandle.getStateFlow<Int?>(KEY_TIME, null)
@@ -69,7 +71,7 @@ class TaskEntryViewModel @Inject constructor(
     val isTimePickerVisible: StateFlow<Boolean> get() = _isTimePickerVisible.asStateFlow()
 
     val isEditFlow: StateFlow<Boolean> = flow.map { flow ->
-        flow is TaskEntryFlow.SavedTask.Edit || flow is TaskEntryFlow.TemporaryTask.Edit
+        flow is TaskEntryFlow.SavedTask.Edit || flow is TaskEntryFlow.FormTask.Edit
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.Eagerly,
@@ -153,12 +155,16 @@ class TaskEntryViewModel @Inject constructor(
         _isTimePickerVisible.update { false }
     }
 
-    fun loadTask(taskEntryFlow: TaskEntryFlow) {
+    fun loadTask(
+        taskEntryFlow: TaskEntryFlow,
+        formTasks: HabitFormTasks? = null,
+    ) {
         flow.update { taskEntryFlow }
+        this.formTasks = formTasks
         when (taskEntryFlow) {
-            is TaskEntryFlow.TemporaryTask.Edit -> {
+            is TaskEntryFlow.FormTask.Edit -> {
                 taskId = taskEntryFlow.taskId
-                loadOnce { loadTemporaryTask(taskEntryFlow.taskId) }
+                loadOnce { loadFormTask(taskEntryFlow.taskId) }
             }
 
             is TaskEntryFlow.SavedTask.Edit -> {
@@ -167,7 +173,7 @@ class TaskEntryViewModel @Inject constructor(
             }
 
             is TaskEntryFlow.SavedTask.Add -> habitId = taskEntryFlow.habitId
-            is TaskEntryFlow.TemporaryTask.Add -> Unit
+            is TaskEntryFlow.FormTask.Add -> Unit
         }
     }
 
@@ -176,8 +182,8 @@ class TaskEntryViewModel @Inject constructor(
         when (flow.value) {
             is TaskEntryFlow.SavedTask.Add -> addSavedTask()
             is TaskEntryFlow.SavedTask.Edit -> updateSavedTask()
-            is TaskEntryFlow.TemporaryTask.Add -> addTemporaryTask()
-            is TaskEntryFlow.TemporaryTask.Edit -> editTemporaryTask()
+            is TaskEntryFlow.FormTask.Add -> addFormTask()
+            is TaskEntryFlow.FormTask.Edit -> editFormTask()
         }
     }
 
@@ -217,13 +223,11 @@ class TaskEntryViewModel @Inject constructor(
         }
     }
 
-    private fun loadTemporaryTask(taskId: String) {
-        temporaryHabitRepository.temporaryTasks.value.find {
-            it.id == taskId
-        }?.let { task ->
-            setLoaded(task.toTaskEntryUIData())
-            Timber.i("Temporary task loaded")
-        } ?: Timber.w("Temporary Task not found")
+    private fun loadFormTask(taskId: String) {
+        formTasks?.findTask(taskId)?.let { task ->
+            setLoaded(task)
+            Timber.i("Form task loaded")
+        } ?: Timber.w("Form task not found")
     }
 
     private fun setLoaded(data: TaskEntryUIData) {
@@ -235,7 +239,7 @@ class TaskEntryViewModel @Inject constructor(
     }
     //endregion
 
-    //region --- Writes: to the details (saved) or to the old form (temporary) ---
+    //region --- Writes: to the details (saved) or to the form (kept until the form is saved) ---
     private fun addSavedTask() {
         save {
             val habitId = requireNotNull(habitId) { "Habit ID is null" }
@@ -259,27 +263,31 @@ class TaskEntryViewModel @Inject constructor(
         }
     }
 
-    private fun addTemporaryTask() {
-        save {
-            val data = taskEntryData.value
-            temporaryHabitRepository.createTask(name = data.name.trim(), time = requireTime(data))
-        }
+    // The form is in memory, so these run on the main thread and leave at once. The guard of navigateBack
+    // keeps a second tap from adding the task twice
+    private fun addFormTask() {
+        if (hasLeft.get()) return
+        val data = taskEntryData.value
+        requireFormTasks().addTask(name = data.name.trim(), time = requireTime(data))
+        navigateBack()
     }
 
-    private fun editTemporaryTask() {
-        save {
-            val taskId = requireNotNull(taskId) { "Task ID is null" }
-            val data = taskEntryData.value
-            temporaryHabitRepository.editTask(taskId = taskId, name = data.name.trim(), time = requireTime(data))
-        }
+    private fun editFormTask() {
+        if (hasLeft.get()) return
+        val taskId = requireNotNull(taskId) { "Task ID is null" }
+        val data = taskEntryData.value
+        requireFormTasks().editTask(taskId = taskId, name = data.name.trim(), time = requireTime(data))
+        navigateBack()
     }
 
-    private fun deleteTemporaryTask() {
-        save {
-            val taskId = requireNotNull(taskId) { "Task ID is null" }
-            temporaryHabitRepository.deleteTask(taskId)
-        }
+    private fun deleteFormTask() {
+        if (hasLeft.get()) return
+        val taskId = requireNotNull(taskId) { "Task ID is null" }
+        requireFormTasks().deleteTask(taskId)
+        navigateBack()
     }
+
+    private fun requireFormTasks(): HabitFormTasks = requireNotNull(formTasks) { "The form is not attached" }
 
     private fun requireTime(data: TaskEntryUIData): LocalTime = requireNotNull(data.time) { "Time is null" }
 
@@ -325,7 +333,7 @@ class TaskEntryViewModel @Inject constructor(
             TaskEntryDialogType.Confirmation.Delete -> DialogCallbacks.BasicDialog(
                 onPositiveAction = {
                     dismissDialog()
-                    if (flow.value is TaskEntryFlow.SavedTask.Edit) deleteSavedTask() else deleteTemporaryTask()
+                    if (flow.value is TaskEntryFlow.SavedTask.Edit) deleteSavedTask() else deleteFormTask()
                 },
                 onNegativeAction = ::dismissDialog,
                 onDismiss = ::dismissDialog,

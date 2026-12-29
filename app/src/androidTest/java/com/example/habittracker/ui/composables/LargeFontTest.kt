@@ -23,8 +23,11 @@ import com.example.habittracker.ui.composables.options.OptionChip
 import com.example.habittracker.ui.composables.options.OptionGroup
 import com.example.habittracker.ui.composables.options.WriteYourOwnChip
 import com.example.habittracker.ui.composables.rows.StepRow
+import com.example.habittracker.ui.screens.habits.form.steps.MakeItEasierStep
+import com.example.habittracker.ui.screens.habits.form.steps.NewHabitStep
 import com.example.habittracker.ui.screens.habits.model.ColorUI
 import com.example.habittracker.ui.theme.HabitTrackerTheme
+import com.example.habittracker.ui.utils.previews.Mocks
 import com.example.habittracker.ui.utils.testTags.TestTagState
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -40,6 +43,47 @@ class LargeFontTest {
     val composeTestRule = createComposeRule()
 
     private val fortyCharacters = "Walk the dog around the lake before work"
+
+    // The two steps of the form, with the font at 200%: the same checks as the components above
+    @Test
+    fun theTwoStepsOfTheFormCutNoTextAndOverlapNothingAtTwiceTheFontSize() {
+        composeTestRule.setContent {
+            val density = LocalDensity.current
+            CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale = 2f)) {
+                HabitTrackerTheme {
+                    Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                        NewHabitStep(
+                            draft = Mocks.habitFormDraft_newFilled.copy(name = fortyCharacters),
+                            isContinueEnabled = true,
+                            isTimePickerVisible = false,
+                            onNameChange = {},
+                            onGoalChange = {},
+                            onColorClick = {},
+                            onDayClick = {},
+                            onTimeClick = {},
+                            onTimePickerDismiss = {},
+                            onTimePickerConfirm = {},
+                            onContinueClick = {},
+                        )
+                        MakeItEasierStep(
+                            draft = Mocks.habitFormDraft_easierFilled.copy(name = fortyCharacters),
+                            isSaving = false,
+                            isSaveFailed = true,
+                            onAnswerClick = { _, _ -> },
+                            onWriteOwnClick = {},
+                            onOwnTextChange = {},
+                            onOwnConfirm = {},
+                            onAddTaskClick = {},
+                            onTaskClick = {},
+                            onSaveClick = {},
+                        )
+                    }
+                }
+            }
+        }
+
+        assertNoCutAndNoOverlap()
+    }
 
     @Test
     fun noTextIsCutAndNothingOverlapsAtTwiceTheFontSize() {
@@ -68,6 +112,10 @@ class LargeFontTest {
             }
         }
 
+        assertNoCutAndNoOverlap()
+    }
+
+    private fun assertNoCutAndNoOverlap() {
         val texts = composeTestRule
             .onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult), useUnmergedTree = true)
             .fetchSemanticsNodes()

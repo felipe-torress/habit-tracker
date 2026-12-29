@@ -6,8 +6,6 @@ import com.example.data.repositories.HabitsRepository
 import com.example.data.repositories.local.LocalGoalsRepository
 import com.example.data.repositories.local.LocalHabitTasksRepository
 import com.example.data.repositories.local.LocalHabitsRepository
-import com.example.data.repositories.temporary.TemporaryHabitRepository
-import com.example.data.repositories.temporary.TemporaryHabitRepositoryImpl
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -28,10 +26,4 @@ abstract class RepositoriesModule {
     @Binds
     @Singleton
     internal abstract fun bindsHabitTasksRepository(implementation: LocalHabitTasksRepository): HabitTasksRepository
-
-    @Binds
-    @Singleton
-    internal abstract fun bindsTemporaryHabitRepository(
-        implementation: TemporaryHabitRepositoryImpl,
-    ): TemporaryHabitRepository
 }

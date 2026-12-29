@@ -182,3 +182,15 @@ request. Doubts with a high impact are not here: they stop the work.
 - **Affects:** `HeaderGradient.kt`
 - **To undo:** scale the radius across with the width
 - **Answer:** none yet
+
+## S-16 · The tasks of a habit keep the order they were added
+
+- **Status:** decided
+- **When:** 2026-12-29T01:57:00-03:00
+- **Question:** how do the tasks of a habit keep the order they were added, since the query had no `ORDER BY`?
+- **Why this answer:** the table has no position column. `rowid` grows with each insert, and an upsert of an existing
+  task keeps its row, so an edit does not move a task. The migration test already reads `ORDER BY rowid`.
+- **Other option:** add a position column, which changes the database structure and needs a migration
+- **Affects:** `HabitTaskDao.kt` (`getHabitTasksFromHabit`)
+- **To undo:** add a position column and sort by it, with a migration
+- **Answer:** none yet

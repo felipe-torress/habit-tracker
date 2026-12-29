@@ -1,0 +1,29 @@
+# C-1: a habit is created in two steps. The first asks for a name and a time, the second for the answers.
+# C-2: "Continue" waits for the name and the time. The sample data is a walk at seven.
+appId: com.example.habittracker
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "HabitTrackerBottomBar"
+    timeout: 10000
+
+- tapOn: "Add habit"
+- assertVisible: "New habit"
+- assertVisible: "Continue"
+- tapOn: "Continue"
+- assertVisible: "Fill in the name and the time to continue."
+- inputText: "Walk"
+- tapOn: "Choose a time"
+- tapOn: "OK"
+- tapOn: "Continue"
+
+# Second step: the answers, then the save
+- assertVisible: "Make it easier"
+- assertVisible: "Save habit"
+- takeScreenshot: 03-create-habit-second-step
+- tapOn: "Save habit"
+
+- assertVisible: "Walk"
+- takeScreenshot: 03-create-habit-saved

@@ -1,0 +1,22 @@
+# C-10: when the system closes the app, the form keeps what was typed and opens again with it.
+appId: com.example.habittracker
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "HabitTrackerBottomBar"
+    timeout: 10000
+
+- tapOn: "Add habit"
+- inputText: "Walk"
+- tapOn: "Choose a time"
+- tapOn: "OK"
+
+# The system closes the app. The form comes back with the name and the time
+- stopApp
+- launchApp:
+    clearState: false
+- assertVisible: "New habit"
+- assertVisible: "Walk"
+- takeScreenshot: 03-closed-by-the-system

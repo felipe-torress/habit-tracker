@@ -19,7 +19,9 @@ fun suggestionGroupFor(
     } ?: SuggestionGroup.ANYTHING_ELSE
 }
 
-private fun String.normalizedWords(): List<String> = split(NOT_A_LETTER).map { it.normalized() }.filter { it.isNotEmpty() }
+// The accents are removed before the name is split: an accent stored as its own character is not a letter,
+// and would cut the word (L-47)
+private fun String.normalizedWords(): List<String> = normalized().split(NOT_A_LETTER).filter { it.isNotEmpty() }
 
 private fun String.normalized(): String =
     Normalizer.normalize(this, Normalizer.Form.NFD)

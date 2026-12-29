@@ -2,19 +2,14 @@ package com.example.habittracker.ui.screens.habits.add.task
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
-import com.example.data.model.HabitColor
 import com.example.data.model.HabitTask
 import com.example.data.repositories.HabitTasksRepository
-import com.example.data.repositories.temporary.TemporaryHabitRepository
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.job
@@ -368,7 +363,6 @@ class TaskEntryViewModelTest {
     ): TaskEntryViewModel {
         val viewModel = TaskEntryViewModel(
             savedStateHandle = savedState,
-            temporaryHabitRepository = FakeTemporaryHabitRepository(),
             habitTasksRepository = repository,
         )
         viewModels += viewModel
@@ -481,31 +475,6 @@ class TaskEntryViewModelTest {
         private fun failIfNeeded() {
             if (failWrites) throw IllegalStateException("write failed")
         }
-    }
-
-    private class FakeTemporaryHabitRepository : TemporaryHabitRepository {
-        private val _temporaryTasks = MutableStateFlow<List<HabitTask>>(emptyList())
-        override val temporaryTasks: StateFlow<List<HabitTask>> get() = _temporaryTasks.asStateFlow()
-
-        override suspend fun createTask(
-            name: String,
-            time: LocalTime,
-        ) = Unit
-
-        override suspend fun editTask(
-            taskId: String,
-            name: String,
-            time: LocalTime,
-        ) = Unit
-
-        override suspend fun deleteTask(taskId: String) = Unit
-
-        override suspend fun saveTemporaryHabit(
-            name: String,
-            color: HabitColor,
-        ) = Unit
-
-        override fun discardTemporaryHabit() = Unit
     }
     //endregion
 }

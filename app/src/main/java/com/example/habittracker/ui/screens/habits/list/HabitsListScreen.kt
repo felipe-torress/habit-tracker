@@ -42,7 +42,6 @@ import com.example.habittracker.R
 import com.example.habittracker.ui.composables.cards.HabitCard
 import com.example.habittracker.ui.composables.loading.HabitTrackerPullToRefreshBox
 import com.example.habittracker.ui.composables.topbar.TopBar
-import com.example.habittracker.ui.screens.habits.add.task.TaskEntryFlow
 import com.example.habittracker.ui.screens.habits.model.HabitUIData
 import com.example.habittracker.ui.theme.HabitTrackerTokens
 import com.example.habittracker.ui.theme.HabitTrackerTypography
@@ -55,7 +54,6 @@ fun HabitsListRoute(
     viewModel: HabitsListViewModel = hiltViewModel(),
     navigateToAddHabit: () -> Unit,
     navigateToHabitDetails: (habitId: String) -> Unit,
-    navigateToTaskEntry: (taskEntryFlow: TaskEntryFlow) -> Unit,
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
@@ -63,7 +61,6 @@ fun HabitsListRoute(
         when (event) {
             is HabitsListViewModel.HabitsListEvent.NavigateToAddHabit -> navigateToAddHabit()
             is HabitsListViewModel.HabitsListEvent.NavigateToHabitDetails -> navigateToHabitDetails(event.habitId)
-            is HabitsListViewModel.HabitsListEvent.NavigateToTaskEntry -> navigateToTaskEntry(event.taskEntryFlow)
         }
     }
 

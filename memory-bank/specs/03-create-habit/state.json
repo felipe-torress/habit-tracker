@@ -3,7 +3,7 @@
   "branch": "feature/03-create-habit",
   "target_branch": "develop",
   "pull_request": null,
-  "updated_at": "2026-12-29T01:43:16-03:00",
+  "updated_at": "2026-12-29T01:57:00-03:00",
   "design_required": true,
   "phase": "implement",
   "status": "in_progress",
@@ -21,16 +21,12 @@
     "T-5": "done",
     "T-6": "done",
     "T-7": "done",
-    "T-8": "pending",
+    "T-8": "not finished",
     "T-9": "done",
     "T-10": "pending",
     "T-11": "pending"
   },
-  "last_check": {
-    "when": "2026-12-29T01:43:16-03:00",
-    "command": "sh gradlew ktlintCheck testDebugUnitTest assembleDebug assembleDebugAndroidTest",
-    "result": "passed"
-  },
+  "last_check": "2026-12-29T01:57:00-03:00 - ktlintCheck testDebugUnitTest assembleDebug assembleDebugAndroidTest OK, 84 unit tests, 0 failures; 10 runs of the 3 view model test classes, 40 tests each, 0 failures",
   "blocker": null,
-  "next_step": "Start T-8, the form in two steps, in this branch. It also fixes the name with separate accents (L-47) and the two taps that open a screen twice. Compile each task with its tests before accepting it (L-48). Assumptions to confirm in the pull request: S-1 to S-8 and S-10 to S-15"
+  "next_step": "T-8 not finished: keyboard rule, small title on scroll (frame 3b), reduced motion, C-26 theme test, and run the instrumented and Maestro tests on an emulator (not run here)"
 }

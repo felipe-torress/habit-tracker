@@ -1,9 +1,17 @@
 package com.example.habittracker.ui.utils.previews
 
+import com.example.data.model.HabitColor
+import com.example.habittracker.ui.screens.habits.form.HabitAnswer
+import com.example.habittracker.ui.screens.habits.form.HabitFormDraft
+import com.example.habittracker.ui.screens.habits.form.HabitFormStep
+import com.example.habittracker.ui.screens.habits.form.HabitQuestion
+import com.example.habittracker.ui.screens.habits.form.OwnAnswerEdit
+import com.example.habittracker.ui.screens.habits.form.TaskDraft
 import com.example.habittracker.ui.screens.habits.model.ColorUI
 import com.example.habittracker.ui.screens.habits.model.HabitTaskUIData
 import com.example.habittracker.ui.screens.habits.model.HabitUIData
 import com.example.habittracker.ui.screens.habits.model.TaskEntryUIData
+import java.time.DayOfWeek
 import java.util.UUID
 
 object Mocks {
@@ -61,6 +69,32 @@ object Mocks {
     val taskEntryUIData_empty = TaskEntryUIData(
         name = "",
         time = null,
+    )
+    //endregion
+
+    //region --- HabitFormDraft ---
+    // The habit form. A new habit with nothing filled in, one with its first step filled in, and one on the second
+    // step with answers and a task. Names and times are sample data
+    val habitFormDraft_empty = HabitFormDraft(habitId = "preview-habit")
+
+    val habitFormDraft_newFilled = habitFormDraft_empty.copy(
+        name = "Walk",
+        goal = "20 min in the park",
+        color = HabitColor.GREEN,
+        days = listOf(DayOfWeek.MONDAY, DayOfWeek.WEDNESDAY, DayOfWeek.FRIDAY),
+        time = java.time.LocalTime.of(7, 0),
+    )
+
+    val habitFormDraft_easierFilled = habitFormDraft_newFilled.copy(
+        step = HabitFormStep.MAKE_IT_EASIER,
+        preparation = HabitAnswer(selected = "Shoes and clothes by the door"),
+        trigger = HabitAnswer(selected = "Brush my teeth"),
+        twoMinuteVersion = HabitAnswer(selected = "Walk to the corner"),
+        tasks = listOf(
+            TaskDraft(id = "preview-task-1", name = "Stretch", time = java.time.LocalTime.of(6, 50)),
+            TaskDraft(id = "preview-task-2", name = "Drink a glass of water", time = java.time.LocalTime.of(7, 30)),
+        ),
+        ownField = OwnAnswerEdit(question = HabitQuestion.TRIGGER, text = "Feed the cat"),
     )
     //endregion
 }

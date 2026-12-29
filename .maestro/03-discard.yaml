@@ -1,0 +1,28 @@
+# C-9: leaving the first step with changes asks first. "Keep editing" stays, "Discard" leaves and saves nothing.
+appId: com.example.habittracker
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "HabitTrackerBottomBar"
+    timeout: 10000
+
+- tapOn: "Add habit"
+- inputText: "Walk"
+- tapOn: "Back"
+- assertVisible: "Discard changes?"
+- takeScreenshot: 03-discard-dialog
+- tapOn: "Keep editing"
+- assertVisible: "New habit"
+- assertVisible: "Walk"
+
+- tapOn: "Back"
+- tapOn: "Discard"
+- assertNotVisible: "Walk"
+- takeScreenshot: 03-discard-left
+
+# Nothing changed: the back leaves at once, with no question
+- tapOn: "Add habit"
+- tapOn: "Back"
+- assertNotVisible: "Discard changes?"
