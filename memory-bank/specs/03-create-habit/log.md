@@ -899,3 +899,22 @@ entry that names the old one.
 - **For T-10:** C-26 in the edit, and in `03-everything-is-saved` the goal and the color are read back only by editing.
 - **Assumptions:** S-20 to S-23
 - **Could have been caught by:** the tests above on the emulator, after T-11
+
+## L-66 · The task screen is lower and tighter than its frame
+
+- **When:** 2026-12-29T04:19:46-03:00
+- **Type:** problem
+- **What happened:** by the code, the content of the task screen starts 28 dp lower than in frame 4a, and its groups are 24 dp
+  apart and not 28. T-10 fixes it, with the same top bar and measures of the form.
+- **Evidence:** found by the agent of `fdd971e`, comparing the code with the frame. Not measured on a device
+- **Could have been caught by:** the review of T-6, which compared the order of the parts and not every gap
+
+## L-67 · Tests written for the emulator were not run for eight tasks
+
+- **When:** 2026-12-29T04:19:46-03:00
+- **Type:** finding
+- **What happened:** the plan runs the UI, database and Maestro tests only after T-11. In T-8, several of them could not pass, or
+  could not fail, and only reading them showed it (L-64). Other tasks may have the same.
+- **For the retro:** with L-62, compare one more option: running the UI tests of a screen on the emulator when its task ends
+- **Evidence:** L-64
+- **Could have been caught by:** one run of the tests of each task on an emulator
