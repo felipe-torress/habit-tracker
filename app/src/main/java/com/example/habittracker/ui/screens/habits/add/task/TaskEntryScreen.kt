@@ -31,7 +31,7 @@ import com.example.habittracker.ui.screens.habits.add.task.composables.DeleteTas
 import com.example.habittracker.ui.screens.habits.add.task.section.DaysOfWeekSection
 import com.example.habittracker.ui.screens.habits.add.task.section.TimeSection
 import com.example.habittracker.ui.screens.habits.model.TaskEntryUIData
-import com.example.habittracker.ui.theme.HabitTrackerColors
+import com.example.habittracker.ui.theme.HabitTrackerTokens
 import com.example.habittracker.ui.utils.previews.Mocks
 import com.example.habittracker.ui.utils.testTags.TestTagState
 import java.time.DayOfWeek
@@ -115,7 +115,7 @@ fun TaskEntryScreen(
                 ),
                 hasNavigationIcon = true,
                 onNavigationIconClick = onCloseClick,
-                navigationIconColor = HabitTrackerColors.green700,
+                navigationIconColor = HabitTrackerTokens.onPrimaryContainer,
             )
         },
     ) { paddingValues ->

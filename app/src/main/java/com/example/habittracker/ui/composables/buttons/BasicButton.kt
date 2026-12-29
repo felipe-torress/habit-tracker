@@ -21,7 +21,7 @@ import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.dp
 import com.example.habittracker.R
-import com.example.habittracker.ui.theme.HabitTrackerColors
+import com.example.habittracker.ui.theme.HabitTrackerTokens
 import com.example.habittracker.ui.theme.HabitTrackerTypography
 import com.example.habittracker.ui.utils.previews.MockConstants
 import com.example.habittracker.ui.utils.testTags.TestTagState
@@ -75,10 +75,10 @@ private data class BasicButtonPreviewData(
     val text: String = MockConstants.add_habit_button_title,
     val iconResId: Int? = null,
     val colors: ButtonColors = ButtonColors(
-        containerColor = HabitTrackerColors.green700,
-        contentColor = HabitTrackerColors.green50,
-        disabledContainerColor = HabitTrackerColors.green700,
-        disabledContentColor = HabitTrackerColors.green50,
+        containerColor = HabitTrackerTokens.action,
+        contentColor = HabitTrackerTokens.onAction,
+        disabledContainerColor = HabitTrackerTokens.action,
+        disabledContentColor = HabitTrackerTokens.onAction,
     ),
     val enabled: Boolean = true,
 )

@@ -19,7 +19,7 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavDestination
 import com.example.habittracker.navigation.TopLevelDestination
 import com.example.habittracker.ui.isTopLevelDestinationInHierarchy
-import com.example.habittracker.ui.theme.HabitTrackerColors
+import com.example.habittracker.ui.theme.HabitTrackerTokens
 import com.example.habittracker.ui.theme.HabitTrackerTypography
 
 @Composable
@@ -40,7 +40,9 @@ fun HabitTrackerBottomBar(
                     Image(
                         painter = painterResource(destination.iconResId),
                         contentDescription = null,
-                        colorFilter = ColorFilter.tint(HabitTrackerColors.darkGrey500),
+                        colorFilter = ColorFilter.tint(
+                            if (selected) HabitTrackerTokens.onAction else HabitTrackerTokens.onSurfaceVariant,
+                        ),
                         modifier = Modifier.size(24.dp),
                     )
                 },
@@ -49,7 +51,7 @@ fun HabitTrackerBottomBar(
                         text = stringResource(destination.titleResId),
                         style = HabitTrackerTypography.bodySmall,
                         fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
-                        color = HabitTrackerColors.darkGrey500,
+                        color = if (selected) HabitTrackerTokens.action else HabitTrackerTokens.onSurfaceVariant,
                     )
                 },
             )
@@ -71,8 +73,8 @@ fun HabitTrackerNavigationBar(
 ) {
     NavigationBar(
         modifier = modifier.shadow(16.dp),
-        containerColor = HabitTrackerColors.backgroundColor,
-        contentColor = HabitTrackerColors.darkGrey500,
+        containerColor = HabitTrackerTokens.surfaceContainerLowest,
+        contentColor = HabitTrackerTokens.onSurfaceVariant,
         tonalElevation = 0.dp,
         content = content,
     )
@@ -113,11 +115,11 @@ fun RowScope.HabitTrackerNavigationBarItem(
         alwaysShowLabel = alwaysShowLabel,
         colors =
             NavigationBarItemDefaults.colors(
-                selectedIconColor = HabitTrackerColors.darkGrey500,
-                unselectedIconColor = HabitTrackerColors.darkGrey500,
-                selectedTextColor = HabitTrackerColors.darkGrey500,
-                unselectedTextColor = HabitTrackerColors.darkGrey500,
-                indicatorColor = HabitTrackerColors.green100,
+                selectedIconColor = HabitTrackerTokens.onAction,
+                unselectedIconColor = HabitTrackerTokens.onSurfaceVariant,
+                selectedTextColor = HabitTrackerTokens.action,
+                unselectedTextColor = HabitTrackerTokens.onSurfaceVariant,
+                indicatorColor = HabitTrackerTokens.action,
             ),
     )
 }

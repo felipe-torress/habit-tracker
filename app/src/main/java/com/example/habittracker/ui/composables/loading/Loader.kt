@@ -11,7 +11,7 @@ import androidx.compose.material3.pulltorefresh.PullToRefreshState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.example.habittracker.ui.theme.HabitTrackerColors
+import com.example.habittracker.ui.theme.HabitTrackerTokens
 
 @Composable
 fun Loader(modifier: Modifier = Modifier) {
@@ -20,7 +20,7 @@ fun Loader(modifier: Modifier = Modifier) {
         modifier = modifier.fillMaxSize(),
     ) {
         CircularProgressIndicator(
-            color = HabitTrackerColors.green500,
+            color = HabitTrackerTokens.primary,
         )
     }
 }
@@ -60,7 +60,7 @@ private fun BoxScope.PullToRefreshIndicator(
         modifier = modifier.align(Alignment.TopCenter),
         isRefreshing = isRefreshing,
         state = state,
-        containerColor = HabitTrackerColors.green100,
-        color = HabitTrackerColors.green900,
+        containerColor = HabitTrackerTokens.primaryContainer,
+        color = HabitTrackerTokens.onPrimaryContainer,
     )
 }

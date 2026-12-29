@@ -8,7 +8,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import com.example.habittracker.R
-import com.example.habittracker.ui.theme.HabitTrackerColors
+import com.example.habittracker.ui.theme.HabitTrackerTokens
 import com.example.habittracker.ui.utils.testTags.TestTagState
 
 @Composable
@@ -23,8 +23,8 @@ fun NegativeButton(
         text = title,
         iconResId = iconResId,
         colors = ButtonDefaults.buttonColors(
-            containerColor = HabitTrackerColors.red50,
-            contentColor = HabitTrackerColors.red500,
+            containerColor = HabitTrackerTokens.errorContainer,
+            contentColor = HabitTrackerTokens.error,
         ),
         onClick = onClick,
         testTagState = testTagState,

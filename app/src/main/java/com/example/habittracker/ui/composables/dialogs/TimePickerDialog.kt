@@ -44,7 +44,7 @@ import androidx.compose.ui.window.DialogProperties
 import com.example.habittracker.R
 import com.example.habittracker.ui.composables.datetime.DialTimePicker
 import com.example.habittracker.ui.composables.datetime.InputTimePicker
-import com.example.habittracker.ui.theme.HabitTrackerColors
+import com.example.habittracker.ui.theme.HabitTrackerTokens
 import com.example.habittracker.ui.theme.HabitTrackerTypography
 import com.example.habittracker.ui.utils.datetime.getLocalTime
 import java.time.LocalTime
@@ -86,7 +86,7 @@ fun TimePickerDialog(
                 .padding(horizontal = 48.dp)
                 .fillMaxWidth()
                 .height(IntrinsicSize.Min)
-                .background(color = HabitTrackerColors.backgroundColor, shape = shape),
+                .background(color = HabitTrackerTokens.surface, shape = shape),
         ) {
             Column(
                 modifier = Modifier.padding(24.dp),
@@ -153,7 +153,7 @@ private fun Header() {
     Text(
         text = stringResource(id = R.string.time_picker_dialog_title),
         style = HabitTrackerTypography.bodyLarge,
-        color = HabitTrackerColors.textColor,
+        color = HabitTrackerTokens.onSurface,
         modifier = Modifier
             .fillMaxWidth()
             .padding(bottom = 20.dp),
@@ -203,7 +203,7 @@ private fun ToggleModeIcon(
     ) {
         Icon(
             painter = painterResource(iconResId),
-            tint = HabitTrackerColors.darkGrey400,
+            tint = HabitTrackerTokens.onSurfaceVariant,
             contentDescription = null,
             modifier = Modifier.size(24.dp),
         )
@@ -219,14 +219,14 @@ private fun Buttons(
     TextButton(onClick = onCancel) {
         Text(
             text = stringResource(R.string.dialog_text_cancel),
-            color = HabitTrackerColors.green900,
+            color = HabitTrackerTokens.onPrimaryContainer,
             style = HabitTrackerTypography.bodyLarge,
         )
     }
     TextButton(onClick = { onConfirm(localTime) }) {
         Text(
             text = stringResource(R.string.dialog_text_ok),
-            color = HabitTrackerColors.green900,
+            color = HabitTrackerTokens.onPrimaryContainer,
             style = HabitTrackerTypography.bodyLarge,
         )
     }

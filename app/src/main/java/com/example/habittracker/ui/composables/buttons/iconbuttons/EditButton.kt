@@ -5,14 +5,13 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.example.habittracker.R
 import com.example.habittracker.ui.screens.habits.model.ColorUI
-import com.example.habittracker.ui.theme.HabitTrackerColors
+import com.example.habittracker.ui.screens.habits.model.tokens
 import com.example.habittracker.ui.utils.compose.rememberInteractionsSource
 import com.example.habittracker.ui.utils.testTags.TestTagState
 
@@ -23,13 +22,7 @@ fun EditButton(
     testTagState: TestTagState,
     modifier: Modifier = Modifier,
 ) {
-    val (iconColor, rippleColor) = remember {
-        when (color) {
-            ColorUI.BLUE -> HabitTrackerColors.blue700 to HabitTrackerColors.blue500
-            ColorUI.GREEN -> HabitTrackerColors.green700 to HabitTrackerColors.green500
-            ColorUI.PURPLE -> HabitTrackerColors.purple700 to HabitTrackerColors.purple500
-        }
-    }
+    val (iconColor, rippleColor) = color.tokens.onContainer to color.tokens.accent
 
     Icon(
         painter = painterResource(id = R.drawable.ic_pencil_24dp),

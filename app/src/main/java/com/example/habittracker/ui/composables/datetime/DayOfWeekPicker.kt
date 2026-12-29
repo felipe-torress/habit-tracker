@@ -20,7 +20,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.dp
-import com.example.habittracker.ui.theme.HabitTrackerColors
+import com.example.habittracker.ui.theme.HabitTrackerTokens
 import com.example.habittracker.ui.theme.HabitTrackerTypography
 import com.example.habittracker.ui.utils.datetime.toDayOfWeekInitial
 import java.time.DayOfWeek
@@ -55,9 +55,9 @@ fun DayOfWeekItem(
     modifier: Modifier = Modifier,
 ) {
     val (backgroundColor, textColor) = if (isSelected) {
-        HabitTrackerColors.green700 to HabitTrackerColors.green50
+        HabitTrackerTokens.onPrimaryContainer to HabitTrackerTokens.primarySurface
     } else {
-        HabitTrackerColors.softGreen to HabitTrackerColors.textColor
+        HabitTrackerTokens.primaryContainer to HabitTrackerTokens.onSurface
     }
 
     Box(

@@ -3,7 +3,7 @@ package com.example.habittracker
 import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.habittracker.ui.theme.HabitTrackerColors
+import com.example.habittracker.ui.theme.HabitTrackerTokens
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -15,7 +15,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class MainActivityViewModel @Inject constructor() : ViewModel() {
-    private val _statusBarColor = MutableStateFlow(HabitTrackerColors.backgroundColor)
+    private val _statusBarColor = MutableStateFlow(HabitTrackerTokens.surface)
     private val _shouldHideSplashScreen = MutableStateFlow(false)
     val statusBarColor: StateFlow<Color> get() = _statusBarColor.asStateFlow()
     val shouldHideSplashScreen: StateFlow<Boolean> get() = _shouldHideSplashScreen.asStateFlow()
@@ -29,5 +29,5 @@ class MainActivityViewModel @Inject constructor() : ViewModel() {
 
     fun updateStatusBarColor(color: Color) = _statusBarColor.update { color }
 
-    fun resetStatusBarColor() = _statusBarColor.update { HabitTrackerColors.backgroundColor }
+    fun resetStatusBarColor() = _statusBarColor.update { HabitTrackerTokens.surface }
 }

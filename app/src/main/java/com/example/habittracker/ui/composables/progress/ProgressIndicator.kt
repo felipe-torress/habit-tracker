@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
@@ -24,7 +23,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.times
 import com.example.habittracker.R
 import com.example.habittracker.ui.screens.habits.model.ColorUI
-import com.example.habittracker.ui.theme.HabitTrackerColors
+import com.example.habittracker.ui.screens.habits.model.tokens
+import com.example.habittracker.ui.theme.HabitTrackerTokens
 import com.example.habittracker.ui.theme.HabitTrackerTypography
 import com.example.habittracker.ui.utils.testTags.TestTagState
 
@@ -38,13 +38,7 @@ fun ProgressIndicator(
 ) {
     val testTag = "${testTagState.origin}ProgressIndicator${testTagState.index}"
 
-    val textColor = remember {
-        when (color) {
-            ColorUI.BLUE -> HabitTrackerColors.blue700
-            ColorUI.PURPLE -> HabitTrackerColors.purple700
-            ColorUI.GREEN -> HabitTrackerColors.green700
-        }
-    }
+    val textColor = color.tokens.onContainer
 
     Column(
         verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -76,13 +70,7 @@ private fun ProgressBar(
 ) {
     val shape = RoundedCornerShape(8.dp)
 
-    val (barColor, backgroundColor) = remember {
-        when (color) {
-            ColorUI.BLUE -> HabitTrackerColors.blue500 to HabitTrackerColors.blue100
-            ColorUI.PURPLE -> HabitTrackerColors.purple500 to HabitTrackerColors.purple100
-            ColorUI.GREEN -> HabitTrackerColors.green500 to HabitTrackerColors.green100
-        }
-    }
+    val (barColor, backgroundColor) = color.tokens.accent to color.tokens.container
 
     Box(
         contentAlignment = Alignment.CenterStart,
@@ -140,7 +128,7 @@ private fun ProgressIndicatorPreview(
 ) {
     Box(
         modifier = Modifier
-            .background(HabitTrackerColors.backgroundColor)
+            .background(HabitTrackerTokens.surface)
             .padding(8.dp),
     ) {
         ProgressIndicator(

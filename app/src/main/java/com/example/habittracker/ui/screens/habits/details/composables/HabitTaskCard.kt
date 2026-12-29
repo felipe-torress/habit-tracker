@@ -12,7 +12,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -28,7 +27,8 @@ import com.example.habittracker.ui.composables.buttons.iconbuttons.EditButton
 import com.example.habittracker.ui.composables.progress.ProgressIndicator
 import com.example.habittracker.ui.screens.habits.model.ColorUI
 import com.example.habittracker.ui.screens.habits.model.HabitTaskUIData
-import com.example.habittracker.ui.theme.HabitTrackerColors
+import com.example.habittracker.ui.screens.habits.model.tokens
+import com.example.habittracker.ui.theme.HabitTrackerTokens
 import com.example.habittracker.ui.theme.HabitTrackerTypography
 import com.example.habittracker.ui.utils.datetime.toDaysOfWeekText
 import com.example.habittracker.ui.utils.datetime.toLocalizedTime
@@ -48,13 +48,7 @@ fun HabitTaskCard(
     val testTag = "${testTagState.origin}HabitTaskCard${testTagState.index}"
     val innerTestTag = TestTagState(testTag)
 
-    val backgroundColor = remember {
-        when (color) {
-            ColorUI.BLUE -> HabitTrackerColors.blue50
-            ColorUI.GREEN -> HabitTrackerColors.green50
-            ColorUI.PURPLE -> HabitTrackerColors.purple50
-        }
-    }
+    val backgroundColor = color.tokens.surface
 
     Column(
         verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -99,7 +93,7 @@ private fun Header(
             text = name,
             style = HabitTrackerTypography.bodyLarge,
             fontWeight = FontWeight.Bold,
-            color = HabitTrackerColors.textColor,
+            color = HabitTrackerTokens.onSurface,
             modifier = Modifier
                 .weight(1f)
                 .testTag("${testTagState.origin}Title"),
@@ -183,11 +177,7 @@ private fun DateTimeInfoItem(
     testTagState: TestTagState,
     modifier: Modifier = Modifier,
 ) {
-    val iconColor = when (color) {
-        ColorUI.BLUE -> HabitTrackerColors.blue700
-        ColorUI.GREEN -> HabitTrackerColors.green700
-        ColorUI.PURPLE -> HabitTrackerColors.purple700
-    }
+    val iconColor = color.tokens.onContainer
 
     Row(
         horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -207,7 +197,7 @@ private fun DateTimeInfoItem(
             text = text,
             style = HabitTrackerTypography.bodySmall,
             fontWeight = FontWeight.Normal,
-            color = HabitTrackerColors.textColor,
+            color = HabitTrackerTokens.onSurface,
             modifier = Modifier.testTag("${testTagState.origin}${testTagState.type}InfoText"),
         )
     }
@@ -221,11 +211,7 @@ private fun ProgressInfo(
     testTagState: TestTagState,
     modifier: Modifier = Modifier,
 ) {
-    val textColor = when (color) {
-        ColorUI.BLUE -> HabitTrackerColors.blue800
-        ColorUI.PURPLE -> HabitTrackerColors.purple800
-        ColorUI.GREEN -> HabitTrackerColors.green800
-    }
+    val textColor = color.tokens.onContainer
 
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,

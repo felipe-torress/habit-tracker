@@ -29,7 +29,7 @@ import com.example.habittracker.ui.screens.habits.details.composables.HabitTaskC
 import com.example.habittracker.ui.screens.habits.details.composables.habitDetailsSection
 import com.example.habittracker.ui.screens.habits.model.ColorUI
 import com.example.habittracker.ui.screens.habits.model.HabitTaskUIData
-import com.example.habittracker.ui.theme.HabitTrackerColors
+import com.example.habittracker.ui.screens.habits.model.tokens
 import com.example.habittracker.ui.theme.HabitTrackerTypography
 import com.example.habittracker.ui.utils.compose.rememberInteractionsSource
 import com.example.habittracker.ui.utils.testTags.TestTagState
@@ -97,17 +97,9 @@ fun LazyListScope.addTaskWarning(
     testTagState: TestTagState,
 ) {
     item {
-        val backgroundColor = when (color) {
-            ColorUI.GREEN -> HabitTrackerColors.green50
-            ColorUI.BLUE -> HabitTrackerColors.blue50
-            ColorUI.PURPLE -> HabitTrackerColors.purple50
-        }
+        val backgroundColor = color.tokens.surface
 
-        val (textColor, iconColor) = when (color) {
-            ColorUI.GREEN -> HabitTrackerColors.green900 to HabitTrackerColors.green800
-            ColorUI.BLUE -> HabitTrackerColors.blue900 to HabitTrackerColors.blue800
-            ColorUI.PURPLE -> HabitTrackerColors.purple900 to HabitTrackerColors.purple800
-        }
+        val contentColor = color.tokens.onContainer
 
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -127,14 +119,14 @@ fun LazyListScope.addTaskWarning(
                 Image(
                     painter = painterResource(R.drawable.ic_alert_16dp),
                     contentDescription = null,
-                    colorFilter = ColorFilter.tint(iconColor),
+                    colorFilter = ColorFilter.tint(contentColor),
                     modifier = Modifier.size(16.dp),
                 )
 
                 Text(
                     text = stringResource(R.string.habit_list_screen_no_tasks_for_habit_warning_message),
                     style = HabitTrackerTypography.bodySmall,
-                    color = textColor,
+                    color = contentColor,
                 )
             }
 
@@ -154,23 +146,11 @@ fun LazyListScope.addTaskButton(
     color: ColorUI,
 ) {
     item {
-        val backgroundColor = when (color) {
-            ColorUI.GREEN -> HabitTrackerColors.green500
-            ColorUI.BLUE -> HabitTrackerColors.blue500
-            ColorUI.PURPLE -> HabitTrackerColors.purple500
-        }
+        val backgroundColor = color.tokens.accent
 
-        val rippleColor = when (color) {
-            ColorUI.GREEN -> HabitTrackerColors.green700
-            ColorUI.BLUE -> HabitTrackerColors.blue700
-            ColorUI.PURPLE -> HabitTrackerColors.purple700
-        }
+        val rippleColor = color.tokens.onContainer
 
-        val iconColor = when (color) {
-            ColorUI.GREEN -> HabitTrackerColors.green50
-            ColorUI.BLUE -> HabitTrackerColors.blue50
-            ColorUI.PURPLE -> HabitTrackerColors.purple50
-        }
+        val iconColor = color.tokens.onAccent
 
         Box(
             contentAlignment = Alignment.Center,

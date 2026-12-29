@@ -10,7 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
-import com.example.habittracker.ui.theme.HabitTrackerColors
+import com.example.habittracker.ui.theme.HabitTrackerTokens
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -23,24 +23,24 @@ fun InputTimePicker(
         state = state,
         colors = TimePickerDefaults.colors(
             // container
-            containerColor = HabitTrackerColors.softGreen,
+            containerColor = HabitTrackerTokens.primarySurface,
             // clock dial
-            clockDialColor = HabitTrackerColors.softGreen,
-            selectorColor = HabitTrackerColors.green700,
+            clockDialColor = HabitTrackerTokens.primarySurface,
+            selectorColor = HabitTrackerTokens.onPrimaryContainer,
             // clock dial text (content)
-            clockDialSelectedContentColor = HabitTrackerColors.green50,
-            clockDialUnselectedContentColor = HabitTrackerColors.textColor,
+            clockDialSelectedContentColor = HabitTrackerTokens.primarySurface,
+            clockDialUnselectedContentColor = HabitTrackerTokens.onSurface,
             // period selector
-            periodSelectorBorderColor = HabitTrackerColors.green500,
-            periodSelectorSelectedContainerColor = HabitTrackerColors.green700,
-            periodSelectorUnselectedContainerColor = HabitTrackerColors.green100,
-            periodSelectorSelectedContentColor = HabitTrackerColors.green50,
-            periodSelectorUnselectedContentColor = HabitTrackerColors.textColor,
+            periodSelectorBorderColor = HabitTrackerTokens.primary,
+            periodSelectorSelectedContainerColor = HabitTrackerTokens.onPrimaryContainer,
+            periodSelectorUnselectedContainerColor = HabitTrackerTokens.primaryContainer,
+            periodSelectorSelectedContentColor = HabitTrackerTokens.primarySurface,
+            periodSelectorUnselectedContentColor = HabitTrackerTokens.onSurface,
             // time selector
-            timeSelectorSelectedContainerColor = HabitTrackerColors.green700,
-            timeSelectorUnselectedContainerColor = HabitTrackerColors.green100,
-            timeSelectorSelectedContentColor = HabitTrackerColors.green50,
-            timeSelectorUnselectedContentColor = HabitTrackerColors.textColor,
+            timeSelectorSelectedContainerColor = HabitTrackerTokens.onPrimaryContainer,
+            timeSelectorUnselectedContainerColor = HabitTrackerTokens.primaryContainer,
+            timeSelectorSelectedContentColor = HabitTrackerTokens.primarySurface,
+            timeSelectorUnselectedContentColor = HabitTrackerTokens.onSurface,
         ),
     )
 }

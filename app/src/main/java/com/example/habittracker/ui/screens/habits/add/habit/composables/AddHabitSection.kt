@@ -9,7 +9,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import com.example.habittracker.ui.theme.HabitTrackerColors
+import com.example.habittracker.ui.theme.HabitTrackerTokens
 import com.example.habittracker.ui.theme.HabitTrackerTypography
 import com.example.habittracker.ui.utils.testTags.TestTagState
 
@@ -70,7 +70,7 @@ private fun Title(
     Text(
         text = title,
         style = HabitTrackerTypography.subtitle1,
-        color = HabitTrackerColors.green700,
+        color = HabitTrackerTokens.onPrimaryContainer,
         modifier = modifier
             .fillMaxWidth()
             .testTag("${testTagState.origin}${testTagState.section}Title"),
@@ -86,7 +86,7 @@ private fun Description(
     Text(
         text = description,
         style = HabitTrackerTypography.bodySmall,
-        color = HabitTrackerColors.textColor,
+        color = HabitTrackerTokens.onSurface,
         modifier = modifier
             .fillMaxWidth()
             .testTag("${testTagState.origin}${testTagState.section}Description"),
