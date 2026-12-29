@@ -5,6 +5,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.example.data.database.HabitTrackerDatabase
 import com.example.data.database.insertGoalLinkedToTask
 import com.example.data.model.Habit
+import com.example.data.model.HabitColor
 import com.example.data.repositories.local.LocalHabitsRepository
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -141,6 +142,59 @@ class LocalHabitsRepositoryTest {
                 links.moveToFirst()
                 assertEquals("goal" to "walk", links.getString(0) to links.getString(1))
             }
+        }
+
+    // C-3, in an edit: every field changed in the form is read back, and the goals stay
+    @Test
+    fun editingEveryFieldReadsTheNewValuesBack(): Unit =
+        runBlocking {
+            repository.saveHabit(habit(tasks = listOf(task("walk", "Walk"))))
+            val edited = savedHabit().copy(
+                name = "Wellness",
+                color = HabitColor.GREEN,
+                daysOfWeek = listOf(DayOfWeek.MONDAY),
+                time = LocalTime.of(7, 0),
+                dailyGoal = null,
+                preparationStep = null,
+                trigger = "Have coffee",
+                twoMinuteVersion = "Take one sip",
+                updatedAt = now,
+            )
+
+            repository.saveHabit(edited)
+
+            assertEquals(listOf(edited), repository.getAllHabits().first())
+        }
+
+    // C-22: a task edited in the form keeps its creation date, and gets the date of the change
+    @Test
+    fun editingATaskKeepsItsCreationDateAndTakesTheDateOfTheChange(): Unit =
+        runBlocking {
+            repository.saveHabit(habit(tasks = listOf(task("walk", "Walk"))))
+            val walk = savedHabit().tasks.single()
+
+            repository.saveHabit(
+                savedHabit().copy(tasks = listOf(walk.copy(name = "Walk fast", updatedAt = now))),
+            )
+
+            val saved = savedHabit().tasks.single()
+            assertEquals(created, saved.createdAt)
+            assertEquals(now, saved.updatedAt)
+            assertEquals("Walk fast", saved.name)
+        }
+
+    // C-22: a rename keeps every field of each task, not only the name
+    @Test
+    fun renamingAHabitKeepsEveryFieldOfItsTasks(): Unit =
+        runBlocking {
+            repository.saveHabit(
+                habit(tasks = listOf(task("walk", "Walk", LocalTime.of(7, 0)), task("read", "Read", LocalTime.of(8, 0)))),
+            )
+            val before = savedHabit().tasks
+
+            repository.saveHabit(savedHabit().copy(name = "Wellness"))
+
+            assertEquals(before, savedHabit().tasks)
         }
 
     private suspend fun savedHabit(): Habit = repository.getAllHabits().first().single()

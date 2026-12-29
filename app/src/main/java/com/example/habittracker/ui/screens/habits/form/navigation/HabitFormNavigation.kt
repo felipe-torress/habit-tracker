@@ -10,7 +10,7 @@ import com.example.habittracker.ui.screens.habits.add.task.navigation.TaskEntry
 import com.example.habittracker.ui.screens.habits.form.HabitFormRoute
 import kotlinx.serialization.Serializable
 
-// The form of a new habit. It is one entry, with its two steps inside it
+// The form of a new habit, or of a saved one when habitId is set. It is one entry, with its two steps inside it
 fun NavGraphBuilder.habitFormScreen(navController: NavController) =
     composable<HabitForm> { backStackEntry ->
         HabitFormRoute(
@@ -22,4 +22,4 @@ fun NavGraphBuilder.habitFormScreen(navController: NavController) =
     }
 
 @Serializable
-object HabitForm
+data class HabitForm(val habitId: String? = null)

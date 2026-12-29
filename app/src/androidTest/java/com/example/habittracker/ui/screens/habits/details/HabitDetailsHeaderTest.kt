@@ -96,12 +96,11 @@ class HabitDetailsHeaderTest {
                         isDialogVisible = false,
                         dialogType = HabitDetailsDialogType.BasicDialog.DeleteHabit,
                         dialogCallbacks = DialogCallbacks.BasicDialog(),
-                        temporaryHabitName = habit.name,
                         onCloseClick = {},
                         onDeleteClick = {},
                         onAddTask = {},
                         onEditTaskClick = {},
-                        onEditNameClick = {},
+                        onEditClick = {},
                     )
                 }
             }

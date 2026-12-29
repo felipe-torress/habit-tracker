@@ -17,15 +17,5 @@ sealed class DialogResources {
         override val isDestructive: Boolean = false,
     ) : DialogResources()
 
-    data class InputDialog(
-        override val title: String,
-        override val positiveTitle: String,
-        override val description: String? = null,
-        override val negativeTitle: String? = null,
-        val textFieldPlaceholder: String? = null,
-    ) : DialogResources()
-
     fun isBasicDialog() = this is BasicDialog
-
-    fun isInputDialog() = this is InputDialog
 }

@@ -228,8 +228,6 @@
     </string-array>
 
     <!-- Old texts, still used by the screens that T-11 removes. Not in the spec, so they keep the Portuguese. -->
-    <string name="rename_habit_dialog_title">Renomear Hábito</string>
-    <string name="rename_habit_dialog_placeholder">Nome do Hábito</string>
     <string name="habit_list_screen_no_habits_placeholder_title">Parece que você ainda não tem hábitos :(</string>
     <string name="habit_list_screen_no_tasks_for_habit_warning_message">Você não tem tarefas para esse hábito</string>
     <string name="add_habit_screen_toolbar_title">Adicionar Hábito</string>

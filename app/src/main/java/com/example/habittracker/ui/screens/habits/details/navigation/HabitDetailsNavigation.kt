@@ -8,6 +8,7 @@ import com.example.habittracker.navigation.navigateOnce
 import com.example.habittracker.navigation.popBackStackIfCurrent
 import com.example.habittracker.ui.screens.habits.add.task.navigation.TaskEntry
 import com.example.habittracker.ui.screens.habits.details.HabitDetailsRoute
+import com.example.habittracker.ui.screens.habits.form.navigation.HabitForm
 import kotlinx.serialization.Serializable
 
 fun NavGraphBuilder.habitDetailsScreen(navController: NavController) =
@@ -18,6 +19,9 @@ fun NavGraphBuilder.habitDetailsScreen(navController: NavController) =
             navigateBack = { navController.popBackStackIfCurrent(backStackEntry) },
             navigateToTaskEntry = { taskEntryFlow ->
                 navController.navigateOnce(TaskEntry(taskEntryFlow))
+            },
+            navigateToHabitForm = { habitId ->
+                navController.navigateOnce(HabitForm(habitId))
             },
         )
     }

@@ -54,9 +54,10 @@ import com.example.habittracker.ui.screens.habits.form.HabitFormDraft
 import com.example.habittracker.ui.screens.habits.form.HabitQuestion
 import com.example.habittracker.ui.screens.habits.form.OwnAnswerEdit
 import com.example.habittracker.ui.screens.habits.form.TaskDraft
-import com.example.habittracker.ui.screens.habits.form.suggestions.SuggestionGroup
+import com.example.habittracker.ui.screens.habits.form.suggestions.nightBeforeResource
 import com.example.habittracker.ui.screens.habits.form.suggestions.suggestionGroupFor
 import com.example.habittracker.ui.screens.habits.form.suggestions.suggestionWords
+import com.example.habittracker.ui.screens.habits.form.suggestions.twoMinuteResource
 import com.example.habittracker.ui.screens.habits.form.withOwnAnswer
 import com.example.habittracker.ui.screens.habits.model.ColorUI
 import com.example.habittracker.ui.screens.habits.model.toColorUI
@@ -418,25 +419,6 @@ private fun PlanLine(
         )
     }
 }
-
-// The texts of the groups, read from the resources. Each group has its own night before and two minute answers
-private fun SuggestionGroup.nightBeforeResource(): Int =
-    when (this) {
-        SuggestionGroup.WALKING -> R.array.suggestions_walking_night_before
-        SuggestionGroup.MEDITATING -> R.array.suggestions_meditating_night_before
-        SuggestionGroup.WATER -> R.array.suggestions_water_night_before
-        SuggestionGroup.READING -> R.array.suggestions_reading_night_before
-        SuggestionGroup.ANYTHING_ELSE -> R.array.suggestions_anything_else_night_before
-    }
-
-private fun SuggestionGroup.twoMinuteResource(): Int =
-    when (this) {
-        SuggestionGroup.WALKING -> R.array.suggestions_walking_two_minute
-        SuggestionGroup.MEDITATING -> R.array.suggestions_meditating_two_minute
-        SuggestionGroup.WATER -> R.array.suggestions_water_two_minute
-        SuggestionGroup.READING -> R.array.suggestions_reading_two_minute
-        SuggestionGroup.ANYTHING_ELSE -> R.array.suggestions_anything_else_two_minute
-    }
 
 //region --- Preview ---
 @Preview

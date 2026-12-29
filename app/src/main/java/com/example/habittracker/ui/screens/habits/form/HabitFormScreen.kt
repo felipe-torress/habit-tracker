@@ -29,6 +29,7 @@ import com.example.data.model.HabitColor
 import com.example.habittracker.ui.composables.dialogs.DialogCallbacks
 import com.example.habittracker.ui.composables.dialogs.GenericDialog
 import com.example.habittracker.ui.composables.dialogs.CommonDialogResources
+import com.example.habittracker.ui.composables.loading.Loader
 import com.example.habittracker.ui.composables.topbar.BackButton
 import com.example.habittracker.ui.composables.topbar.TopBar
 import com.example.habittracker.ui.screens.habits.add.task.TaskEntryFlow
@@ -54,6 +55,7 @@ fun HabitFormRoute(
     val isSaveFailed by viewModel.isSaveFailed.collectAsStateWithLifecycle()
     val isTimePickerVisible by viewModel.isTimePickerVisible.collectAsStateWithLifecycle()
     val isDiscardVisible by viewModel.isDiscardVisible.collectAsStateWithLifecycle()
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
     // Events wait in a queue, so none is lost while the screen is in the background
     ObserveEvents(events = viewModel.uiEvent) { event ->
@@ -68,33 +70,54 @@ fun HabitFormRoute(
     // The back of the phone does what the arrow does: back a step, or leave, asking when something would be lost
     BackHandler { viewModel.onBackClick() }
 
-    HabitFormScreen(
-        draft = draft,
-        isContinueEnabled = isContinueEnabled,
-        isSaving = isSaving,
-        isSaveFailed = isSaveFailed,
-        isTimePickerVisible = isTimePickerVisible,
-        isDiscardVisible = isDiscardVisible,
-        onBackClick = viewModel::onBackClick,
-        onNameChange = viewModel::updateName,
-        onGoalChange = viewModel::updateGoal,
-        onColorClick = viewModel::onColorClick,
-        onDayClick = viewModel::onDayClick,
-        onTimeClick = viewModel::onTimeClick,
-        onTimePickerDismiss = viewModel::onTimePickerDismiss,
-        onTimePickerConfirm = viewModel::onTimePickerConfirm,
-        onContinueClick = viewModel::onContinueClick,
-        onAnswerClick = viewModel::onAnswerClick,
-        onWriteOwnClick = viewModel::onWriteOwnClick,
-        onOwnTextChange = viewModel::onOwnTextChange,
-        onOwnConfirm = viewModel::onOwnConfirm,
-        onAddTaskClick = viewModel::onAddTaskClick,
-        onTaskClick = viewModel::onTaskClick,
-        onSaveClick = viewModel::onSaveClick,
-        onDiscardConfirm = viewModel::onDiscardConfirm,
-        onKeepEditingClick = viewModel::onKeepEditingClick,
+    // Nothing of the draft is drawn, and nothing can be saved, until a saved habit is loaded
+    when (uiState) {
+        HabitFormUIState.Loading, HabitFormUIState.LoadFailed -> Loader()
+        HabitFormUIState.Ready -> HabitFormScreen(
+            draft = draft,
+            isContinueEnabled = isContinueEnabled,
+            isSaving = isSaving,
+            isSaveFailed = isSaveFailed,
+            isTimePickerVisible = isTimePickerVisible,
+            isDiscardVisible = isDiscardVisible,
+            onBackClick = viewModel::onBackClick,
+            onNameChange = viewModel::updateName,
+            onGoalChange = viewModel::updateGoal,
+            onColorClick = viewModel::onColorClick,
+            onDayClick = viewModel::onDayClick,
+            onTimeClick = viewModel::onTimeClick,
+            onTimePickerDismiss = viewModel::onTimePickerDismiss,
+            onTimePickerConfirm = viewModel::onTimePickerConfirm,
+            onContinueClick = viewModel::onContinueClick,
+            onAnswerClick = viewModel::onAnswerClick,
+            onWriteOwnClick = viewModel::onWriteOwnClick,
+            onOwnTextChange = viewModel::onOwnTextChange,
+            onOwnConfirm = viewModel::onOwnConfirm,
+            onAddTaskClick = viewModel::onAddTaskClick,
+            onTaskClick = viewModel::onTaskClick,
+            onSaveClick = viewModel::onSaveClick,
+            onDiscardConfirm = viewModel::onDiscardConfirm,
+            onKeepEditingClick = viewModel::onKeepEditingClick,
+        )
+    }
+
+    // The same dialog as the details: "OK" leaves the form
+    GenericDialog(
+        isVisible = uiState == HabitFormUIState.LoadFailed,
+        resources = loadFailedDialogResources(),
+        callbacks = DialogCallbacks.BasicDialog(
+            onPositiveAction = viewModel::onLoadFailedConfirm,
+            onDismiss = viewModel::onLoadFailedConfirm,
+        ),
     )
 }
+
+@Composable
+private fun loadFailedDialogResources() =
+    CommonDialogResources.genericTryAgainDialog().copy(
+        title = stringResource(R.string.habit_details_screen_load_habit_failed_dialog_title),
+        description = stringResource(R.string.habit_details_screen_load_habit_failed_dialog_description),
+    )
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -128,7 +151,7 @@ fun HabitFormScreen(
     var isLargeTitleVisible by remember { mutableStateOf(true) }
     val isKeyboardOpen = WindowInsets.isImeVisible
     val stepTitle = if (draft.step == HabitFormStep.NEW_HABIT) {
-        stringResource(R.string.habit_form_title_new)
+        stringResource(if (draft.isEdit) R.string.habit_form_title_edit else R.string.habit_form_title_new)
     } else {
         stringResource(R.string.habit_easier_title)
     }
@@ -217,6 +240,106 @@ private fun HabitFormScreenPreview() {
     HabitTrackerTheme {
         HabitFormScreen(
             draft = Mocks.habitFormDraft_newFilled,
+            isContinueEnabled = true,
+            isSaving = false,
+            isSaveFailed = false,
+            isTimePickerVisible = false,
+            isDiscardVisible = false,
+            onBackClick = {},
+            onNameChange = {},
+            onGoalChange = {},
+            onColorClick = {},
+            onDayClick = {},
+            onTimeClick = {},
+            onTimePickerDismiss = {},
+            onTimePickerConfirm = {},
+            onContinueClick = {},
+            onAnswerClick = { _, _ -> },
+            onWriteOwnClick = {},
+            onOwnTextChange = {},
+            onOwnConfirm = {},
+            onAddTaskClick = {},
+            onTaskClick = {},
+            onSaveClick = {},
+            onDiscardConfirm = {},
+            onKeepEditingClick = {},
+        )
+    }
+}
+
+// The three frames of an edit: 7a, the first step; 7b, a saved name too long once edited; 7c, the second step
+@Preview
+@Composable
+private fun HabitFormScreenEditPreview() {
+    HabitTrackerTheme {
+        HabitFormScreen(
+            draft = Mocks.habitFormDraft_edit,
+            isContinueEnabled = true,
+            isSaving = false,
+            isSaveFailed = false,
+            isTimePickerVisible = false,
+            isDiscardVisible = false,
+            onBackClick = {},
+            onNameChange = {},
+            onGoalChange = {},
+            onColorClick = {},
+            onDayClick = {},
+            onTimeClick = {},
+            onTimePickerDismiss = {},
+            onTimePickerConfirm = {},
+            onContinueClick = {},
+            onAnswerClick = { _, _ -> },
+            onWriteOwnClick = {},
+            onOwnTextChange = {},
+            onOwnConfirm = {},
+            onAddTaskClick = {},
+            onTaskClick = {},
+            onSaveClick = {},
+            onDiscardConfirm = {},
+            onKeepEditingClick = {},
+        )
+    }
+}
+
+@Preview
+@Composable
+private fun HabitFormScreenEditNameTooLongPreview() {
+    HabitTrackerTheme {
+        HabitFormScreen(
+            draft = Mocks.habitFormDraft_editNameTooLong,
+            isContinueEnabled = false,
+            isSaving = false,
+            isSaveFailed = false,
+            isTimePickerVisible = false,
+            isDiscardVisible = false,
+            onBackClick = {},
+            onNameChange = {},
+            onGoalChange = {},
+            onColorClick = {},
+            onDayClick = {},
+            onTimeClick = {},
+            onTimePickerDismiss = {},
+            onTimePickerConfirm = {},
+            onContinueClick = {},
+            onAnswerClick = { _, _ -> },
+            onWriteOwnClick = {},
+            onOwnTextChange = {},
+            onOwnConfirm = {},
+            onAddTaskClick = {},
+            onTaskClick = {},
+            onSaveClick = {},
+            onDiscardConfirm = {},
+            onKeepEditingClick = {},
+        )
+    }
+}
+
+@Preview
+@Composable
+private fun HabitFormScreenEditSecondStepPreview() {
+    HabitTrackerTheme {
+        HabitFormScreen(
+            draft = Mocks.habitFormDraft_editSecondStep,
             isContinueEnabled = true,
             isSaving = false,
             isSaveFailed = false,

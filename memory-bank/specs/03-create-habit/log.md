@@ -918,3 +918,34 @@ entry that names the old one.
 - **For the retro:** with L-62, compare one more option: running the UI tests of a screen on the emulator when its task ends
 - **Evidence:** L-64
 - **Could have been caught by:** one run of the tests of each task on an emulator
+
+## L-68 · T-10 done: the pencil edits the habit in the same form
+
+- **When:** 2026-12-29T04:32:05-03:00
+- **Type:** task done
+- **What happened:**
+  1. `HabitForm(habitId: String?)` is a route. The pencil of the details calls `navigateOnce(HabitForm(habitId))`. The list opens a new habit with `HabitForm()`.
+  2. The view model reads `habitId` from the SavedStateHandle. If the form has no draft yet, it loads the saved habit once into the initial draft and into the draft, both kept in the SavedStateHandle. A new view model finds them and never loads again. While it loads, the route shows the loader and nothing can be saved. If the habit cannot be read or no longer exists, the dialog of the details appears and "OK" leaves the form.
+  3. Saving keeps the habit's `createdAt`, each task's own `createdAt`, and the task IDs. A task's `updatedAt` changes only when its name or time changes. Goals are not sent: the repository does not change them on save. `toHabit` no longer uses `now` as `createdAt`.
+  4. A saved name over 40 characters is kept whole. Once edited, the message of 7b shows and "Continue" waits. A saved goal or answer over its limit is kept whole too.
+  5. A saved answer that is not among the suggestions of its question is the person's own: it is written and selected, so it stays an option after a clear. A saved suggestion is only selected. The suggestions come from `HabitSuggestions`, a new interface bound by Hilt, which reads the same arrays as the step.
+  6. After a save the app goes back to the details, which read the new values. "Discard" goes back and changes nothing.
+  7. The rename dialog is deleted: its type, its callbacks, the component `InputDialog.kt`, `DialogResources.InputDialog`, `DialogCallbacks.InputDialog`, and the two `rename_habit_dialog_*` texts in both languages. Its UI test parameters are removed.
+  8. The task screen starts at 104 like the form (top bar of 52, no extra padding). Its groups are 28 apart; the title and its line are 3 apart, and the title block is 21 from the field, as in 4a and 4c. "Save task" and "Delete task" are 12 apart, as in 4c.
+  9. Previews: `HabitFormScreenEditPreview` (7a), `HabitFormScreenEditNameTooLongPreview` (7b), `HabitFormScreenEditSecondStepPreview` (7c), with `Mocks.habitFormDraft_edit`, `_editNameTooLong` and `_editSecondStep`. `NewHabitStep` shows "Edit habit" in edit mode, and the name field shows its message from the draft.
+  - The pencil's TalkBack label is "Edit habit", as the App texts table says.
+  - Tests written, and their results are below. Not run: the emulator tests (see "Not run").
+- **Evidence:**
+  - `sh gradlew ktlintFormat`: BUILD SUCCESSFUL
+  - `sh gradlew ktlintCheck testDebugUnitTest assembleDebug assembleDebugAndroidTest`: BUILD SUCCESSFUL. 116 unit tests in `app` and `data`, 0 failures, 0 errors, 0 skipped
+  - `sh gradlew :app:testDebugUnitTest --rerun` ten times on `HabitFormViewModelTest` and `HabitFormDraftTest`: 50 tests, 0 failures in every run
+  - Mutation check: `createdAt = now` in place of the saved creation date makes `editChangesOnlyTheDaysAndKeepsTheRestOfTheHabit` and `editKeepsItsTasksWhenTheNameChanges` fail. The file was restored, and the check passes again
+  - Unit tests added: C-12 (only the days change), C-22 (the tasks keep their IDs and dates), each task's own dates, C-9 in an edit (each change alone asks, no change leaves at once, "Keep editing" and "Discard"), C-10 in an edit and in a new habit (a new view model with the same SavedStateHandle keeps the draft, though the repository returns the old habit), a long name kept and edited, a long saved goal and answer, a saved answer that is not a suggestion, a failed save of an edit, two quick taps on an edit, a habit that cannot be read or no longer exists, and a load in progress where nothing can be saved. `HabitFormDraftTest` adds the name rule, the answers and the dates
+  - Frames opened (light): `7a`, `7b`, `7c`, `4a`, `4c`. Metadata read: `4a` (`111:3479`) and `4c` (`111:3680`). Not opened: the dark frames, `4b`, `5a`, `6a`
+  - Gaps compared from the metadata of 4a and 4c, which agree: content at y 104, title block 62 high with the line at 42, fields at 83 (21), time at 179 (28), label to field 10, "Save task" to "Delete task" 12. Not measured on a device
+- **Not run:**
+  - The emulator tests, which run after T-11: `ThemeChangeTest` (the new edit case, and the existing case), `EditHabitStepTest` (7a and 7b), the three new cases in `LocalHabitsRepositoryTest`, and the existing UI tests of the details that I changed (`HabitDetailsAnswersTest`, `HabitDetailsHeaderTest`)
+  - The Maestro flows `03-edit-habit.yaml` (new) and `03-everything-is-saved.yaml` (C-3 part after the restart): written, not run
+  - The form on a device: the restored argument `habitId` after the system closes the app, the keyboard and the gaps of the task screen
+- **Assumptions:** S-24, S-25, S-26
+- **Could have been caught by:** the tests above on the emulator, after T-11. For the task screen, the comparison of each gap with the frame at the time of T-6, not in L-66 after T-8

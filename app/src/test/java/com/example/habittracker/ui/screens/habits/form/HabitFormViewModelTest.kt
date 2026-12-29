@@ -4,15 +4,19 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.example.data.model.Habit
 import com.example.data.model.HabitColor
+import com.example.data.model.HabitTask
 import com.example.data.repositories.HabitsRepository
+import com.example.habittracker.ui.screens.habits.form.suggestions.HabitSuggestions
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.asCoroutineDispatcher
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
@@ -32,6 +36,7 @@ import java.time.DayOfWeek
 import java.time.Instant
 import java.time.LocalTime
 import java.time.ZoneOffset
+import java.time.ZonedDateTime
 import java.util.Collections
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
@@ -467,14 +472,296 @@ class HabitFormViewModelTest {
         assertEquals("", viewModel.draft.value.ownField?.text)
     }
 
+    //region --- Editing a saved habit ---
+    // C-12: an edit with only the days changed saves the whole habit as it was, except the days and the date of the change
+    @Test
+    fun editChangesOnlyTheDaysAndKeepsTheRestOfTheHabit() {
+        val repository = FakeHabitsRepository(listOf(savedHabit))
+        val viewModel = editViewModel(repository)
+
+        viewModel.onDayClick(DayOfWeek.SATURDAY)
+        viewModel.onDayClick(DayOfWeek.SUNDAY)
+        viewModel.onSaveClick()
+
+        val habit = awaitSaved(repository)
+        assertEquals(savedHabit.copy(daysOfWeek = WEEKDAYS, updatedAt = fixedNow), habit)
+        assertEquals(1, repository.rows.size)
+    }
+
+    // C-22: a name change keeps both tasks, with the same IDs and the same dates
+    @Test
+    fun editKeepsItsTasksWhenTheNameChanges() {
+        val repository = FakeHabitsRepository(listOf(savedHabit))
+        val viewModel = editViewModel(repository)
+
+        viewModel.updateName("Wellness")
+        viewModel.onSaveClick()
+
+        val habit = awaitSaved(repository)
+        assertEquals("Wellness", habit.name)
+        assertEquals(listOf(walkTask, readTask), habit.tasks)
+        assertEquals(createdAt, habit.createdAt)
+    }
+
+    // Each task keeps its own creation date. Its update date changes only when its name or its time does
+    @Test
+    fun aTaskKeepsItsOwnDatesUnlessItChanges() {
+        val repository = FakeHabitsRepository(listOf(savedHabit))
+        val viewModel = editViewModel(repository)
+
+        viewModel.editTask("task-walk", "Walk", LocalTime.of(7, 0))
+        viewModel.editTask("task-read", "Read", LocalTime.of(8, 30))
+        viewModel.onSaveClick()
+
+        val tasks = awaitSaved(repository).tasks.associateBy { it.id }
+        assertEquals(walkTask, tasks.getValue("task-walk"))
+        assertEquals(readTask.copy(time = LocalTime.of(8, 30), updatedAt = fixedNow), tasks.getValue("task-read"))
+    }
+
+    // C-9 in an edit: each field changed alone asks before leaving. Nothing is left out
+    @Test
+    fun inAnEditEachChangeAloneAsksBeforeLeaving() {
+        val changes: List<Pair<String, (HabitFormViewModel) -> Unit>> = listOf(
+            "name" to { vm -> vm.updateName("Wellness") },
+            "goal" to { vm -> vm.updateGoal("20 min") },
+            "color" to { vm -> vm.onColorClick(HabitColor.PURPLE) },
+            "days" to { vm -> vm.onDayClick(DayOfWeek.SATURDAY) },
+            "time" to { vm -> vm.onTimePickerConfirm(LocalTime.of(7, 30)) },
+            "trigger" to { vm -> vm.onAnswerClick(HabitQuestion.TRIGGER, "Have coffee") },
+            "preparation" to { vm -> vm.onAnswerClick(HabitQuestion.PREPARATION, "Shoes by the door") },
+            "task added" to { vm -> vm.addTask("Stretch", LocalTime.of(6, 50)) },
+            "task changed" to { vm -> vm.editTask("task-walk", "Walk fast", LocalTime.of(7, 0)) },
+            "task deleted" to { vm -> vm.deleteTask("task-read") },
+            "typed, not confirmed" to { vm ->
+                vm.onWriteOwnClick(HabitQuestion.TRIGGER)
+                vm.onOwnTextChange("Feed the cat")
+            },
+        )
+        changes.forEach { (label, change) ->
+            val viewModel = editViewModel(FakeHabitsRepository(listOf(savedHabit)))
+            change(viewModel)
+            viewModel.onBackClick()
+            assertTrue("Asks for: $label", viewModel.isDiscardVisible.value)
+            assertEquals("Leaves for: $label", emptyList<HabitFormViewModel.HabitFormEvent>(), recordedEvents(viewModel))
+        }
+    }
+
+    // C-9 in an edit: with no change, leaving is at once. "Keep editing" keeps everything, and "Discard" changes nothing
+    @Test
+    fun inAnEditWithNoChangeLeavesAtOnceAndDiscardChangesNothing() {
+        val repository = FakeHabitsRepository(listOf(savedHabit))
+        val unchanged = editViewModel(repository)
+        unchanged.onBackClick()
+        assertEquals(listOf(HabitFormViewModel.HabitFormEvent.NavigateBack), recordedEvents(unchanged))
+
+        val discarded = editViewModel(repository)
+        discarded.updateName("Wellness")
+        discarded.onBackClick()
+        discarded.onKeepEditingClick()
+        assertFalse(discarded.isDiscardVisible.value)
+        assertEquals(emptyList<HabitFormViewModel.HabitFormEvent>(), recordedEvents(discarded))
+
+        discarded.onBackClick()
+        discarded.onDiscardConfirm()
+        assertEquals(listOf(HabitFormViewModel.HabitFormEvent.NavigateBack), recordedEvents(discarded))
+        assertTrue(repository.saved.isEmpty())
+        assertEquals(savedHabit, repository.rows.single())
+    }
+
+    // C-10 in an edit: a new view model with the same saved state keeps what was typed, although the repository
+    // still returns the old habit, and leaving still asks
+    @Test
+    fun aNewViewModelOfAnEditKeepsWhatWasTyped() {
+        val repository = FakeHabitsRepository(listOf(savedHabit))
+        val savedState = SavedStateHandle(mapOf(ROUTE_HABIT_ID to "habit-1"))
+        val first = viewModel(repository, savedState, FakeHabitSuggestions())
+        awaitReady(first)
+        first.updateName("Wellness")
+        first.addTask("Stretch", LocalTime.of(6, 50))
+        first.onWriteOwnClick(HabitQuestion.TRIGGER)
+        first.onOwnTextChange("Feed the cat")
+
+        val second = viewModel(repository, savedState, FakeHabitSuggestions())
+        awaitReady(second)
+
+        assertEquals("Wellness", second.draft.value.name)
+        assertEquals(3, second.draft.value.tasks.size)
+        assertEquals("Feed the cat", second.draft.value.ownField?.text)
+        second.onBackClick()
+        assertTrue(second.isDiscardVisible.value)
+    }
+
+    // C-10 in a new habit: the same, with the draft of the first view model
+    @Test
+    fun aNewViewModelOfANewHabitKeepsTheDraft() {
+        val savedState = SavedStateHandle()
+        val first = viewModel(savedState = savedState)
+        first.updateName("Walk")
+        val second = viewModel(savedState = savedState)
+
+        assertEquals("Walk", second.draft.value.name)
+        assertEquals(first.draft.value.habitId, second.draft.value.habitId)
+        assertFalse(second.draft.value.isEdit)
+    }
+
+    // A saved name longer than the limit is kept whole. "Continue" works until it is edited, then waits until it fits
+    @Test
+    fun aSavedLongNameContinuesUntilItIsEdited() {
+        val longName = "Walk the dog around the lake before going to work"
+        val repository = FakeHabitsRepository(listOf(savedHabit.copy(name = longName)))
+        val viewModel = editViewModel(repository)
+
+        assertEquals(longName, viewModel.draft.value.name)
+        assertFalse(viewModel.draft.value.isNameTooLong())
+        assertTrue(awaitValue(viewModel.isContinueEnabled) { it })
+
+        viewModel.updateName("X" + longName.drop(1))
+        assertTrue(viewModel.draft.value.isNameTooLong())
+        assertFalse(awaitValue(viewModel.isContinueEnabled) { !it })
+
+        viewModel.updateName("Walk")
+        assertTrue(awaitValue(viewModel.isContinueEnabled) { it })
+    }
+
+    // The same idea for a saved goal and a saved answer, longer than 60: kept whole, and saved whole
+    @Test
+    fun aSavedLongGoalAndAnswerAreKeptWhole() {
+        val longGoal = "G".repeat(61)
+        val longTrigger = "T".repeat(61)
+        val repository = FakeHabitsRepository(listOf(savedHabit.copy(dailyGoal = longGoal, trigger = longTrigger)))
+        val viewModel = editViewModel(repository)
+
+        assertEquals(longGoal, viewModel.draft.value.goal)
+        assertEquals(longTrigger, viewModel.draft.value.trigger.written)
+        viewModel.onSaveClick()
+
+        val habit = awaitSaved(repository)
+        assertEquals(longGoal, habit.dailyGoal)
+        assertEquals(longTrigger, habit.trigger)
+    }
+
+    // A saved answer that is not among the suggestions is the person's own: it is selected, and stays after a clear.
+    // A suggestion is only selected, and is not written
+    @Test
+    fun aSavedAnswerNotAmongTheSuggestionsStaysAnOptionAfterBeingCleared() {
+        val repository = FakeHabitsRepository(listOf(savedHabit.copy(trigger = "Feed the cat")))
+        val viewModel = editViewModel(repository)
+
+        assertEquals(HabitAnswer(selected = "Feed the cat", written = "Feed the cat"), viewModel.draft.value.trigger)
+        viewModel.onAnswerClick(HabitQuestion.TRIGGER, "Feed the cat")
+
+        assertEquals(HabitAnswer(selected = null, written = "Feed the cat"), viewModel.draft.value.trigger)
+    }
+
+    @Test
+    fun aSavedSuggestionIsSelectedOnly() {
+        val viewModel = editViewModel(FakeHabitsRepository(listOf(savedHabit)))
+
+        assertEquals(HabitAnswer(selected = "Wake up"), viewModel.draft.value.trigger)
+    }
+
+    // The save is in one row: a failed save keeps the form and its draft, and "Try again" saves it
+    @Test
+    fun aFailedSaveOfAnEditKeepsTheDraftAndTryAgainSaves() {
+        val repository = FakeHabitsRepository(listOf(savedHabit))
+        val viewModel = editViewModel(repository)
+        viewModel.updateName("Wellness")
+        val before = viewModel.draft.value
+        repository.failWrites = true
+
+        viewModel.onSaveClick()
+
+        assertTrue(awaitValue(viewModel.isSaveFailed) { it })
+        assertEquals(before, viewModel.draft.value)
+        assertTrue(recordedEvents(viewModel).isEmpty())
+
+        repository.failWrites = false
+        viewModel.onSaveClick()
+
+        assertEquals("Wellness", awaitSaved(repository).name)
+        assertEquals(listOf(HabitFormViewModel.HabitFormEvent.NavigateBack), recordedEvents(viewModel))
+    }
+
+    // C-11 in an edit: two quick taps save once, and the form leaves once
+    @Test
+    fun twoQuickTapsOnSaveOfAnEditSaveOnce() {
+        val repository = FakeHabitsRepository(listOf(savedHabit))
+        val viewModel = editViewModel(repository)
+        viewModel.updateName("Wellness")
+
+        viewModel.onSaveClick()
+        viewModel.onSaveClick()
+
+        awaitSaved(repository)
+        awaitEvent(viewModel)
+        assertEquals(1, repository.saved.size)
+        assertEquals(listOf(HabitFormViewModel.HabitFormEvent.NavigateBack), recordedEvents(viewModel))
+    }
+
+    // A habit that cannot be read, or no longer exists: its dialog only leaves the form, and nothing can be saved
+    @Test
+    fun aHabitThatCannotBeLoadedOnlyLeavesTheForm() {
+        val repository = FakeHabitsRepository()
+        val viewModel = editViewModel(repository, expectReady = false)
+
+        awaitValue(viewModel.uiState) { it == HabitFormUIState.LoadFailed }
+        viewModel.onSaveClick()
+        assertTrue(repository.saved.isEmpty())
+        assertTrue(recordedEvents(viewModel).isEmpty())
+
+        viewModel.onLoadFailedConfirm()
+        assertEquals(listOf(HabitFormViewModel.HabitFormEvent.NavigateBack), recordedEvents(viewModel))
+    }
+
+    @Test
+    fun aHabitThatCannotBeReadIsNotLoaded() {
+        val repository = FakeHabitsRepository(listOf(savedHabit)).apply { failReads = true }
+        val viewModel = editViewModel(repository, expectReady = false)
+
+        awaitValue(viewModel.uiState) { it == HabitFormUIState.LoadFailed }
+        assertTrue(repository.saved.isEmpty())
+    }
+
+    // While the saved habit loads, the form is loading and nothing can be saved, so no empty form is saved
+    @Test
+    fun whileTheHabitLoadsNothingCanBeSaved() {
+        val repository = FakeHabitsRepository(listOf(savedHabit)).apply { hangReads = true }
+        val viewModel = editViewModel(repository, expectReady = false)
+
+        assertEquals(HabitFormUIState.Loading, viewModel.uiState.value)
+        viewModel.onSaveClick()
+        assertTrue(repository.saved.isEmpty())
+    }
+    //endregion
+
     //region --- Helpers ---
+    private fun editViewModel(
+        repository: FakeHabitsRepository,
+        expectReady: Boolean = true,
+    ): HabitFormViewModel {
+        val viewModel = viewModel(repository, SavedStateHandle(mapOf(ROUTE_HABIT_ID to "habit-1")), FakeHabitSuggestions())
+        if (expectReady) awaitReady(viewModel)
+        return viewModel
+    }
+
+    private fun awaitEvent(viewModel: HabitFormViewModel) {
+        val deadline = System.currentTimeMillis() + 5_000
+        while (recordedEvents(viewModel).isEmpty() && System.currentTimeMillis() < deadline) Thread.sleep(5)
+    }
+
+    private fun awaitReady(viewModel: HabitFormViewModel) {
+        awaitValue(viewModel.uiState) { it == HabitFormUIState.Ready }
+    }
+
     private fun viewModel(
         repository: FakeHabitsRepository = FakeHabitsRepository(),
         savedState: SavedStateHandle = SavedStateHandle(),
+        suggestions: HabitSuggestions = FakeHabitSuggestions(),
     ): HabitFormViewModel {
         val viewModel = HabitFormViewModel(
             savedStateHandle = savedState,
             habitsRepository = repository,
+            suggestions = suggestions,
             clock = fixedClock,
         )
         viewModels += viewModel
@@ -503,26 +790,97 @@ class HabitFormViewModelTest {
         predicate: (T) -> Boolean,
     ): T = runBlocking { withTimeout(5_000) { flow.first(predicate) } }
 
-    private class FakeHabitsRepository : HabitsRepository {
+    // The rows of the repository: the seeded habits, and every save. A save replaces the row with the same ID
+    private class FakeHabitsRepository(seed: List<Habit> = emptyList()) : HabitsRepository {
         val saved: MutableList<Habit> = Collections.synchronizedList(mutableListOf())
+        val rows: MutableList<Habit> = Collections.synchronizedList(seed.toMutableList())
 
         @Volatile
         var failWrites = false
 
+        @Volatile
+        var failReads = false
+
+        @Volatile
+        var hangReads = false
+
         override suspend fun saveHabit(habit: Habit) {
             if (failWrites) throw IllegalStateException("write failed")
             saved += habit
+            rows.removeAll { it.id == habit.id }
+            rows += habit
         }
 
         override suspend fun deleteHabit(habitId: String) = Unit
 
-        override fun getAllHabits(): Flow<List<Habit>> = flowOf(saved.toList())
+        override fun getAllHabits(): Flow<List<Habit>> = flowOf(rows.toList())
 
-        override fun getHabitById(habitId: String): Flow<Habit?> = flowOf(saved.lastOrNull { it.id == habitId })
+        override fun getHabitById(habitId: String): Flow<Habit?> =
+            flow {
+                if (failReads) throw IllegalStateException("read failed")
+                if (hangReads) awaitCancellation()
+                emit(rows.lastOrNull { it.id == habitId })
+            }
+    }
+
+    // The options of the suggestions: the triggers are the same for every name, the others are left empty
+    private class FakeHabitSuggestions(
+        private val options: Map<HabitQuestion, List<String>> = mapOf(
+            HabitQuestion.TRIGGER to listOf("Brush my teeth", "Have coffee", "Wake up"),
+        ),
+    ) : HabitSuggestions {
+        override fun optionsOf(
+            question: HabitQuestion,
+            name: String,
+        ): List<String> = options[question].orEmpty()
     }
 
     private companion object {
         val fixedClock: Clock = Clock.fixed(Instant.parse("2026-12-29T10:00:00Z"), ZoneOffset.UTC)
+        val fixedNow: ZonedDateTime = ZonedDateTime.now(fixedClock)
+        const val ROUTE_HABIT_ID = "habitId"
+        val WEEKDAYS: List<DayOfWeek> = listOf(
+            DayOfWeek.MONDAY,
+            DayOfWeek.TUESDAY,
+            DayOfWeek.WEDNESDAY,
+            DayOfWeek.THURSDAY,
+            DayOfWeek.FRIDAY,
+        )
+        val createdAt: ZonedDateTime = ZonedDateTime.of(2026, 12, 1, 8, 0, 0, 0, ZoneOffset.UTC)
+        val editedAt: ZonedDateTime = ZonedDateTime.of(2026, 12, 2, 9, 0, 0, 0, ZoneOffset.UTC)
+
+        // A saved habit that is not on the starting values: green, every day, with a trigger and two tasks
+        val walkTask = HabitTask(
+            id = "task-walk",
+            habitId = "habit-1",
+            name = "Walk",
+            time = LocalTime.of(7, 0),
+            createdAt = createdAt,
+            updatedAt = createdAt,
+        )
+        val readTask = HabitTask(
+            id = "task-read",
+            habitId = "habit-1",
+            name = "Read",
+            time = LocalTime.of(8, 0),
+            createdAt = createdAt.plusHours(1),
+            updatedAt = editedAt,
+        )
+        val savedHabit = Habit(
+            id = "habit-1",
+            name = "Health",
+            createdAt = createdAt,
+            updatedAt = editedAt,
+            color = HabitColor.GREEN,
+            daysOfWeek = DayOfWeek.entries.toList(),
+            time = LocalTime.of(7, 0),
+            dailyGoal = "20 min in the park",
+            preparationStep = null,
+            trigger = "Wake up",
+            twoMinuteVersion = null,
+            goals = emptyList(),
+            tasks = listOf(walkTask, readTask),
+        )
     }
     //endregion
 }

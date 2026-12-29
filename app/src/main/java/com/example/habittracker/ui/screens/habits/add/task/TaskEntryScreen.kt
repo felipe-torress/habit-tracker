@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.relocation.BringIntoViewRequester
@@ -131,6 +132,8 @@ fun TaskEntryScreen(
                 hasNavigationIcon = true,
                 navigationIcon = { onClick, _ -> BackButton(onClick = onClick) },
                 onNavigationIconClick = onCloseClick,
+                // The content starts under the arrow, as in the frame 4a, the same as the form
+                expandedHeight = 52.dp,
             )
         },
     ) { paddingValues ->
@@ -148,7 +151,7 @@ fun TaskEntryScreen(
             isEditFlow = isEditFlow,
             onConfirmTaskEntryClick = onConfirmTaskEntryClick,
             onDeleteTaskClick = onDeleteTaskClick,
-            modifier = Modifier.padding(paddingValues),
+            modifier = Modifier.padding(paddingValues).consumeWindowInsets(paddingValues),
         )
 
         GenericDialog(
@@ -181,56 +184,61 @@ private fun Content(
     val nameRequester = remember { BringIntoViewRequester() }
     val scope = rememberCoroutineScope()
 
+    // The content starts under the arrow, with 16 on the sides and at the bottom, as in the frame 4a
     Column(
-        verticalArrangement = Arrangement.spacedBy(24.dp),
         modifier = modifier
             .fillMaxSize()
             .imePadding()
-            .padding(16.dp),
+            .padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
     ) {
-        // Everything that can grow with the font or the text scrolls
+        // Everything that can grow with the font or the text scrolls. The groups are 28 apart, and the title, its
+        // line and the field are 21 apart, as in the frame 4a
         Column(
-            verticalArrangement = Arrangement.spacedBy(24.dp),
+            verticalArrangement = Arrangement.spacedBy(28.dp),
             modifier = Modifier
                 .weight(1f)
                 .verticalScroll(rememberScrollState()),
         ) {
-            Text(
-                text = stringResource(
-                    if (isEditFlow) {
-                        R.string.task_entry_screen_toolbar_title_edit
+            Column(verticalArrangement = Arrangement.spacedBy(21.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                    Text(
+                        text = stringResource(
+                            if (isEditFlow) {
+                                R.string.task_entry_screen_toolbar_title_edit
+                            } else {
+                                R.string.task_entry_screen_toolbar_title_add
+                            },
+                        ),
+                        style = HabitTrackerTypography.headline4,
+                        color = HabitTrackerTokens.onSurface,
+                    )
+
+                    Text(
+                        text = stringResource(R.string.task_form_same_days),
+                        style = HabitTrackerTypography.bodySmall,
+                        color = HabitTrackerTokens.onSurfaceVariant,
+                    )
+                }
+
+                HabitTrackerTextField(
+                    value = taskEntryData.name,
+                    onValueChange = updateTaskName,
+                    label = stringResource(id = R.string.habit_form_name_label),
+                    placeholder = stringResource(id = R.string.habit_form_name_placeholder),
+                    maxCharacters = TaskEntryUIData.MAX_NAME_LENGTH,
+                    errorMessage = if (isNameTooLong) {
+                        stringResource(R.string.habit_form_name_too_long, TaskEntryUIData.MAX_NAME_LENGTH)
                     } else {
-                        R.string.task_entry_screen_toolbar_title_add
+                        null
                     },
-                ),
-                style = HabitTrackerTypography.headline4,
-                color = HabitTrackerTokens.onSurface,
-            )
-
-            Text(
-                text = stringResource(R.string.task_form_same_days),
-                style = HabitTrackerTypography.bodySmall,
-                color = HabitTrackerTokens.onSurfaceVariant,
-            )
-
-            HabitTrackerTextField(
-                value = taskEntryData.name,
-                onValueChange = updateTaskName,
-                label = stringResource(id = R.string.habit_form_name_label),
-                placeholder = stringResource(id = R.string.habit_form_name_placeholder),
-                maxCharacters = TaskEntryUIData.MAX_NAME_LENGTH,
-                errorMessage = if (isNameTooLong) {
-                    stringResource(R.string.habit_form_name_too_long, TaskEntryUIData.MAX_NAME_LENGTH)
-                } else {
-                    null
-                },
-                testTagState = testTagState.type("TaskName"),
-                modifier = Modifier
-                    .bringIntoViewRequester(nameRequester)
-                    .onFocusChanged { focus ->
-                        if (focus.hasFocus) scope.launch { nameRequester.bringIntoView() }
-                    },
-            )
+                    testTagState = testTagState.type("TaskName"),
+                    modifier = Modifier
+                        .bringIntoViewRequester(nameRequester)
+                        .onFocusChanged { focus ->
+                            if (focus.hasFocus) scope.launch { nameRequester.bringIntoView() }
+                        },
+                )
+            }
 
             TimeSection(
                 time = taskEntryData.time,
@@ -257,18 +265,21 @@ private fun Content(
                 )
             }
 
-            ConfirmTaskButton(
-                isConfirmEnabled = isConfirmEnabled,
-                isEditFlow = isEditFlow,
-                onConfirmClick = onConfirmTaskEntryClick,
-                testTagState = testTagState.section("ConfirmAddTaskSection"),
-            )
-
-            if (isEditFlow) {
-                DeleteTaskButton(
-                    onClick = onDeleteTaskClick,
-                    testTagState = testTagState,
+            // The buttons are 12 apart, as in the frame 4c. The line above them is 16 away
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                ConfirmTaskButton(
+                    isConfirmEnabled = isConfirmEnabled,
+                    isEditFlow = isEditFlow,
+                    onConfirmClick = onConfirmTaskEntryClick,
+                    testTagState = testTagState.section("ConfirmAddTaskSection"),
                 )
+
+                if (isEditFlow) {
+                    DeleteTaskButton(
+                        onClick = onDeleteTaskClick,
+                        testTagState = testTagState,
+                    )
+                }
             }
         }
     }

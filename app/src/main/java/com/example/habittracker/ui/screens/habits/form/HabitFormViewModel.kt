@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.data.model.HabitColor
 import com.example.data.repositories.HabitsRepository
 import com.example.habittracker.ui.composables.input.limitText
+import com.example.habittracker.ui.screens.habits.form.suggestions.HabitSuggestions
 import com.example.habittracker.ui.screens.habits.model.TaskEntryUIData
 import com.example.habittracker.ui.utils.compose.UiEvents
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -16,6 +17,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -30,21 +32,39 @@ import java.util.UUID
 import java.util.concurrent.atomic.AtomicBoolean
 import javax.inject.Inject
 
-// The two steps of the form. The draft is kept in the SavedStateHandle at each change, so it survives the theme
-// changing and the system closing the app. Leaving, saving and the arrow each run once.
+// The two steps of the form, for a new habit or for a saved one. The draft is kept in the SavedStateHandle at each
+// change, so it survives the theme changing and the system closing the app. A saved habit is loaded once, when the
+// form has no draft yet. Leaving, saving and the arrow each run once.
 @HiltViewModel
 class HabitFormViewModel @Inject constructor(
     private val savedStateHandle: SavedStateHandle,
     private val habitsRepository: HabitsRepository,
+    private val suggestions: HabitSuggestions,
     private val clock: Clock,
 ) : ViewModel(), HabitFormTasks {
     //region --- Draft ---
+    // The habit being edited, from the route. Null for a new habit
+    private val habitId: String? = savedStateHandle.get<String>(ROUTE_HABIT_ID)
+
+    // The draft the form opens with. For an edit it is a placeholder until the saved habit is loaded
+    private val startDraft: HabitFormDraft = savedStateHandle.get<HabitFormDraft>(KEY_INITIAL)
+        ?: if (habitId != null) {
+            HabitFormDraft(habitId = habitId)
+        } else {
+            HabitFormDraft(habitId = UUID.randomUUID().toString()).also { savedStateHandle[KEY_INITIAL] = it }
+        }
+
     // The draft the form opened with. Leaving asks only when the draft differs from it
-    private val initialDraft: HabitFormDraft = savedStateHandle.get<HabitFormDraft>(KEY_INITIAL)
-        ?: HabitFormDraft(habitId = UUID.randomUUID().toString()).also { savedStateHandle[KEY_INITIAL] = it }
+    private val initialDraft: HabitFormDraft
+        get() = savedStateHandle.get<HabitFormDraft>(KEY_INITIAL) ?: startDraft
 
     // The draft that was saved before, when the screen is recreated; otherwise the initial one
-    val draft: StateFlow<HabitFormDraft> = savedStateHandle.getStateFlow(KEY_DRAFT, initialDraft)
+    val draft: StateFlow<HabitFormDraft> = savedStateHandle.getStateFlow(KEY_DRAFT, startDraft)
+
+    private val _uiState = MutableStateFlow(
+        if (habitId == null || savedStateHandle.contains(KEY_INITIAL)) HabitFormUIState.Ready else HabitFormUIState.Loading,
+    )
+    val uiState: StateFlow<HabitFormUIState> get() = _uiState.asStateFlow()
 
     private val _isSaveFailed = MutableStateFlow(false)
     private val _isSaving = MutableStateFlow(false)
@@ -82,7 +102,8 @@ class HabitFormViewModel @Inject constructor(
         data class NavigateToTaskEntryEdit(val taskId: String) : HabitFormEvent
     }
 
-    // The form leaves once, whatever asks for it: the arrow, the back of the phone, "Discard" or a save that ends
+    // The form leaves once, whatever asks for it: the arrow, the back of the phone, "Discard", a save that ends or
+    // a habit that could not be loaded
     private val hasLeft = AtomicBoolean(false)
 
     private fun navigateBack() {
@@ -196,20 +217,28 @@ class HabitFormViewModel @Inject constructor(
         name: String,
         time: LocalTime,
     ) {
-        val task = TaskDraft(id = UUID.randomUUID().toString(), name = name, time = time)
+        val now = ZonedDateTime.now(clock)
+        val task = TaskDraft(id = UUID.randomUUID().toString(), name = name, time = time, createdAt = now, updatedAt = now)
         updateDraft { it.copy(tasks = it.tasks + task) }
     }
 
+    // A task keeps its dates unless its name or its time changes
     override fun editTask(
         taskId: String,
         name: String,
         time: LocalTime,
     ) {
+        val now = ZonedDateTime.now(clock)
         updateDraft { draft ->
             draft.copy(
-                tasks = draft.tasks.map {
-                        task ->
-                    if (task.id == taskId) task.copy(name = name, time = time) else task
+                tasks = draft.tasks.map { task ->
+                    if (task.id != taskId) return@map task
+                    val isChanged = task.name.trim() != name.trim() || task.time != time
+                    task.copy(
+                        name = name,
+                        time = time,
+                        updatedAt = if (isChanged) now else task.updatedAt,
+                    )
                 },
             )
         }
@@ -243,10 +272,14 @@ class HabitFormViewModel @Inject constructor(
 
     fun onKeepEditingClick() = _isDiscardVisible.update { false }
 
+    // The saved habit could not be loaded, or no longer exists: its dialog only leaves the form
+    fun onLoadFailedConfirm() = navigateBack()
+
     // Two taps save one habit: the first one sets the flag, and the next ones do nothing while it runs. The habit has
-    // the ID of the draft, so a save repeated after the app was closed replaces the same row
+    // the ID of the draft, so a save repeated after the app was closed replaces the same row. Nothing is saved before
+    // the saved habit is loaded
     fun onSaveClick() {
-        if (_isSaving.value || hasLeft.get()) return
+        if (_uiState.value != HabitFormUIState.Ready || _isSaving.value || hasLeft.get()) return
         val saved = confirmOpenOwnField(draft.value)
         if (saved != draft.value) savedStateHandle[KEY_DRAFT] = saved
         if (!saved.canContinue()) return
@@ -270,7 +303,38 @@ class HabitFormViewModel @Inject constructor(
     }
     //endregion
 
+    //region --- Loading a saved habit, once ---
+    // The saved habit fills the draft and the initial draft, which are both kept in the SavedStateHandle. After that
+    // the form never loads again over what was typed: a new view model finds the draft and does not ask the repository
+    private fun loadHabit(habitId: String) {
+        viewModelScope.launch {
+            val habit = try {
+                withContext(Dispatchers.IO) { habitsRepository.getHabitById(habitId).first() }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Timber.e(e, "Habit could not be loaded")
+                null
+            }
+            if (habit == null) {
+                _uiState.update { HabitFormUIState.LoadFailed }
+                return@launch
+            }
+            val loaded = HabitFormDraft.fromHabit(habit) { question -> suggestions.optionsOf(question, habit.name) }
+            savedStateHandle[KEY_INITIAL] = loaded
+            savedStateHandle[KEY_DRAFT] = loaded
+            _uiState.update { HabitFormUIState.Ready }
+        }
+    }
+    //endregion
+
+    init {
+        if (_uiState.value == HabitFormUIState.Loading) habitId?.let(::loadHabit)
+    }
+
     private companion object {
+        // The name of the route's argument, which the navigation puts in the SavedStateHandle
+        const val ROUTE_HABIT_ID = "habitId"
         const val KEY_DRAFT = "draft"
         const val KEY_INITIAL = "initialDraft"
     }

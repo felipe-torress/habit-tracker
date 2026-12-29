@@ -91,6 +91,31 @@ appId: com.example.habittracker
 - assertVisible: "Walk"
 - assertVisible: "07:00"
 - takeScreenshot: 03-everything-is-saved-after-restart
+
+# C-3: the same habit is edited after the restart. Both steps show each value and each selection that was filled in
+- tapOn:
+    id: "HabitDetailsScreenEditButton"
+- assertVisible: "Edit habit"
+- assertVisible: "Health"
+- assertVisible: "Sleep better"
+- assertVisible:
+    text: "Purple"
+    selected: true
+- assertVisible: "Weekdays"
+- assertVisible: "18:00"
+- tapOn: "Continue"
+- assertVisible:
+    text: "Leave what you need in sight"
+    selected: true
+- assertVisible:
+    text: "Feed the cat"
+    selected: true
+- assertVisible:
+    text: "Do it for two minutes"
+    selected: true
+- assertVisible: "Walk"
+- pressKey: Back
+- pressKey: Back
 - pressKey: Back
 
 # C-24: a second habit, at 08:00 and with no tasks, is closed and opened with the same result

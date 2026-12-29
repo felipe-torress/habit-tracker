@@ -254,3 +254,36 @@ request. Doubts with a high impact are not here: they stop the work.
 - **Affects:** `withOwnAnswer`
 - **To undo:** keep the earlier selection in the draft
 - **Answer:** none yet
+
+## S-24 · A saved answer is the person's own only when it is not a suggestion of the saved name
+
+- **Status:** waiting
+- **When:** 2026-12-29T04:32:05-03:00
+- **Question:** a habit is edited and one of its saved answers is a suggestion of the name when the form opens, or it is not. Which options does the form show for it, and what happens when the person clears it?
+- **Why this answer:** the spec says that a saved answer that is not among the suggestions appears as an option, selected, and stays an option after it is cleared, as an answer of the person. A suggestion is not the person's own, so it is only selected, and it leaves the options when cleared (S-23). The check uses the suggestions of the name when the habit is loaded.
+- **Other option:** write every saved answer as the person's own. That is simpler, but a suggestion would then stay an option after a clear, which contradicts S-23, and "Write your own" would open with a suggestion's text.
+- **Affects:** `HabitFormDraft.fromHabit` and `HabitFormViewModel.loadHabit`, and the new `HabitSuggestions` interface with its Hilt binding (`HabitSuggestionsModule`), which reads the arrays of the suggestions
+- **To undo:** write every saved answer as `HabitAnswer(selected, written = selected)`, and delete `HabitSuggestions`
+- **Answer:** none yet
+
+## S-25 · While a saved habit loads, the loader shows, and a failed load shows the dialog of the details over it
+
+- **Status:** waiting
+- **When:** 2026-12-29T04:32:05-03:00
+- **Question:** the spec says "Loading: as today" and "Could not load a habit: as today". Should the form show its top bar while it loads and while the dialog is open?
+- **Why this answer:** the details show the same loader without a top bar, and the same dialog. The form does the same, so the two screens behave alike. Nothing can be typed or saved in that time.
+- **Other option:** show the top bar with its arrow during the load, so the person can leave without the back of the phone
+- **Affects:** `HabitFormRoute` (the `when` on `HabitFormUIState` and the `GenericDialog` of the load failure)
+- **To undo:** wrap the loader in `HabitFormScreen`'s `Scaffold`, with its top bar and arrow
+- **Answer:** none yet
+
+## S-26 · The title and its line on the task screen are 3 apart, and the buttons of the edit are 12 apart
+
+- **Status:** waiting
+- **When:** 2026-12-29T04:32:05-03:00
+- **Question:** the frames give the title box 62 high, with the line at y 42 under a 39-high title, and the two buttons of 4c at 764 and 832. The code uses 3 dp between the title and its line, and 12 dp between the buttons. Are these the gaps the frames mean?
+- **Why this answer:** they are the measures of the metadata of 4a and 4c, which agree. The text boxes may add a little space on a device, which was not measured.
+- **Other option:** use the line height of the text instead of a fixed gap
+- **Affects:** `TaskEntryScreen.kt`, the content of the task screen and the group of its buttons
+- **To undo:** set the gap of the title block and the buttons to the values the frame shows on a device
+- **Answer:** none yet

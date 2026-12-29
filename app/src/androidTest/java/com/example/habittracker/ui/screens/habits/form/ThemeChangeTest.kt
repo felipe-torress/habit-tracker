@@ -109,6 +109,47 @@ class ThemeChangeTest {
         assertEquals(time, timeShown())
     }
 
+    // C-26, in an edit: the habit is saved, opened from its card, and edited in the second step with a day changed and
+    // "Write your own" open with text. The theme changes, and nothing that was filled in is lost
+    @Test
+    fun theEditKeepsWhatWasFilledInWhenThePhoneThemeChanges() {
+        app.openNewHabit()
+        app.typeAndClose("NewHabitNameTextField", "Walk")
+        app.chooseTime("NewHabitTimeField")
+        app.clickWhenShown(appString(R.string.habit_form_continue))
+        app.clickWhenShown(appString(R.string.habit_easier_save))
+
+        app.waitFor(hasText("Walk"))
+        app.onNodeWithText("Walk").performClick()
+        app.waitFor(hasTestTag("HabitDetailsScreenEditButton"))
+        app.onNodeWithTag("HabitDetailsScreenEditButton").performClick()
+        app.waitFor(hasTestTag("NewHabitNameTextField"))
+        app.onNodeWithText(appString(R.string.habit_form_title_edit)).assertIsDisplayed()
+
+        app.onNodeWithTag("NewHabitDayOfWeekSATURDAY").performScrollTo().performClick()
+        app.clickWhenShown(appString(R.string.habit_form_continue))
+        app.onAllNodesWithTag("MakeItEasyWriteYourOwn")[1].performScrollTo().performClick()
+        app.waitFor(hasTestTag("MakeItEasyOwnAnswerTextField"))
+        app.typeIn("MakeItEasyOwnAnswerTextField", "Feed the cat")
+
+        shell("cmd uimode night yes")
+        val before = app.activity
+        app.waitUntil(10_000L) {
+            val activity = app.activity
+            val night = activity.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
+            activity !== before && night == Configuration.UI_MODE_NIGHT_YES
+        }
+        app.waitFor(hasTestTag("MakeItEasyOwnAnswerTextField"))
+        assertTrue("The edit is in dark", backgroundLuminance() < 0.5f)
+        app.onNodeWithTag("MakeItEasyOwnAnswerTextField").performScrollTo().assertTextContains("Feed the cat")
+
+        app.onNodeWithContentDescription(appString(R.string.a11y_back)).performClick()
+        app.waitFor(hasTestTag("NewHabitNameTextField"))
+        app.onNodeWithText(appString(R.string.habit_form_title_edit)).assertIsDisplayed()
+        app.onNodeWithTag("NewHabitNameTextField").assertTextContains("Walk")
+        app.onNodeWithTag("NewHabitDayOfWeekSATURDAY").performScrollTo().assertIsSelected()
+    }
+
     private fun timeShown(): String =
         app.onNodeWithTag("NewHabitTimeField")
             .fetchSemanticsNode()

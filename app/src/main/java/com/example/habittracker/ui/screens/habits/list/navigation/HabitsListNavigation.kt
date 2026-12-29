@@ -15,7 +15,7 @@ fun NavGraphBuilder.habitsListScreen(
     navOptions: NavOptions,
 ) = composable<HabitList> {
     HabitsListRoute(
-        navigateToAddHabit = { navController.navigateOnce(route = HabitForm, navOptions = navOptions) },
+        navigateToAddHabit = { navController.navigateOnce(route = HabitForm(), navOptions = navOptions) },
         navigateToHabitDetails = { habitId ->
             navController.navigateOnce(route = HabitDetails(habitId))
         },

@@ -90,7 +90,9 @@ fun NewHabitStep(
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(21.dp)) {
                 Text(
-                    text = stringResource(R.string.habit_form_title_new),
+                    text = stringResource(
+                        if (draft.isEdit) R.string.habit_form_title_edit else R.string.habit_form_title_new,
+                    ),
                     style = HabitTrackerTypography.headline4,
                     color = HabitTrackerTokens.onSurface,
                     modifier = Modifier.onSizeChanged { titleHeightPx = it.height },
@@ -103,6 +105,12 @@ fun NewHabitStep(
                         label = stringResource(R.string.habit_form_name_label),
                         placeholder = stringResource(R.string.habit_form_name_placeholder),
                         maxCharacters = HabitFormDraft.MAX_NAME_LENGTH,
+                        // A saved name that is longer is kept, and the message shows only once it is edited (7b)
+                        errorMessage = if (draft.isNameTooLong()) {
+                            stringResource(R.string.habit_form_name_too_long, HabitFormDraft.MAX_NAME_LENGTH)
+                        } else {
+                            null
+                        },
                         modifier = Modifier.keepInViewWhileFocused(),
                     )
                     HabitTrackerTextField(

@@ -37,6 +37,8 @@ class HabitDetailsViewModel @Inject constructor(
         data object NavigateBack : HabitDetailsEvent()
 
         data class NavigateToTaskEntry(val taskEntryFlow: TaskEntryFlow) : HabitDetailsEvent()
+
+        data class NavigateToHabitForm(val habitId: String) : HabitDetailsEvent()
     }
     //endregion
 
@@ -45,9 +47,6 @@ class HabitDetailsViewModel @Inject constructor(
 
     // A second tap that leaves the screen again would go back one screen too far
     private var isLeaving: Boolean = false
-
-    private val _temporaryHabitName = MutableStateFlow("")
-    val temporaryHabitName: StateFlow<String> get() = _temporaryHabitName.asStateFlow()
 
     private val habitRefreshTrigger = MutableSharedFlow<String>(replay = 1)
 
@@ -83,9 +82,11 @@ class HabitDetailsViewModel @Inject constructor(
         uiEvents.send(HabitDetailsEvent.NavigateToTaskEntry(taskEntryFlow = TaskEntryFlow.SavedTask.Edit(taskId)))
     }
 
-    fun onEditNameClick() {
-        _temporaryHabitName.update { habit.value?.name.orEmpty() }
-        showDialog(HabitDetailsDialogType.InputDialog.RenameHabit)
+    // The pencil opens the form of the habit, which edits it in the same two steps as a new one
+    fun onEditClick() {
+        habit.value?.let { habit ->
+            uiEvents.send(HabitDetailsEvent.NavigateToHabitForm(habitId = habit.id))
+        } ?: Timber.w("Not able to edit habit: habit is null")
     }
 
     fun refreshHabit(habitId: String) {
@@ -130,17 +131,6 @@ class HabitDetailsViewModel @Inject constructor(
         uiEvents.send(HabitDetailsEvent.NavigateBack)
     }
 
-    private fun renameHabit() {
-        viewModelScope.launch(Dispatchers.IO) {
-            val habitUIState = habitUIState.value
-            val habit = habit.value
-            if (habitUIState is HabitDetailsUIState.Success && habit != null) {
-                habitsRepository.saveHabit(habit.copy(name = _temporaryHabitName.value))
-            }
-        }
-        dismissDialog()
-    }
-
     //region --- Dialog ---
     private val _isDialogVisible = MutableStateFlow(false)
     private val _dialogType = MutableStateFlow<HabitDetailsDialogType>(HabitDetailsDialogType.BasicDialog.Generic)
@@ -179,22 +169,6 @@ class HabitDetailsViewModel @Inject constructor(
                 onPositiveAction = ::navigateBack,
                 onDismiss = ::navigateBack,
             )
-
-            HabitDetailsDialogType.InputDialog.RenameHabit -> DialogCallbacks.InputDialog(
-                onPositiveAction = ::renameHabit,
-                onNegativeAction = ::onDismissRenameHabitDialog,
-                onDismiss = ::onDismissRenameHabitDialog,
-                onTextValueChange = ::onRenameHabitTextValueChange,
-            )
         }
-
-    private fun onRenameHabitTextValueChange(newName: String) {
-        _temporaryHabitName.update { newName }
-    }
-
-    private fun onDismissRenameHabitDialog() {
-        _temporaryHabitName.update { "" }
-        dismissDialog()
-    }
     //endregion
 }

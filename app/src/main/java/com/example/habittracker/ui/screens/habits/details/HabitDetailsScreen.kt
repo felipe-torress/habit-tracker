@@ -44,7 +44,6 @@ import com.example.habittracker.R
 import com.example.habittracker.ui.composables.buttons.NegativeButton
 import com.example.habittracker.ui.composables.dialogs.DialogCallbacks
 import com.example.habittracker.ui.composables.dialogs.GenericDialog
-import com.example.habittracker.ui.composables.dialogs.InputDialog
 import com.example.habittracker.ui.composables.loading.Loader
 import com.example.habittracker.ui.composables.topbar.GradientTopBar
 import com.example.habittracker.ui.screens.habits.add.task.TaskEntryFlow
@@ -68,12 +67,12 @@ fun HabitDetailsRoute(
     habitId: String,
     navigateBack: () -> Unit,
     navigateToTaskEntry: (taskEntryFlow: TaskEntryFlow) -> Unit,
+    navigateToHabitForm: (habitId: String) -> Unit,
 ) {
     val habitUIState by viewModel.habitUIState.collectAsStateWithLifecycle()
     val isDialogVisible by viewModel.isDialogVisible.collectAsStateWithLifecycle()
     val dialogType by viewModel.dialogType.collectAsStateWithLifecycle()
     val dialogCallbacks by viewModel.dialogCallbacks.collectAsStateWithLifecycle()
-    val temporaryHabitName by viewModel.temporaryHabitName.collectAsStateWithLifecycle()
 
     // Refresh the habit data whenever the screen initializes
     LaunchedEffect(habitId) {
@@ -84,6 +83,7 @@ fun HabitDetailsRoute(
         when (event) {
             HabitDetailsViewModel.HabitDetailsEvent.NavigateBack -> navigateBack()
             is HabitDetailsViewModel.HabitDetailsEvent.NavigateToTaskEntry -> navigateToTaskEntry(event.taskEntryFlow)
+            is HabitDetailsViewModel.HabitDetailsEvent.NavigateToHabitForm -> navigateToHabitForm(event.habitId)
         }
     }
 
@@ -92,11 +92,10 @@ fun HabitDetailsRoute(
         isDialogVisible = isDialogVisible,
         dialogType = dialogType,
         dialogCallbacks = dialogCallbacks,
-        temporaryHabitName = temporaryHabitName,
         onCloseClick = viewModel::onCloseClick,
         onDeleteClick = viewModel::onDeleteClick,
         onEditTaskClick = viewModel::onEditTaskClick,
-        onEditNameClick = viewModel::onEditNameClick,
+        onEditClick = viewModel::onEditClick,
         onAddTask = viewModel::onAddTask,
     )
 }
@@ -107,12 +106,11 @@ fun HabitDetailsScreen(
     isDialogVisible: Boolean,
     dialogType: HabitDetailsDialogType,
     dialogCallbacks: DialogCallbacks,
-    temporaryHabitName: String,
     onCloseClick: () -> Unit,
     onDeleteClick: () -> Unit,
     onAddTask: () -> Unit,
     onEditTaskClick: (taskId: String) -> Unit,
-    onEditNameClick: () -> Unit,
+    onEditClick: () -> Unit,
 ) {
     val testTagState = TestTagState("HabitDetailsScreen")
 
@@ -131,7 +129,7 @@ fun HabitDetailsScreen(
                     testTagState = testTagState,
                     onDeleteClick = onDeleteClick,
                     onEditTaskClick = onEditTaskClick,
-                    onEditNameClick = onEditNameClick,
+                    onEditClick = onEditClick,
                     onAddTask = onAddTask,
                 )
             }
@@ -142,7 +140,6 @@ fun HabitDetailsScreen(
         isDialogVisible = isDialogVisible,
         dialogType = dialogType,
         dialogCallbacks = dialogCallbacks,
-        temporaryHabitName = temporaryHabitName,
     )
 }
 
@@ -151,7 +148,6 @@ private fun Dialogs(
     isDialogVisible: Boolean,
     dialogType: HabitDetailsDialogType,
     dialogCallbacks: DialogCallbacks,
-    temporaryHabitName: String,
 ) {
     val resources = getDialogResources(dialogType)
     when (dialogType) {
@@ -163,14 +159,6 @@ private fun Dialogs(
             )
         }
 
-        is HabitDetailsDialogType.InputDialog.RenameHabit -> {
-            InputDialog(
-                isVisible = isDialogVisible,
-                textFieldValue = temporaryHabitName,
-                resources = resources,
-                callbacks = dialogCallbacks,
-            )
-        }
     }
 }
 
@@ -181,7 +169,7 @@ fun SuccessContent(
     onDeleteClick: () -> Unit,
     onEditTaskClick: (taskId: String) -> Unit,
     onAddTask: () -> Unit,
-    onEditNameClick: () -> Unit,
+    onEditClick: () -> Unit,
     testTagState: TestTagState,
     modifier: Modifier = Modifier
 ) {
@@ -255,7 +243,7 @@ fun SuccessContent(
             hasNavigationIcon = true,
             onNavigationIconClick = onCloseClick,
             hasActionButton = true,
-            onActionButtonClick = onEditNameClick,
+            onActionButtonClick = onEditClick,
             actionButton = { onClick ->
                 IconButton(
                     onClick = onClick,
@@ -263,7 +251,7 @@ fun SuccessContent(
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.ic_pencil_24dp),
-                        contentDescription = stringResource(R.string.a11y_edit_item, habit.name),
+                        contentDescription = stringResource(R.string.habit_form_title_edit),
                         tint = barContentColor,
                         modifier = Modifier.size(24.dp),
                     )
@@ -354,11 +342,10 @@ private fun HabitDetailsScreenPreview(@PreviewParameter(HabitDetailsScreenPrevie
         isDialogVisible = false,
         dialogType = HabitDetailsDialogType.BasicDialog.DeleteHabit,
         dialogCallbacks = DialogCallbacks.BasicDialog(),
-        temporaryHabitName = Mocks.habitUIData_1.name,
         onCloseClick = {},
         onDeleteClick = {},
         onEditTaskClick = {},
-        onEditNameClick = {},
+        onEditClick = {},
         onAddTask = {},
     )
 }

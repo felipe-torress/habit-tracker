@@ -1,0 +1,124 @@
+# C-12: "Walk", saved for every day at 07:00 with a trigger and a task, is edited to weekdays only. It is still one habit,
+# with the same trigger and the same task, and the details show it.
+# C-22: the name changes to "Wellness", and both the task and the trigger are still there.
+# C-9: in an edit, "Discard" leaves the details and changes nothing.
+# C-10: in an edit, what was typed in the second step is there after the app is closed and opened again.
+# The sample habit uses the starting values of the form only where the spec says so: the trigger and the task are not.
+appId: com.example.habittracker
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "HabitTrackerBottomBar"
+    timeout: 10000
+
+- tapOn: "Add habit"
+- tapOn:
+    id: "NewHabitNameTextField"
+- inputText: "Walk"
+- pressKey: Enter
+- tapOn: "Choose a time"
+- tapOn: "Type the time"
+- inputText: "0700"
+- tapOn: "OK"
+- tapOn: "Continue"
+- tapOn: "Have coffee"
+- scrollUntilVisible:
+    element:
+      text: "Add task"
+    direction: DOWN
+- tapOn: "Add task"
+- tapOn:
+    id: "TaskEntryScreenTaskNameTextField"
+- inputText: "Stretch"
+- pressKey: Enter
+- tapOn:
+    id: "TaskEntryScreenTimeField"
+- tapOn: "Type the time"
+- inputText: "0650"
+- tapOn: "OK"
+- tapOn:
+    id: "TaskEntryScreenConfirmTaskEntryButton"
+- tapOn: "Save habit"
+
+# C-12: only the days change, and the habit is saved once
+- tapOn: "Walk"
+- tapOn:
+    id: "HabitDetailsScreenEditButton"
+- assertVisible: "Edit habit"
+- tapOn: "Saturday"
+- tapOn: "Sunday"
+- assertVisible: "Weekdays"
+- tapOn: "Continue"
+- tapOn: "Save habit"
+- assertVisible: "Weekdays · 07:00 · 1 task"
+- assertVisible: "Have coffee"
+- assertVisible: "Stretch"
+- assertVisible: "06:50"
+- takeScreenshot: 03-edit-habit-days
+- pressKey: Back
+- assertVisible: "Weekdays · 07:00 · 1 task"
+- assertNotVisible: "Every day · 07:00"
+
+# C-22: the name changes, and the task and the trigger are kept
+- tapOn: "Walk"
+- tapOn:
+    id: "HabitDetailsScreenEditButton"
+- tapOn:
+    id: "NewHabitNameTextField"
+- eraseText: 10
+- inputText: "Wellness"
+- pressKey: Enter
+- tapOn: "Continue"
+- tapOn: "Save habit"
+- assertVisible: "Wellness"
+- assertVisible: "Stretch"
+- assertVisible: "Have coffee"
+- assertNotVisible: "Walk"
+
+# C-9: a change in an edit asks first, and "Discard" leaves the details with the habit as it was
+- tapOn:
+    id: "HabitDetailsScreenEditButton"
+- tapOn:
+    id: "NewHabitNameTextField"
+- inputText: "X"
+- pressKey: Enter
+- pressKey: Back
+- assertVisible: "Discard changes?"
+- tapOn: "Discard"
+- assertVisible: "Wellness"
+- assertNotVisible: "WellnessX"
+
+# C-10: an edit in the second step survives the app being closed. The name changed on the first step and the own answer
+# typed on the second one are both there when the app is opened again
+- tapOn:
+    id: "HabitDetailsScreenEditButton"
+- tapOn:
+    id: "NewHabitNameTextField"
+- eraseText: 10
+- inputText: "Wellbeing"
+- pressKey: Enter
+- tapOn: "Continue"
+- tapOn:
+    text: "Write your own"
+    index: 1
+- inputText: "Feed the cat"
+- pressKey: Enter
+- killApp
+- launchApp:
+    clearState: false
+    stopApp: false
+- assertVisible: "Feed the cat"
+- scrollUntilVisible:
+    element:
+      text: "Stretch"
+    direction: DOWN
+- assertVisible: "Stretch"
+- takeScreenshot: 03-edit-habit-closed-by-the-system
+- pressKey: Back
+- assertVisible: "Wellbeing"
+- pressKey: Back
+- assertVisible: "Discard changes?"
+- tapOn: "Discard"
+- assertVisible: "Wellness"
