@@ -1,0 +1,20 @@
+{
+  "spec": "03-create-habit",
+  "branch": "feature/03-create-habit",
+  "target_branch": "develop",
+  "pull_request": null,
+  "updated_at": "2026-12-28T22:37:17-03:00",
+  "design_required": true,
+  "phase": "refine",
+  "status": "waiting_approval",
+  "approvals": {
+    "spec": null,
+    "design": null,
+    "plan": null,
+    "pull_request": null
+  },
+  "tasks": {},
+  "last_check": null,
+  "blocker": null,
+  "next_step": "The requester approves the spec. Then the missing screens are designed"
+}

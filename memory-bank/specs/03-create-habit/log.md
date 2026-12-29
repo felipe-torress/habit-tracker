@@ -1,0 +1,44 @@
+# Log · 03 Create a habit
+
+Newest entry at the end. Entries are never rewritten: a correction is a new
+entry that names the old one.
+
+## L-01 · Order of the specs changed
+
+- **When:** 2026-12-28T22:37:17-03:00
+- **Type:** finding
+- **What happened:** the drafts in Figma put Themes and Profile (01) and Habit data (02) before
+  this one. The requester chose to build Profile last and to start here. This spec takes from 02
+  the new fields of a habit and the fixes for saving it.
+- **Evidence:** in the chat. The "Start here" draft in Figma still shows the old order
+
+## L-02 · Saving a habit replaces its row
+
+- **When:** 2026-12-28T22:37:17-03:00
+- **Type:** finding
+- **What happened:** saving uses `REPLACE`, which deletes the row and everything linked to it,
+  and writes outside a transaction. Editing (C-12) must not do that. A task added to a saved
+  habit also gets the habit's ID as its own, so the conversion (C-13) will find tasks whose ID
+  equals the ID of their habit. Read in the code, not reproduced.
+- **Evidence:** `HabitDao.insertHabit`, `LocalHabitsRepository.upsertHabit`,
+  `LocalHabitTasksRepository.createHabitTask`. A fix with tests exists, not committed, in the
+  worktree of the branch `claude/upbeat-jemison-5ccf6d`. Its tests were not run here
+
+## L-03 · The conversion needs the first migration
+
+- **When:** 2026-12-28T22:37:17-03:00
+- **Type:** finding
+- **What happened:** the database is at version 1, with no migration and without exporting its
+  structure. The export has to be turned on for version 1 before anything changes, or the
+  migration cannot be tested. `goals` and `goals_habit_tasks` are linked to habits and tasks,
+  and no screen uses them. Subtasks may come in the future (heard on a voice
+  call, to be confirmed by the requester), so the plan decides what happens to the table of tasks.
+- **Evidence:** `HabitTrackerDatabase.kt`
+
+## L-04 · What a person types reaches the log
+
+- **When:** 2026-12-28T22:37:17-03:00
+- **Type:** finding
+- **What happened:** the draft in Figma says the current form writes the typed name to the log.
+  The new form must not. Confirmed by reading the code.
+- **Evidence:** `TaskEntryUIData.kt`, and draft 3 in Figma, "Build notes"
