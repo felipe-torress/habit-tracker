@@ -3,12 +3,12 @@
   "branch": "feature/03-create-habit",
   "target_branch": "develop",
   "pull_request": null,
-  "updated_at": "2026-12-28T23:23:06-03:00",
+  "updated_at": "2026-12-28T23:24:29-03:00",
   "design_required": true,
-  "phase": "refine",
-  "status": "waiting_approval",
+  "phase": "design",
+  "status": "in_progress",
   "approvals": {
-    "spec": null,
+    "spec": "2026-12-28T23:24:29-03:00",
     "design": null,
     "plan": null,
     "pull_request": null
@@ -16,5 +16,5 @@
   "tasks": {},
   "last_check": null,
   "blocker": null,
-  "next_step": "The requester approves the spec. Then the missing screens are designed"
+  "next_step": "figma-designer creates the screens marked \"To be designed\" in spec.md, in light and dark, and writes the texts in both languages. Then the requester approves them"
 }

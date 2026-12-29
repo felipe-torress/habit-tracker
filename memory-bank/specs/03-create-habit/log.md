@@ -130,3 +130,11 @@ entry that names the old one.
   the only string file is in Portuguese and sits in the default folder, so it moves to
   `values-pt` first. It has 53 texts. The days of the week are always written in Portuguese.
 - **Evidence:** in the chat, `res/values/strings.xml`, `DateUtils.kt`
+
+## L-14 · Spec approved
+
+- **When:** 2026-12-28T23:24:29-03:00
+- **Type:** approval
+- **What happened:** the requester approved the spec, with 30 criteria. It includes optional
+  tasks, the new font, the dark theme and both languages.
+- **Evidence:** in the chat, for the version of the commit `43b1758`
