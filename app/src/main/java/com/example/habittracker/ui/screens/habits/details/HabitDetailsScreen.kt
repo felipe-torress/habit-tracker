@@ -57,6 +57,8 @@ import com.example.habittracker.ui.theme.HabitTrackerTokens
 import com.example.habittracker.ui.utils.compose.ObserveEvents
 import com.example.habittracker.ui.utils.previews.Mocks
 import com.example.habittracker.ui.utils.testTags.TestTagState
+import com.example.habittracker.ui.theme.HabitTrackerTheme
+import androidx.compose.foundation.background
 
 // The bar of the screen, which the header of the details goes under
 private val TOP_BAR_HEIGHT = 64.dp
@@ -348,5 +350,42 @@ private fun HabitDetailsScreenPreview(@PreviewParameter(HabitDetailsScreenPrevie
         onEditClick = {},
         onAddTask = {},
     )
+}
+@Preview
+@Composable
+private fun SuccessContentPreview() {
+    HabitTrackerTheme {
+        SuccessContent(
+            habit = Mocks.habitUIData_withAnswers,
+            onCloseClick = {},
+            onDeleteClick = {},
+            onEditTaskClick = {},
+            onAddTask = {},
+            onEditClick = {},
+            testTagState = TestTagState("SuccessContentPreview"),
+        )
+    }
+}
+
+@Preview
+@Composable
+private fun DialogsPreview() {
+    HabitTrackerTheme {
+        Dialogs(
+            isDialogVisible = true,
+            dialogType = HabitDetailsDialogType.BasicDialog.DeleteHabit,
+            dialogCallbacks = DialogCallbacks.BasicDialog(),
+        )
+    }
+}
+
+@Preview
+@Composable
+private fun DeleteButtonPreview() {
+    HabitTrackerTheme {
+        Box(modifier = Modifier.background(HabitTrackerTokens.surface)) {
+            DeleteButton(onClick = {}, testTagState = TestTagState("DeleteButtonPreview"))
+        }
+    }
 }
 //endregion

@@ -60,6 +60,13 @@ object Mocks {
     val habitUIData_green = habitUIData_1.copy(
         color = ColorUI.GREEN,
     )
+
+    // A habit with its three answers filled in, for the details and the cards
+    val habitUIData_withAnswers = habitUIData_purple.copy(
+        preparationStep = "Shoes and clothes by the door",
+        trigger = "Brush my teeth",
+        twoMinuteVersion = "Walk to the corner",
+    )
     //endregion
 
     //region --- TaskEntryUIData ---

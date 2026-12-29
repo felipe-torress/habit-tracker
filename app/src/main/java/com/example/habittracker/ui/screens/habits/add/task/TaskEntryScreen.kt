@@ -48,6 +48,9 @@ import com.example.habittracker.ui.utils.previews.Mocks
 import com.example.habittracker.ui.utils.testTags.TestTagState
 import kotlinx.coroutines.launch
 import java.time.LocalTime
+import com.example.habittracker.ui.theme.HabitTrackerTheme
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.background
 
 @Composable
 fun TaskEntryRoute(
@@ -328,5 +331,29 @@ private fun AddTaskScreenPreview(@PreviewParameter(AddTaskScreenPreviewParameter
         onConfirmTaskEntryClick = {},
         onDeleteTaskClick = {},
     )
+}
+@Preview
+@Composable
+private fun TaskEntryContentPreview() {
+    HabitTrackerTheme {
+        val taskEntryData = Mocks.taskEntryUIData_1
+        Box(modifier = Modifier.fillMaxSize().background(HabitTrackerTokens.surface)) {
+            Content(
+                taskEntryData = taskEntryData,
+                updateTaskName = {},
+                isNameTooLong = false,
+                testTagState = TestTagState("TaskEntryContentPreview"),
+                onTimeClick = {},
+                isTimePickerVisible = false,
+                onTimePickerConfirm = {},
+                onTimePickerDismiss = {},
+                isConfirmEnabled = taskEntryData.isValidToSave(),
+                isMissingVisible = false,
+                isEditFlow = true,
+                onConfirmTaskEntryClick = {},
+                onDeleteTaskClick = {},
+            )
+        }
+    }
 }
 //endregion

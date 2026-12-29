@@ -1,15 +1,22 @@
 package com.example.habittracker.ui.screens.habits.details.sections
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.habittracker.R
 import com.example.habittracker.ui.composables.rows.StepRow
 import com.example.habittracker.ui.composables.rows.StepRowGroup
 import com.example.habittracker.ui.screens.habits.details.composables.DetailsSection
 import com.example.habittracker.ui.screens.habits.model.HabitUIData
+import com.example.habittracker.ui.theme.HabitTrackerTheme
+import com.example.habittracker.ui.theme.HabitTrackerTokens
+import com.example.habittracker.ui.utils.previews.Mocks
 import com.example.habittracker.ui.utils.testTags.TestTagState
 
 /**
@@ -58,3 +65,18 @@ fun AnswersSection(
         }
     }
 }
+
+//region --- Preview ---
+@Preview
+@Composable
+private fun AnswersSectionPreview() {
+    HabitTrackerTheme {
+        Column(modifier = Modifier.fillMaxWidth().background(HabitTrackerTokens.surface)) {
+            AnswersSection(
+                habit = Mocks.habitUIData_withAnswers,
+                testTagState = TestTagState("AnswersSectionPreview"),
+            )
+        }
+    }
+}
+//endregion

@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.sizeIn
@@ -35,6 +36,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.habittracker.ui.screens.habits.model.ColorUI
 import com.example.habittracker.ui.screens.habits.model.tokens
+import com.example.habittracker.ui.theme.HabitTrackerTheme
 import com.example.habittracker.ui.theme.HabitTrackerTokens
 import com.example.habittracker.ui.theme.HabitTrackerTypography
 import com.example.habittracker.ui.utils.compose.rememberInteractionsSource
@@ -154,5 +156,31 @@ private fun DayOfWeekPickerPreview(
         color = ColorUI.BLUE,
         testTagState = TestTagState("Preview"),
     )
+}
+
+@Preview
+@Composable
+private fun DayOfWeekItemPreview() {
+    HabitTrackerTheme {
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier
+                .background(HabitTrackerTokens.surface)
+                .padding(16.dp),
+        ) {
+            DayOfWeekItem(
+                dayOfWeek = DayOfWeek.MONDAY,
+                isSelected = true,
+                onClick = {},
+                color = ColorUI.PURPLE,
+            )
+            DayOfWeekItem(
+                dayOfWeek = DayOfWeek.TUESDAY,
+                isSelected = false,
+                onClick = {},
+                color = ColorUI.PURPLE,
+            )
+        }
+    }
 }
 //endregion

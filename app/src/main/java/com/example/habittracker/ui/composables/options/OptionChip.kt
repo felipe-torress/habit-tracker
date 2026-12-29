@@ -9,6 +9,7 @@ import androidx.compose.foundation.indication
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
@@ -23,6 +24,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -41,6 +43,7 @@ import com.example.habittracker.ui.theme.HabitTrackerTheme
 import com.example.habittracker.ui.theme.HabitTrackerTokens
 import com.example.habittracker.ui.theme.HabitTrackerTypography
 import com.example.habittracker.ui.utils.compose.rememberInteractionsSource
+import com.example.habittracker.ui.utils.previews.Mocks
 import com.example.habittracker.ui.utils.testTags.TestTagState
 
 /** The answers of a question, one next to the other, and in as many rows as they need. */
@@ -175,6 +178,38 @@ private fun OptionGroupPreview() {
             OptionChip("Have coffee", isSelected = true, onClick = {}, color = ColorUI.BLUE, testTagState = testTagState)
             OptionChip("Wake up", isSelected = false, onClick = {}, color = ColorUI.BLUE, testTagState = testTagState)
             WriteYourOwnChip(onClick = {}, testTagState = testTagState)
+        }
+    }
+}
+
+@Preview
+@Composable
+private fun ChipContentPreview() {
+    HabitTrackerTheme {
+        val tokens = ColorUI.BLUE.tokens
+        val interactionSource = remember { MutableInteractionSource() }
+        Column(
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier
+                .background(HabitTrackerTokens.surface)
+                .padding(16.dp),
+        ) {
+            ChipContent(
+                text = Mocks.habitUIData_withAnswers.trigger.orEmpty(),
+                iconResId = R.drawable.ic_check_18dp,
+                container = tokens.container,
+                border = Color.Transparent,
+                content = tokens.onContainer,
+                interactionSource = interactionSource,
+            )
+            ChipContent(
+                text = Mocks.habitUIData_withAnswers.preparationStep.orEmpty(),
+                iconResId = null,
+                container = Color.Transparent,
+                border = HabitTrackerTokens.outlineVariant,
+                content = HabitTrackerTokens.onSurfaceVariant,
+                interactionSource = interactionSource,
+            )
         }
     }
 }

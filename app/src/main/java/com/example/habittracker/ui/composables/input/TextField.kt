@@ -33,11 +33,13 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.habittracker.R
+import com.example.habittracker.ui.theme.HabitTrackerTheme
 import com.example.habittracker.ui.theme.HabitTrackerTokens
 import com.example.habittracker.ui.theme.HabitTrackerTypography
 import com.example.habittracker.ui.utils.compose.rememberInteractionsSource
@@ -240,5 +242,32 @@ private fun HabitTrackerTextFieldPreview(
         onValueChange = {},
         testTagState = TestTagState("HabitTrackerTextFieldPreview"),
     )
+}
+
+@Preview
+@Composable
+private fun HabitTrackerTextFieldPartsPreview() {
+    HabitTrackerTheme {
+        val testTagState = TestTagState("HabitTrackerTextFieldPartsPreview")
+        Column(
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier
+                .background(HabitTrackerTokens.surface)
+                .padding(16.dp),
+        ) {
+            Label(
+                label = stringResource(R.string.habit_form_name_label),
+                iconResId = R.drawable.ic_habits_16dp,
+                color = HabitTrackerTokens.onSurfaceVariant,
+                testTagState = testTagState,
+            )
+            Placeholder(
+                placeholder = stringResource(R.string.habit_form_name_placeholder),
+                testTagState = testTagState,
+            )
+            Counter(count = 12, max = 40, color = HabitTrackerTokens.onSurfaceVariant)
+            Counter(count = 40, max = 40, color = HabitTrackerTokens.error)
+        }
+    }
 }
 //endregion

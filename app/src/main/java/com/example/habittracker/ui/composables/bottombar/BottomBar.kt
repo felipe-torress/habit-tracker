@@ -3,6 +3,7 @@ package com.example.habittracker.ui.composables.bottombar
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
@@ -20,8 +21,10 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
 import androidx.navigation.NavDestination
+import com.example.habittracker.R
 import com.example.habittracker.navigation.TopLevelDestination
 import com.example.habittracker.ui.isTopLevelDestinationInHierarchy
+import com.example.habittracker.ui.theme.HabitTrackerTheme
 import com.example.habittracker.ui.theme.HabitTrackerTokens
 import com.example.habittracker.ui.theme.HabitTrackerTypography
 
@@ -193,5 +196,38 @@ fun HabitTrackerNavigationProfileTabSelectedPreview() {
 //            )
 //        }
 //    }
+}
+
+@Preview
+@Composable
+private fun HabitTrackerBottomBarPreview() {
+    HabitTrackerTheme {
+        HabitTrackerBottomBar(
+            destinations = TopLevelDestination.entries,
+            onNavigateToDestination = {},
+            currentDestination = null,
+        )
+    }
+}
+
+@Preview
+@Composable
+private fun HabitTrackerNavigationBarPreview() {
+    HabitTrackerTheme {
+        HabitTrackerNavigationBar {
+            HabitTrackerNavigationBarItem(
+                selected = true,
+                onClick = {},
+                icon = { Icon(painter = painterResource(R.drawable.ic_habits_24dp), contentDescription = null) },
+                label = { Text(text = stringResource(R.string.habits_tab_title)) },
+            )
+            HabitTrackerNavigationBarItem(
+                selected = false,
+                onClick = {},
+                icon = { Icon(painter = painterResource(R.drawable.ic_home_24dp), contentDescription = null) },
+                label = { Text(text = stringResource(R.string.home_tab_title)) },
+            )
+        }
+    }
 }
 //endregion

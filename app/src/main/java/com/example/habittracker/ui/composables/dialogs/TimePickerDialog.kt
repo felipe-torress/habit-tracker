@@ -7,6 +7,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -46,6 +47,7 @@ import androidx.compose.ui.window.DialogProperties
 import com.example.habittracker.R
 import com.example.habittracker.ui.composables.datetime.DialTimePicker
 import com.example.habittracker.ui.composables.datetime.InputTimePicker
+import com.example.habittracker.ui.theme.HabitTrackerTheme
 import com.example.habittracker.ui.theme.HabitTrackerTokens
 import com.example.habittracker.ui.theme.HabitTrackerTypography
 import com.example.habittracker.ui.utils.datetime.getLocalTime
@@ -256,5 +258,35 @@ private fun TimePickerDialogPreview() {
         onCancel = {},
         onConfirm = {},
     )
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Preview
+@Composable
+private fun TimePickerDialogPartsPreview() {
+    HabitTrackerTheme {
+        val state = rememberTimePickerState(is24Hour = true, initialHour = 9, initialMinute = 30)
+        val localTime = remember { mutableStateOf(LocalTime.of(9, 30)) }
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier
+                .background(HabitTrackerTokens.surfaceContainerLow)
+                .padding(24.dp),
+        ) {
+            Header()
+            Content(state = state, mode = TimePickerMode.Dial)
+            Footer(
+                mode = TimePickerMode.Dial,
+                onSwitchMode = {},
+                onCancel = {},
+                onConfirm = {},
+                localTime = localTime,
+            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                ToggleModeIcon(mode = TimePickerMode.Input, onClick = {})
+                Buttons(onCancel = {}, onConfirm = {}, localTime = LocalTime.of(9, 30))
+            }
+        }
+    }
 }
 //endregion

@@ -974,3 +974,58 @@ entry that names the old one.
   - The Maestro flows `03-edit-habit.yaml` and `03-everything-is-saved.yaml`: changed, not run. The Maestro check of the selected state uses `selected: true`, not run yet
 - **Assumptions:** none new
 - **Could have been caught by:** reading each test and flow against the screen it drives before the commit, and running the emulator tests in T-11
+
+## L-70 · T-12 done: each composable of this spec that draws something has a preview
+
+- **When:** 2026-12-29T04:43:30-03:00
+- **Type:** task done
+- **What happened:** the composables that this spec created or changed, that draw something and had no preview of
+  their own, now each have one, as L-61 asks. Only previews, their imports and one sample habit in `Mocks`
+  (`habitUIData_withAnswers`) changed. No existing line was removed. The previews are private, at the end of each
+  file inside `//region --- Preview ---`, inside `HabitTrackerTheme`, with data from `Mocks` or from string
+  resources. No dark previews were added. The previews were not rendered: nobody has looked at them yet.
+  - `BottomBar.kt`: `HabitTrackerBottomBar` is `HabitTrackerBottomBarPreview`; `HabitTrackerNavigationBar` is
+    `HabitTrackerNavigationBarPreview`
+  - `HabitCard.kt`: `Header` and `Detail` are both in `HabitCardPartsPreview`
+  - `DayOfWeekPicker.kt`: `DayOfWeekItem` is `DayOfWeekItemPreview`
+  - `GenericDialog.kt`: `Title`, `Description`, `Buttons` and `DialogButton` are in `GenericDialogPartsPreview`
+  - `TimePickerDialog.kt`: `Content`, `Header`, `Footer`, `ToggleModeIcon` and `Buttons` are in
+    `TimePickerDialogPartsPreview`
+  - `TextField.kt`: `Counter`, `Placeholder` and `Label` are in `HabitTrackerTextFieldPartsPreview`
+  - `OptionChip.kt`: `ChipContent` is `ChipContentPreview`
+  - `TopBar.kt`: `Title`, `CollapseIcon`, `BackButton` and `AddButton` are in `TopBarPartsPreview`
+  - `TaskEntryScreen.kt`: `Content` is `TaskEntryContentPreview`
+  - `ConfirmTaskButton.kt`: `ConfirmTaskButton` is `ConfirmTaskButtonPreview`
+  - `HabitDetailsScreen.kt`: `SuccessContent` is `SuccessContentPreview`, `Dialogs` is `DialogsPreview`,
+    `DeleteButton` is `DeleteButtonPreview`
+  - `details/composables/HabitDetailsSection.kt`: `DetailsSection` is `DetailsSectionPreview`
+  - `details/composables/Header.kt`: `Header` is `HeaderPreview`
+  - `details/sections/AnswersSection.kt`: `AnswersSection` is `AnswersSectionPreview`
+  - `details/sections/TasksSection.kt`: `TasksSection` is `TasksSectionPreview`, with tasks and with none
+  - `HabitsListScreen.kt`: `AddHabitButton` is `AddHabitButtonPreview`, `HabitsList` is `HabitsListItemsPreview`,
+    `NoHabitsPlaceholder` is `NoHabitsPlaceholderPreview`, `Content` is `HabitsListContentPreview`
+  - Left out, with the reason: the routes (`TaskEntryRoute`, `HabitDetailsRoute`, `HabitFormRoute`,
+    `HabitsListRoute`), they need a view model. `HabitTrackerApp` and `HabitTrackerTheme`, as the task says.
+    `DialogWindowStyle` and `StatusBarIcons`, as the task says, because they draw nothing. `rememberAppState` is a
+    state holder. `tabLabelStyle` and `timePickerColors` return values. `suggestionWords`, `genericDialog`,
+    `genericTryAgainDialog`, `deleteDialog`, `discardDialog`, `deleteTaskDialog`, `getDialogResources`,
+    `loadHabitFailedDialog`, `deleteHabitDialog` and `loadFailedDialogResources` return resources or data.
+  - Found by the script, not changed: `OptionGroup` (its `OptionGroupPreview` calls it) and `StepRowGroup` (its
+    `StepRowPreview` calls it). The script did not see calls with a trailing lambda.
+  - `DeleteTaskButton` is not in the diff against `develop`, so this spec did not create or change it and it is left out.
+- **Evidence:**
+  - `sh gradlew ktlintFormat`: BUILD SUCCESSFUL. The first `ktlintCheck` run failed on one missing import in
+    `TextField.kt`; it was fixed and the full check then passed
+  - `sh gradlew ktlintCheck testDebugUnitTest assembleDebug assembleDebugAndroidTest`: BUILD SUCCESSFUL. Unit tests of
+    `app`: 115 run, 0 failures, 0 errors, 0 skipped. `data`: 1 test, from the earlier run, up to date
+  - `git diff`: 17 files and 516 added lines, no removed line (`git diff -U0 | grep '^-'` is empty)
+- **Not run:** the previews in the preview panel or on the emulator; the emulator tests, which are T-11
+- **Assumptions:** none new
+- **Doubts:**
+  - The two older previews of `BottomBar.kt` (`HabitTrackerNavigationHomeTabSelectedPreview` and
+    `HabitTrackerNavigationProfileTabSelectedPreview`) have only commented code and draw nothing. They were not changed.
+  - Some preview data that existed before is in Portuguese in Kotlin: `GenericDialogPreviewData`,
+    `HabitTrackerTextFieldPreviewData` and `MockConstants`. They were not changed. The new texts are English sample
+    data or string resources.
+  - A dialog is a separate window, so `DialogsPreview` and the dialog part of `GenericDialogPartsPreview` may not show
+    in the preview panel. Not checked.

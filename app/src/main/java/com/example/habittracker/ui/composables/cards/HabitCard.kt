@@ -3,6 +3,7 @@ package com.example.habittracker.ui.composables.cards
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -29,12 +30,14 @@ import com.example.habittracker.R
 import com.example.habittracker.ui.screens.habits.model.ColorUI
 import com.example.habittracker.ui.screens.habits.model.tokens
 import com.example.habittracker.ui.theme.HabitColorTokens
+import com.example.habittracker.ui.theme.HabitTrackerTheme
 import com.example.habittracker.ui.theme.HabitTrackerTokens
 import com.example.habittracker.ui.theme.HabitTrackerTypography
 import com.example.habittracker.ui.utils.compose.rememberInteractionsSource
 import com.example.habittracker.ui.utils.datetime.daysLabelText
 import com.example.habittracker.ui.utils.datetime.toLocalizedTime
 import com.example.habittracker.ui.utils.previews.MockConstants
+import com.example.habittracker.ui.utils.previews.Mocks
 import com.example.habittracker.ui.utils.testTags.TestTagState
 import java.time.DayOfWeek
 import java.time.LocalTime
@@ -217,5 +220,43 @@ private fun HabitCardPreview(
         onHeaderClick = {},
         testTagState = TestTagState(""),
     )
+}
+
+@Preview
+@Composable
+private fun HabitCardPartsPreview() {
+    HabitTrackerTheme {
+        val colors = ColorUI.PURPLE.tokens
+        val testTagState = TestTagState("HabitCardPartsPreview")
+        Column(
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.padding(16.dp),
+        ) {
+            Header(
+                title = Mocks.habitUIData_purple.name,
+                infoText = Mocks.habitUIData_purple.daysOfWeek.daysLabelText(),
+                onClick = {},
+                colors = colors,
+                testTagState = testTagState,
+            )
+            // The preparation step wins when there are both, so the trigger is shown alone here
+            Box(modifier = Modifier.background(colors.container)) {
+                Detail(
+                    preparationStep = Mocks.habitUIData_withAnswers.preparationStep,
+                    trigger = null,
+                    colors = colors,
+                    testTagState = testTagState,
+                )
+            }
+            Box(modifier = Modifier.background(colors.container)) {
+                Detail(
+                    preparationStep = null,
+                    trigger = Mocks.habitUIData_withAnswers.trigger,
+                    colors = colors,
+                    testTagState = testTagState,
+                )
+            }
+        }
+    }
 }
 //endregion

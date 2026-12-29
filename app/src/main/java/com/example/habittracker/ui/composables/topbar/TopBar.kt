@@ -2,9 +2,12 @@ package com.example.habittracker.ui.composables.topbar
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
@@ -18,6 +21,7 @@ import androidx.compose.material3.TopAppBarColors
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TopAppBarDefaults.pinnedScrollBehavior
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
@@ -30,6 +34,7 @@ import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.habittracker.R
+import com.example.habittracker.ui.theme.HabitTrackerTheme
 import com.example.habittracker.ui.theme.HabitTrackerTokens
 import com.example.habittracker.ui.theme.HabitTrackerTypography
 
@@ -220,6 +225,29 @@ private fun GradientTopBarPreview() {
     Column {
         GradientTopBar(title = "", isOverGradient = true, hasNavigationIcon = true)
         GradientTopBar(title = "", isOverGradient = false, hasNavigationIcon = true)
+    }
+}
+
+@Preview
+@Composable
+private fun TopBarPartsPreview() {
+    HabitTrackerTheme {
+        Column(
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier
+                .background(HabitTrackerTokens.surface)
+                .padding(16.dp),
+        ) {
+            Title(title = stringResource(R.string.habits_tab_title), style = HabitTrackerTypography.headline4)
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                CollapseIcon(onClick = {})
+                BackButton(onClick = {})
+                AddButton(onClick = {})
+            }
+        }
     }
 }
 //endregion

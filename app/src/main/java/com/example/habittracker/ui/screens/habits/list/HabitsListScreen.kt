@@ -48,6 +48,7 @@ import com.example.habittracker.ui.theme.HabitTrackerTypography
 import com.example.habittracker.ui.utils.compose.ObserveEvents
 import com.example.habittracker.ui.utils.previews.Mocks
 import com.example.habittracker.ui.utils.testTags.TestTagState
+import com.example.habittracker.ui.theme.HabitTrackerTheme
 
 @Composable
 fun HabitsListRoute(
@@ -284,5 +285,58 @@ private fun HabitsListScreenPreview(@PreviewParameter(HabitsListScreenPreviewPar
         onHabitClick = {},
         onRefresh = {}
     )
+}
+@Preview
+@Composable
+private fun AddHabitButtonPreview() {
+    HabitTrackerTheme {
+        Column(
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+            modifier = Modifier
+                .background(HabitTrackerTokens.surface)
+                .padding(16.dp),
+        ) {
+            AddHabitButton(showText = true, onClick = {}, testTagState = TestTagState("AddHabitButtonPreview"))
+            AddHabitButton(showText = false, onClick = {}, testTagState = TestTagState("AddHabitButtonPreview"))
+        }
+    }
+}
+
+@Preview
+@Composable
+private fun HabitsListItemsPreview() {
+    HabitTrackerTheme {
+        Box(modifier = Modifier.background(HabitTrackerTokens.surface)) {
+            HabitsList(
+                habits = listOf(Mocks.habitUIData_1, Mocks.habitUIData_purple, Mocks.habitUIData_green),
+                onHabitCardClick = {},
+                testTagState = TestTagState("HabitsListItemsPreview"),
+            )
+        }
+    }
+}
+
+@Preview
+@Composable
+private fun NoHabitsPlaceholderPreview() {
+    HabitTrackerTheme {
+        Box(modifier = Modifier.background(HabitTrackerTokens.surface)) {
+            NoHabitsPlaceholder(testTagState = TestTagState("NoHabitsPlaceholderPreview"))
+        }
+    }
+}
+
+@Preview
+@Composable
+private fun HabitsListContentPreview() {
+    HabitTrackerTheme {
+        Box(modifier = Modifier.background(HabitTrackerTokens.surface)) {
+            Content(
+                uiState = HabitsListUIState.Success(habits = listOf(Mocks.habitUIData_1)),
+                onHabitCardClick = {},
+                testTagState = TestTagState("HabitsListContentPreview"),
+            )
+        }
+    }
 }
 //endregion

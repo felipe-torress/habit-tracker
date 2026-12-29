@@ -17,15 +17,18 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.habittracker.ui.screens.habits.model.ColorUI
+import com.example.habittracker.ui.theme.HabitTrackerTheme
 import com.example.habittracker.ui.theme.HabitTrackerTokens
 import com.example.habittracker.ui.theme.HabitTrackerTypography
 import com.example.habittracker.ui.utils.datetime.daysLabelText
 import com.example.habittracker.ui.utils.datetime.toLocalizedTime
+import com.example.habittracker.ui.utils.previews.Mocks
 import com.example.habittracker.ui.utils.testTags.TestTagState
 import java.time.DayOfWeek
 import java.time.LocalTime
@@ -112,3 +115,20 @@ private fun capped(
     maxScaled: Float,
     fontScale: Float,
 ): TextUnit = min(size, maxScaled / fontScale).sp
+
+//region --- Preview ---
+@Preview
+@Composable
+private fun HeaderPreview() {
+    HabitTrackerTheme {
+        val habit = Mocks.habitUIData_purple
+        Header(
+            name = habit.name,
+            time = habit.time,
+            daysOfWeek = habit.daysOfWeek,
+            color = habit.color,
+            testTagState = TestTagState("HeaderPreview"),
+        )
+    }
+}
+//endregion
