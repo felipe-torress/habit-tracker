@@ -2,7 +2,7 @@
 
 **Design required:** yes. The empty Habits screen, the "Write your own" field, clearing a
 time, the discard warning, the edit version of the form, a card with nothing below its title,
-subtasks, and the details screen without tasks are not in Figma. "Your plan" and the cards also change.
+subtasks, and the details screen with them are not in Figma. "Your plan" and the cards also change.
 
 ## Why
 
@@ -12,18 +12,19 @@ such as "Walk", created in seconds, with optional help to make it easier to keep
 
 ## What changes
 
-- A habit is one action, with its own days and time. Tasks no longer exist for the person.
+- A habit is one action, with its own days and time.
+- Tasks are no longer required to create a habit. Optional subtasks take their place. What a
+  subtask holds is still being refined.
 - Creating a habit takes two steps: "New habit" (what and when) and "Make it easier"
   (optional).
 - Only the name is required.
 - The person can add a daily goal, a preparation step, a trigger and a 2-minute version.
-- A habit can have subtasks. They are optional. Their details are still being refined.
 - The same form, already filled in, edits a habit. It opens from the pencil on the details
   screen, and replaces the dialog that only changed the name.
-- Habits already saved are converted: each task becomes a habit with the task's name, days and
+- Habits already saved are converted (to be confirmed again, now that subtasks exist): each task becomes a habit with the task's name, days and
   time, and the group's color. The group's name is lost, unless the group had no tasks.
 - The Habits screen gets new cards. The add button moves to the bottom right corner.
-- The details screen shows the days and time, and no longer shows tasks. Delete stays.
+- The details screen shows the days and time, and the subtasks when there are any. Delete stays.
 - The app's font becomes Plus Jakarta Sans on every screen.
 
 ## Acceptance criteria
@@ -230,7 +231,7 @@ And the form still has everything I filled in
 | Discard warning | To be designed |
 | The form when editing | To be designed |
 | The form when saving fails | To be designed |
-| Habit details, without tasks | To be designed. Spec 04 replaces it later |
+| Habit details, with and without subtasks | To be designed. Spec 04 replaces it later |
 
 The app shows only the light theme until spec 04. The dark copies in Figma are updated with
 the design, as `figma.md` asks.
