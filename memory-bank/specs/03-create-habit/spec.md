@@ -13,16 +13,16 @@ such as "Walk", created in seconds, with optional help to make it easier to keep
 ## What changes
 
 - A habit is one action, with its own days and time.
-- Tasks are no longer required to create a habit. Optional subtasks take their place. What a
-  subtask holds is still being refined.
+- Tasks are no longer required to create a habit. Optional subtasks take their place. Each
+  subtask is independent and can have its own time. The rest is still being refined.
 - Creating a habit takes two steps: "New habit" (what and when) and "Make it easier"
   (optional).
 - Only the name is required.
 - The person can add a daily goal, a preparation step, a trigger and a 2-minute version.
 - The same form, already filled in, edits a habit. It opens from the pencil on the details
   screen, and replaces the dialog that only changed the name.
-- Habits already saved are converted (to be confirmed again, now that subtasks exist): each task becomes a habit with the task's name, days and
-  time, and the group's color. The group's name is lost, unless the group had no tasks.
+- Habits already saved are converted (to be confirmed again, now that subtasks exist): each
+  task becomes a habit with the task's name, days and time, and the group's color. The group's name is lost, unless the group had no tasks.
 - The Habits screen gets new cards. The add button moves to the bottom right corner.
 - The details screen shows the days and time, and the subtasks when there are any. Delete stays.
 - The app's font becomes Plus Jakarta Sans on every screen.
@@ -375,4 +375,9 @@ screens to be designed enter with the design approval.
 ### Q-8 · Can a habit have subtasks?
 
 - **Answer:** Yes, in this spec, and they are optional.
+- **Answered by:** requester
+
+### Q-9 · Is a subtask only a short text, with no time of its own?
+
+- **Answer:** No. Subtasks are independent and can have their own time.
 - **Answered by:** requester
