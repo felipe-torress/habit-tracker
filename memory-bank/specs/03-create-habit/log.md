@@ -702,7 +702,7 @@ entry that names the old one.
 ## L-59 · T-8 written in part: the form in two steps, the old form removed, the tests of the view model pass
 
 - **When:** 2026-12-29T01:57:00-03:00
-- **Type:** progress
+- **Type:** finding
 - **What happened:** the two steps of the form are in place: `HabitFormViewModel` keeps the draft in the saved state,
   `HabitFormScreen` draws the steps with the back handling and the discard dialog, and `MakeItEasierStep` draws the answers,
   the tasks, "Your plan" and the save. The old form, the `add/habit` package and `TemporaryHabitRepository` are removed.
@@ -732,3 +732,49 @@ entry that names the old one.
   `SuggestionWords.kt` (draws nothing); `SuggestionGroup` mapping functions (no UI). `HabitFormScreen` has one preview
   (new habit), with the states covered by the step previews.
 - **Could have been caught by:** running the form on the emulator (the task did not open one)
+
+## L-60 · The first version of T-8 builds, and does not follow the spec and the frames everywhere
+
+- **When:** 2026-12-29T01:59:55-03:00
+- **Type:** problem
+- **What happened:** read against the spec and the frames, besides what L-59 says is missing:
+  - the guard of L-57 also drops the back. If the save ends while the screen is not resumed, the view model has
+    already left once, and the person stays on the form
+  - the second step does not make room for the keyboard, and the bar of the system is counted twice
+  - tasks are separate cards, and not one group; "Your plan" has one color, and not the one of the frame; the name and
+    the goal are 24 dp apart, and not 12; going back a step slides the wrong way
+  - text typed in "Write your own" is lost when the field of another question opens
+  - tests of the plan are missing for C-2, C-5, C-6, C-7, C-9, C-19 and C-26, and for the order of the tasks. The flows
+    do not prove C-1, C-8, C-10, C-20 and C-24
+- **Not a problem:** L-59 lists motion with the animations of the phone turned off. Compose already follows that setting,
+  so it needs a look on the emulator, and no code
+- **Evidence:** read in commit `9f0e599`, and compared with frames 2b, 2d, 3b, 3d and 3e. Nothing seen on an emulator
+- **Could have been caught by:** the task, by comparing each frame and each row of the table of tests before the commit
+
+## L-61 · The composables of this spec do not all have a preview
+
+- **When:** 2026-12-29T01:59:55-03:00
+- **Type:** finding
+- **What happened:** the requester noticed that previews are missing. `code-patterns.md` says where a preview goes, and not
+  that each composable needs one. The requester asked for a new task, T-12, in this spec, and for the rule to be considered
+  as an improvement for the next ones.
+- **Evidence:** at `865ab9e`, without a preview: `ConfirmTaskButton`, `DeleteTaskButton` and `TimeSection` of the task;
+  `DetailsSection`, `Header`, `AnswersSection` and `TasksSection` of the details. L-59 lists the ones of the form
+- **For the retro:** a rule in `code-patterns.md`, `implement-task` and `review-change`: a new or changed composable that
+  draws something has a preview
+- **Could have been caught by:** the review of each task
+
+## L-62 · The requester finds the tasks slow, and wants the retro to look at it
+
+- **When:** 2026-12-29T01:59:55-03:00
+- **Type:** finding
+- **What happened:** the requester asked why the tasks take so long, and which options would make the process faster. The
+  retro answers both, and the requester chooses.
+- **Evidence:** from the commits: the plan was approved at 00:35:04 and T-9 joined at 01:43:16, which is 68 minutes for 8
+  tasks. T-6, T-7 and T-9 ran together and took 36 minutes: the three first versions existed after 10, and about 26 went to
+  fixes and joining. T-7 was ready at 01:16:26 and joined at 01:35:26, waiting for a library that came with T-6
+- **Possible causes:** no build in the first tasks; screens marked as small, so given to the least capable model; first
+  versions that did not follow the frames; tasks that waited for each other
+- **Options to compare:** a stronger model for screens; smaller tasks for large screens; shared libraries in the first
+  task; joining each task as soon as it is ready; the measures of the frames written in the plan
+- **Could have been caught by:** the size of each task in the plan

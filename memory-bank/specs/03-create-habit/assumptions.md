@@ -185,7 +185,7 @@ request. Doubts with a high impact are not here: they stop the work.
 
 ## S-16 · The tasks of a habit keep the order they were added
 
-- **Status:** decided
+- **Status:** waiting
 - **When:** 2026-12-29T01:57:00-03:00
 - **Question:** how do the tasks of a habit keep the order they were added, since the query had no `ORDER BY`?
 - **Why this answer:** the table has no position column. `rowid` grows with each insert, and an upsert of an existing

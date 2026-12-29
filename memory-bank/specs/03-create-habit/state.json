@@ -3,7 +3,7 @@
   "branch": "feature/03-create-habit",
   "target_branch": "develop",
   "pull_request": null,
-  "updated_at": "2026-12-29T01:57:00-03:00",
+  "updated_at": "2026-12-29T01:59:55-03:00",
   "design_required": true,
   "phase": "implement",
   "status": "in_progress",
@@ -21,12 +21,17 @@
     "T-5": "done",
     "T-6": "done",
     "T-7": "done",
-    "T-8": "not finished",
+    "T-8": "in_progress",
     "T-9": "done",
     "T-10": "pending",
-    "T-11": "pending"
+    "T-11": "pending",
+    "T-12": "pending"
   },
-  "last_check": "2026-12-29T01:57:00-03:00 - ktlintCheck testDebugUnitTest assembleDebug assembleDebugAndroidTest OK, 84 unit tests, 0 failures; 10 runs of the 3 view model test classes, 40 tests each, 0 failures",
+  "last_check": {
+    "when": "2026-12-29T01:57:00-03:00",
+    "command": "sh gradlew ktlintCheck testDebugUnitTest assembleDebug assembleDebugAndroidTest",
+    "result": "passed"
+  },
   "blocker": null,
-  "next_step": "T-8 not finished: keyboard rule, small title on scroll (frame 3b), reduced motion, C-26 theme test, and run the instrumented and Maestro tests on an emulator (not run here)"
+  "next_step": "Finish T-8 with what L-59 and L-60 list. Then T-10, T-12 with the previews, and T-11 last, with the tests on the emulator. Assumptions to confirm in the pull request: S-1 to S-8 and S-10 to S-16"
 }

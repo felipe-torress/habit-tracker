@@ -244,6 +244,7 @@ flowchart LR
   T9["T-9 · The details show the plan of the habit"]
   T10["T-10 · The pencil edits the habit in the same form"]
   T11["T-11 · Nothing of the old screens is left"]
+  T12["T-12 · Every composable of this spec has a preview"]
   T1 --> T2
   T2 --> T3
   T3 --> T4
@@ -257,6 +258,8 @@ flowchart LR
   T8 --> T10
   T9 --> T10
   T10 --> T11
+  T12 --> T11
+  T10 --> T12
 ```
 
 **Builds:** the app is built and the unit tests run after T-1, after T-4 and after T-11, when every screen
@@ -389,9 +392,19 @@ each task is also compiled, with its tests, before it is joined: the requester a
   flows that record every screen and dialog, and the update from the version before.
 - **Size:** small. Only deletes what is not used, and adds a test
 - **Criteria:** C-13, C-16, C-18, C-27, C-30
-- **Depends on:** T-10
+- **Depends on:** T-10, T-12
 - **Touches:** `app/src/main/res`, `app/src/main/java/com/example/habittracker/ui`,
   `.maestro/03-every-screen.yaml`, `.maestro/03-update-from-version-1.yaml`
+
+### T-12 · Every composable of this spec has a preview
+
+- **Does:** a preview for each composable that this spec created or changed and that draws something, with sample data
+  from `Mocks`. It changes nothing that the app shows. The requester asked for it in L-61, after the approval of the plan.
+- **Size:** small. Only previews
+- **Criteria:** none. It fixes L-61
+- **Depends on:** T-10
+- **Touches:** `app/src/main/java/com/example/habittracker/ui`
+- **Proved by:** the build, and a list of each composable of the spec with the name of its preview
 
 ## How each criterion is tested
 
