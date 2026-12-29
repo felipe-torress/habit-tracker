@@ -2,7 +2,7 @@
 # C-2: "Continue" waits for the name and the time. This habit keeps the starting values, as C-1 asks: every day, blue.
 # C-8: with answers and a task, going back a step and "Continue" again keeps them, with the arrow and with the back of
 # the phone. "Your plan" shows one line for each selected answer, so the lines prove which ones are selected.
-# Maestro matches the whole text, and Enter in a field of the form closes the keyboard.
+# Maestro matches the whole text, and the done key of the keyboard ends the typing.
 appId: com.example.habittracker
 ---
 - launchApp:
@@ -18,7 +18,8 @@ appId: com.example.habittracker
 - tapOn:
     id: "NewHabitNameTextField"
 - inputText: "Walk"
-- pressKey: Enter
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
 - tapOn: "Choose a time"
 - tapOn: "Type the time"
 - inputText: "0700"
@@ -38,7 +39,8 @@ appId: com.example.habittracker
 - tapOn:
     id: "NewHabitNameTextField"
 - inputText: "Walk in the park"
-- pressKey: Enter
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
 - tapOn: "Choose a time"
 - tapOn: "Type the time"
 - inputText: "1800"
@@ -59,7 +61,8 @@ appId: com.example.habittracker
 - tapOn:
     id: "TaskEntryScreenTaskNameTextField"
 - inputText: "Stretch"
-- pressKey: Enter
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
 - tapOn:
     id: "TaskEntryScreenTimeField"
 - tapOn: "Type the time"

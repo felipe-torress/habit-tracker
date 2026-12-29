@@ -1,5 +1,8 @@
 package com.example.habittracker.ui.screens.habits.form
 
+import android.os.SystemClock
+import android.view.InputDevice
+import android.view.KeyCharacterMap
 import android.view.KeyEvent
 import android.view.Window
 import androidx.compose.ui.test.assertIsFocused
@@ -22,7 +25,8 @@ import org.junit.Test
 import java.util.concurrent.CountDownLatch
 
 // C-1, C-6 and C-20: Enter on a physical keyboard ends the typing and does nothing else. It does not reach the arrow
-// of the screen, which would ask to discard what was typed, or leave. The key is sent to the window, as a keyboard does
+// of the screen, which would ask to discard what was typed, or leave. The key is held for a moment, as a person does:
+// with a press and a release in the same instant, the keyboard app can lose or swap them (L-83)
 class EnterKeyTest {
     @get:Rule
     val app = createAndroidComposeRule<MainActivity>()
@@ -96,10 +100,32 @@ class EnterKeyTest {
             }
         }
 
-        InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(KeyEvent.KEYCODE_ENTER)
+        val pressedAt = SystemClock.uptimeMillis()
+        injectEnter(KeyEvent.ACTION_DOWN, pressedAt)
+        SystemClock.sleep(HOLD_MILLIS)
+        injectEnter(KeyEvent.ACTION_UP, pressedAt)
 
         app.waitUntil(TIMEOUT_MILLIS) { released.count == 0L }
         app.waitForIdle()
+    }
+
+    private fun injectEnter(
+        action: Int,
+        pressedAt: Long,
+    ) {
+        val event = KeyEvent(
+            pressedAt,
+            SystemClock.uptimeMillis(),
+            action,
+            KeyEvent.KEYCODE_ENTER,
+            0,
+            0,
+            KeyCharacterMap.VIRTUAL_KEYBOARD,
+            0,
+            0,
+            InputDevice.SOURCE_KEYBOARD,
+        )
+        check(InstrumentationRegistry.getInstrumentation().uiAutomation.injectInputEvent(event, true))
     }
 
     private fun assertNothingElseHappened(
@@ -113,5 +139,6 @@ class EnterKeyTest {
 
     private companion object {
         const val TIMEOUT_MILLIS = 5_000L
+        const val HOLD_MILLIS = 80L
     }
 }

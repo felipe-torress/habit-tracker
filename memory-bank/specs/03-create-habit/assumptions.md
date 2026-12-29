@@ -364,3 +364,14 @@ request. Doubts with a high impact are not here: they stop the work.
 - **Affects:** T-13, `EnglishScreensTest.kt`
 - **To undo:** revert those lines
 - **Answer:** none yet
+
+## S-34 · The flows need Gboard
+
+- **Status:** waiting
+- **When:** 2026-12-29T13:46:00-03:00
+- **Question:** May the flows end the typing by the id of the done key of Gboard?
+- **Why this answer:** it is what a person taps, and it does not change with the language. `pressKey: Enter` fails at random (L-83)
+- **Other option:** find the key by its description, "Done", which changes with the language of the keyboard
+- **Affects:** T-13, the 8 flows of `.maestro` that type
+- **To undo:** change the selector in those flows
+- **Answer:** none yet

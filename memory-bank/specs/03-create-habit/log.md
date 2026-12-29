@@ -1222,3 +1222,68 @@ entry that names the old one.
 - **When:** 2026-12-29T12:55:10-03:00
 - **Type:** decision
 - **What happened:** the requester chose, in chat, to keep the app as it is and correct only the tests (L-79, L-83). T-13 goes on.
+
+## L-85 · T-13 done: the flows end the typing with the done key of the keyboard, and all of them pass
+
+- **When:** 2026-12-29T13:46:00-03:00
+- **Type:** task done
+- **What happened:** only tests changed (L-84). `app/src/main` and `data/src/main` are untouched.
+  - `EnterKeyTest` now presses Enter, holds it for 80 ms and releases it, in two injected events with their own times. All its
+    assertions are the same. It compiles and **did not run** (L-86).
+  - The 8 flows that used `pressKey: Enter` now tap the done key of the keyboard on the screen. Maestro reaches it by
+    `id: com.google.android.inputmethod.latin:id/key_pos_ime_action` (its description is "Done", or "Search" in a search
+    field). The id does not change with the language, but it is the one of Gboard (S-34).
+  - Where the typed text was not compared after the keyboard closed, it is now: in `03-every-screen` (name, goal, own answer
+    and "ReadX") and in `03-edit-habit` ("WellnessX").
+- **Evidence:** all on the code and tests of this commit, on emulator-5580 (Android 14, Gboard).
+  - `ktlintFormat` (no change), `ktlintCheck testDebugUnitTest assembleDebug assembleDebugAndroidTest`: passed, 116 unit tests,
+    0 failures. 4 s and 11 s, with most of the build already done
+  - Flows, all passed, with no crash in the crash log of the first run of flows or of the update. Seconds: `03-create-habit` 108,
+    `03-discard` 43, `03-closed-by-the-system` 79, `03-everything-is-saved` 132, `03-edit-habit` 173, `03-delete-habit` 121,
+    then 125 and 120 in two more runs, `03-tasks-from-details` 119, `03-opening` light 14 and dark 15
+  - `03-every-screen`: light 100% 205, dark 100% 203, light 200% 220, dark 200% 223. In the images of the second step at 200%,
+    in both themes, the rows of options are apart (L-77)
+  - `03-app-language`, with one language in the phone each time: English 13, Portuguese (Brazil) 15, Spanish (United States) 21,
+    which shows English
+  - `03-update-from-version-1`: 23, over data created on the screens of `develop` at `98de896`
+- **Assumptions:** S-34
+
+## L-86 · Decision: the emulator tests that are not Maestro are skipped for now
+
+- **When:** 2026-12-29T13:46:00-03:00
+- **Type:** decision
+- **What happened:** the requester chose, by voice, to skip for now the emulator tests that are not Maestro. The database tests
+  run once, on the final code, after `develop` is brought in and before the pull request. The conductor of the spec runs them.
+  The UI tests stay skipped for now.
+- **Without a new run:**
+  - UI tests (`app/src/androidTest`, 71 in the code): last full run 70 of 71, at `e7fdf88`. The one that failed was in
+    `ThemeChangeTest`; after the change to that test, its class passed twice, at `c0d6b24` (L-80). No full run since then.
+  - `EnterKeyTest` with the 80 ms press: never run, with or without the fix of L-74 in `TextField.kt`. So it is not proven
+    that it passes, nor that it still catches that bug. `assembleDebugAndroidTest` passed.
+  - Database tests (`data/src/androidTest`, 20 in the code): last run 20 of 20 (L-80, which does not name the commit).
+- **Changed since then:** `git diff --stat c0d6b24 HEAD -- app/src/main data/src/main` is empty, and so it is from `e7fdf88`,
+  also with the changes of this commit. The database tests did not change either. Of the UI tests, `ThemeChangeTest` changed
+  after `e7fdf88`, and `EnterKeyTest` changes in this commit.
+- **What it means:** the "Proved by" of T-13 in the plan asks every UI test to pass. That part is not proven on this code.
+- **Evidence:** the requester's decision, received during T-13
+
+## L-87 · Some images of the flows are taken while the opening screen fades
+
+- **When:** 2026-12-29T13:46:00-03:00
+- **Type:** finding
+- **What happened:** the two images of `03-opening` are blank, with only the color of the theme, and the three of
+  `03-app-language` have faded colors and status bar icons that cannot be seen. The flows pass, because the elements are
+  already there. Four seconds after opening, the app in the light theme shows dark icons, so this is not an app bug as far as
+  was seen. These images are weak evidence. For the validation: record the video that `03-opening` asks for, and wait for the
+  animation to end before the images.
+- **Evidence:** the images of this run, and four captures taken by hand afterwards
+- **Could have been caught by:** nothing to catch
+
+## L-88 · For the retro: a helper of the Android CLI can block the UI tests
+
+- **When:** 2026-12-29T13:46:00-03:00
+- **Type:** finding
+- **What happened:** `android layout` leaves a helper running that can keep the UI tests from connecting (L-80).
+  `adb -s <device> shell am force-stop com.android.cli.interact.instrumentation` clears it. In this task it was run before each
+  flow. A candidate for `memory-bank/emulator.md`, which was not edited.
+- **Could have been caught by:** nothing to catch

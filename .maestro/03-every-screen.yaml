@@ -48,7 +48,9 @@ appId: com.example.habittracker
 # The keyboard of the phone can correct a word as it is typed. A changed name stops here, not later
 - assertVisible: "Go for a walk around the lake after work"
 - takeScreenshot: 2b-new-habit-typing-name-${THEME}-${FONT}
-- pressKey: Enter
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
+- assertVisible: "Go for a walk around the lake after work"
 - scrollUntilVisible:
     element:
       id: "NewHabitGoalTextField"
@@ -56,7 +58,9 @@ appId: com.example.habittracker
 - tapOn:
     id: "NewHabitGoalTextField"
 - inputText: "20 min in the park"
-- pressKey: Enter
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
+- assertVisible: "20 min in the park"
 - scrollUntilVisible:
     element:
       text: "Green"
@@ -120,7 +124,9 @@ appId: com.example.habittracker
       text: "Wake up"
 - takeScreenshot: 3b-make-it-easier-write-your-own-${THEME}-${FONT}
 - inputText: "Feed the cat"
-- pressKey: Enter
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
+- assertVisible: "Feed the cat"
 - scrollUntilVisible:
     element:
       text: "Walk to the corner"
@@ -139,7 +145,8 @@ appId: com.example.habittracker
 - tapOn:
     id: "TaskEntryScreenTaskNameTextField"
 - inputText: "Stretch"
-- pressKey: Enter
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
 - scrollUntilVisible:
     element:
       id: "TaskEntryScreenTimeField"
@@ -178,7 +185,8 @@ appId: com.example.habittracker
 - tapOn:
     id: "NewHabitNameTextField"
 - inputText: "Read"
-- pressKey: Enter
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
 - tapOn: "Back"
 - assertVisible: "Discard changes?"
 - takeScreenshot: 5a-discard-warning-new-habit-${THEME}-${FONT}
@@ -209,7 +217,8 @@ appId: com.example.habittracker
 - tapOn:
     id: "NewHabitNameTextField"
 - inputText: "Meditate"
-- pressKey: Enter
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
 - scrollUntilVisible:
     element:
       text: "Purple"
@@ -312,7 +321,9 @@ appId: com.example.habittracker
 - tapOn:
     id: "NewHabitNameTextField"
 - inputText: "X"
-- pressKey: Enter
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
+- assertVisible: "ReadX"
 - tapOn: "Back"
 - assertVisible: "Discard changes?"
 - takeScreenshot: 5a-discard-warning-edit-habit-${THEME}-${FONT}

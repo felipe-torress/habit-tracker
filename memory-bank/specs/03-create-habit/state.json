@@ -3,7 +3,7 @@
   "branch": "feature/03-create-habit",
   "target_branch": "develop",
   "pull_request": null,
-  "updated_at": "2026-12-29T12:55:10-03:00",
+  "updated_at": "2026-12-29T13:46:00-03:00",
   "design_required": true,
   "phase": "implement",
   "status": "in_progress",
@@ -26,13 +26,13 @@
     "T-10": "done",
     "T-11": "done",
     "T-12": "done",
-    "T-13": "in_progress"
+    "T-13": "done"
   },
   "last_check": {
-    "when": "2026-12-29T06:43:58-03:00",
-    "command": "gradle checks and all tests, then the 03 flows except every-screen",
-    "result": "failed: 03-delete-habit (L-79). Details in L-80"
+    "when": "2026-12-29T13:46:00-03:00",
+    "command": "ktlintFormat; ktlintCheck testDebugUnitTest assembleDebug assembleDebugAndroidTest; every 03 flow (L-85). UI and database tests on the emulator: not run, by decision of the requester (L-86)",
+    "result": "passed"
   },
   "blocker": null,
-  "next_step": "Correct how the tests press Enter, as L-83 says, without changing the app. Then run all UI tests in one run and every flow, 03-every-screen included, close T-13, bring in develop and start the independent review. Assumptions to confirm in the pull request: S-1 to S-8, S-10 to S-17 and S-20 to S-33"
+  "next_step": "Bring in develop, then the independent review. Pending by decision of the requester (L-86): the database tests run once, on the final code, after develop is brought in and before the pull request, run by the conductor of the spec; the UI tests, EnterKeyTest included, stay skipped for now. Assumptions to confirm in the pull request: S-1 to S-8, S-10 to S-17, S-20 to S-34"
 }

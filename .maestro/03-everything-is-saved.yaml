@@ -16,11 +16,13 @@ appId: com.example.habittracker
 - tapOn:
     id: "NewHabitNameTextField"
 - inputText: "Health"
-- pressKey: Enter
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
 - tapOn:
     id: "NewHabitGoalTextField"
 - inputText: "Sleep better"
-- pressKey: Enter
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
 - tapOn: "Purple"
 - tapOn: "Saturday"
 - tapOn: "Sunday"
@@ -36,7 +38,8 @@ appId: com.example.habittracker
     text: "Write your own"
     index: 1
 - inputText: "Feed the cat"
-- pressKey: Enter
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
 - scrollUntilVisible:
     element:
       text: "Do it for two minutes"
@@ -50,7 +53,8 @@ appId: com.example.habittracker
 - tapOn:
     id: "TaskEntryScreenTaskNameTextField"
 - inputText: "Walk"
-- pressKey: Enter
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
 - tapOn:
     id: "TaskEntryScreenTimeField"
 - tapOn: "Type the time"
@@ -128,7 +132,8 @@ appId: com.example.habittracker
 - tapOn:
     id: "NewHabitNameTextField"
 - inputText: "Read"
-- pressKey: Enter
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
 - tapOn: "Choose a time"
 - tapOn: "Type the time"
 - inputText: "0800"

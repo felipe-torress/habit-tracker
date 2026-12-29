@@ -18,11 +18,13 @@ appId: com.example.habittracker
 - tapOn:
     id: "NewHabitNameTextField"
 - inputText: "Walk"
-- pressKey: Enter
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
 - tapOn:
     id: "NewHabitGoalTextField"
 - inputText: "20 min in the park"
-- pressKey: Enter
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
 - tapOn: "Purple"
 - tapOn: "Choose a time"
 - tapOn: "Type the time"
@@ -33,7 +35,8 @@ appId: com.example.habittracker
     text: "Write your own"
     index: 0
 - inputText: "Shoes by the door"
-- pressKey: Enter
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
 - tapOn: "Have coffee"
 - scrollUntilVisible:
     element:
@@ -43,7 +46,8 @@ appId: com.example.habittracker
 - tapOn:
     id: "TaskEntryScreenTaskNameTextField"
 - inputText: "Stretch"
-- pressKey: Enter
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
 - tapOn:
     id: "TaskEntryScreenTimeField"
 - tapOn: "Type the time"
@@ -112,7 +116,8 @@ appId: com.example.habittracker
     id: "NewHabitNameTextField"
 - eraseText: 10
 - inputText: "Wellness"
-- pressKey: Enter
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
 - tapOn: "Continue"
 - tapOn: "Save habit"
 - assertVisible: "Wellness"
@@ -126,7 +131,9 @@ appId: com.example.habittracker
 - tapOn:
     id: "NewHabitNameTextField"
 - inputText: "X"
-- pressKey: Enter
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
+- assertVisible: "WellnessX"
 - pressKey: Back
 - assertVisible: "Discard changes?"
 - tapOn: "Discard"
@@ -145,13 +152,15 @@ appId: com.example.habittracker
     id: "NewHabitNameTextField"
 - eraseText: 10
 - inputText: "Wellbeing"
-- pressKey: Enter
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
 - tapOn: "Continue"
 - tapOn:
     text: "Write your own"
     index: 1
 - inputText: "Feed the cat"
-- pressKey: Enter
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
 - pressKey: Home
 - killApp
 - launchApp:
