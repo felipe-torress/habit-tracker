@@ -23,7 +23,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.habittracker.R
 import com.example.habittracker.ui.composables.dialogs.TimePickerDialog
-import com.example.habittracker.ui.theme.HabitTrackerColors
+import com.example.habittracker.ui.theme.HabitTrackerTokens
 import com.example.habittracker.ui.theme.HabitTrackerTypography
 import com.example.habittracker.ui.utils.compose.rememberInteractionsSource
 import com.example.habittracker.ui.utils.datetime.toLocalizedTime
@@ -59,12 +59,12 @@ private fun TimeContainer(
             .clip(RoundedCornerShape(16.dp))
             .clickable(
                 interactionSource = rememberInteractionsSource(),
-                indication = ripple(color = HabitTrackerColors.green500),
+                indication = ripple(color = HabitTrackerTokens.primary),
             ) {
                 onClick()
             }
             .fillMaxWidth()
-            .background(color = HabitTrackerColors.softGreen)
+            .background(color = HabitTrackerTokens.primarySurface)
             .padding(16.dp),
     ) {
         Label()
@@ -82,7 +82,7 @@ private fun Label(modifier: Modifier = Modifier) {
         Icon(
             painter = painterResource(R.drawable.ic_clock_16dp),
             contentDescription = null,
-            tint = HabitTrackerColors.green700,
+            tint = HabitTrackerTokens.onPrimaryContainer,
             modifier = Modifier.size(16.dp),
         )
 
@@ -90,7 +90,7 @@ private fun Label(modifier: Modifier = Modifier) {
             text = stringResource(R.string.task_entry_screen_time_picker_label),
             style = HabitTrackerTypography.bodyLarge,
             fontWeight = FontWeight.Bold,
-            color = HabitTrackerColors.green700,
+            color = HabitTrackerTokens.onPrimaryContainer,
         )
     }
 }
@@ -101,9 +101,9 @@ private fun RowScope.Time(
     modifier: Modifier = Modifier,
 ) {
     val (text, textColor) = if (time != null) {
-        time.toLocalizedTime() to HabitTrackerColors.textColor
+        time.toLocalizedTime() to HabitTrackerTokens.onSurface
     } else {
-        stringResource(R.string.task_entry_screen_time_picker_placeholder) to HabitTrackerColors.green500
+        stringResource(R.string.task_entry_screen_time_picker_placeholder) to HabitTrackerTokens.onSurfaceVariant
     }
 
     Text(

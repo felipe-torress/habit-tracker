@@ -9,7 +9,8 @@ import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import com.example.habittracker.R
 import com.example.habittracker.ui.screens.habits.model.ColorUI
-import com.example.habittracker.ui.theme.HabitTrackerColors
+import com.example.habittracker.ui.screens.habits.model.tokens
+import com.example.habittracker.ui.theme.HabitTrackerTokens
 import com.example.habittracker.ui.utils.previews.MockConstants
 import com.example.habittracker.ui.utils.testTags.TestTagState
 
@@ -23,18 +24,14 @@ fun ColorfulButton(
     testTagState: TestTagState,
     @DrawableRes iconResId: Int? = null,
 ) {
-    val (containerColor, contentColor) = when (color) {
-        ColorUI.BLUE -> HabitTrackerColors.blue900 to HabitTrackerColors.blue50
-        ColorUI.GREEN -> HabitTrackerColors.green900 to HabitTrackerColors.green50
-        ColorUI.PURPLE -> HabitTrackerColors.purple900 to HabitTrackerColors.purple50
-    }
+    val (containerColor, contentColor) = color.tokens.onContainer to color.tokens.surface
 
     BasicButton(
         colors = ButtonDefaults.buttonColors(
             containerColor = containerColor,
             contentColor = contentColor,
-            disabledContainerColor = HabitTrackerColors.darkGrey50,
-            disabledContentColor = HabitTrackerColors.darkGrey300,
+            disabledContainerColor = HabitTrackerTokens.disabledContainer,
+            disabledContentColor = HabitTrackerTokens.onDisabledContainer,
         ),
         onClick = onClick,
         text = text,

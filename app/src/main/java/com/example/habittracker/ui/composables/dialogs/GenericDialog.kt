@@ -25,7 +25,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.dp
-import com.example.habittracker.ui.theme.HabitTrackerColors
+import com.example.habittracker.ui.theme.HabitTrackerTokens
 import com.example.habittracker.ui.theme.HabitTrackerTypography
 
 // TODO: Add TestTagState
@@ -44,7 +44,7 @@ fun GenericDialog(
             modifier = modifier
                 .wrapContentSize()
                 .clip(RoundedCornerShape(16.dp))
-                .background(HabitTrackerColors.backgroundColor)
+                .background(HabitTrackerTokens.surface)
                 .padding(16.dp),
         ) {
             Column(
@@ -73,7 +73,7 @@ private fun Title(
     Text(
         text = title,
         style = HabitTrackerTypography.subtitle1,
-        color = HabitTrackerColors.textColor,
+        color = HabitTrackerTokens.onSurface,
         textAlign = TextAlign.Left,
         modifier = modifier.fillMaxWidth(),
     )
@@ -88,7 +88,7 @@ private fun Description(
         Text(
             text = description,
             style = HabitTrackerTypography.bodySmall,
-            color = HabitTrackerColors.textColor,
+            color = HabitTrackerTokens.onSurface,
             textAlign = TextAlign.Left,
             modifier = modifier.fillMaxWidth(),
         )
@@ -134,14 +134,14 @@ private fun NegativeButton(
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
         shape = RoundedCornerShape(16.dp),
         colors = ButtonDefaults.textButtonColors(
-            contentColor = HabitTrackerColors.darkGrey300,
-            disabledContentColor = HabitTrackerColors.darkGrey300,
+            contentColor = HabitTrackerTokens.onSurfaceVariant,
+            disabledContentColor = HabitTrackerTokens.onDisabledContainer,
         ),
     ) {
         Text(
             text = negativeTitle,
             style = HabitTrackerTypography.bodyLarge,
-            color = HabitTrackerColors.darkGrey300,
+            color = HabitTrackerTokens.onSurfaceVariant,
         )
     }
 }
@@ -158,17 +158,17 @@ private fun PositiveButton(
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
         shape = RoundedCornerShape(16.dp),
         colors = ButtonDefaults.buttonColors(
-            containerColor = HabitTrackerColors.green700,
-            contentColor = HabitTrackerColors.green50,
-            disabledContainerColor = HabitTrackerColors.darkGrey50,
-            disabledContentColor = HabitTrackerColors.darkGrey300,
+            containerColor = HabitTrackerTokens.action,
+            contentColor = HabitTrackerTokens.onAction,
+            disabledContainerColor = HabitTrackerTokens.disabledContainer,
+            disabledContentColor = HabitTrackerTokens.onDisabledContainer,
         ),
     ) {
         Text(
             text = positiveTitle,
             style = HabitTrackerTypography.bodyLarge,
             textAlign = TextAlign.Center,
-            color = HabitTrackerColors.green50,
+            color = HabitTrackerTokens.onAction,
         )
     }
 }

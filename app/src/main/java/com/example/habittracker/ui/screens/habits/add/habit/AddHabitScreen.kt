@@ -27,7 +27,7 @@ import com.example.habittracker.ui.screens.habits.add.habit.sections.TasksSectio
 import com.example.habittracker.ui.screens.habits.add.task.TaskEntryFlow
 import com.example.habittracker.ui.screens.habits.model.ColorUI
 import com.example.habittracker.ui.screens.habits.model.HabitTaskUIData
-import com.example.habittracker.ui.theme.HabitTrackerColors
+import com.example.habittracker.ui.theme.HabitTrackerTokens
 import com.example.habittracker.ui.utils.previews.MockConstants
 import com.example.habittracker.ui.utils.previews.Mocks
 import com.example.habittracker.ui.utils.testTags.TestTagState
@@ -91,7 +91,7 @@ fun AddHabitScreen(
                 title = stringResource(id = R.string.add_habit_screen_toolbar_title),
                 hasNavigationIcon = true,
                 onNavigationIconClick = onCloseClick,
-                navigationIconColor = HabitTrackerColors.green700,
+                navigationIconColor = HabitTrackerTokens.onPrimaryContainer,
             )
         },
     ) { paddingValues ->

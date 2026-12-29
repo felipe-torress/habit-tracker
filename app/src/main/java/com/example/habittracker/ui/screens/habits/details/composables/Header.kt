@@ -14,7 +14,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.habittracker.ui.composables.buttons.iconbuttons.EditButton
 import com.example.habittracker.ui.screens.habits.model.ColorUI
-import com.example.habittracker.ui.theme.HabitTrackerColors
+import com.example.habittracker.ui.screens.habits.model.tokens
+import com.example.habittracker.ui.theme.HabitTrackerTokens
 import com.example.habittracker.ui.theme.HabitTrackerTypography
 import com.example.habittracker.ui.utils.testTags.TestTagState
 
@@ -26,11 +27,7 @@ fun Header(
     testTagState: TestTagState,
     modifier: Modifier = Modifier,
 ) {
-    val backgroundColor = when (color) {
-        ColorUI.BLUE -> HabitTrackerColors.softBlue
-        ColorUI.GREEN -> HabitTrackerColors.softGreen
-        ColorUI.PURPLE -> HabitTrackerColors.softPurple
-    }
+    val backgroundColor = color.tokens.container
 
     Row(
         modifier = modifier
@@ -42,7 +39,7 @@ fun Header(
         Text(
             text = name,
             style = HabitTrackerTypography.subtitle1.copy(fontSize = 24.sp),
-            color = HabitTrackerColors.textColor,
+            color = HabitTrackerTokens.onSurface,
             modifier = Modifier
                 .weight(1f)
                 .testTag("${testTagState.origin}HabitName"),

@@ -7,7 +7,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import com.example.habittracker.R
-import com.example.habittracker.ui.theme.HabitTrackerColors
+import com.example.habittracker.ui.theme.HabitTrackerTokens
 import com.example.habittracker.ui.utils.previews.DefaultBackgroundPreview
 import com.example.habittracker.ui.utils.previews.MockConstants
 import com.example.habittracker.ui.utils.testTags.TestTagState
@@ -27,10 +27,10 @@ fun SecondaryButton(
         iconResId = iconResId,
         enabled = enabled,
         colors = ButtonDefaults.buttonColors(
-            containerColor = HabitTrackerColors.green100,
-            contentColor = HabitTrackerColors.green900,
-            disabledContainerColor = HabitTrackerColors.darkGrey50,
-            disabledContentColor = HabitTrackerColors.darkGrey100,
+            containerColor = HabitTrackerTokens.primaryContainer,
+            contentColor = HabitTrackerTokens.onPrimaryContainer,
+            disabledContainerColor = HabitTrackerTokens.disabledContainer,
+            disabledContentColor = HabitTrackerTokens.onDisabledContainer,
         ),
         testTagState = testTagState,
         modifier = modifier,

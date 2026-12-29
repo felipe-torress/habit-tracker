@@ -2,7 +2,42 @@ package com.example.habittracker.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
+/**
+ * Raw color palette. Screens and components should not read it directly: use
+ * [HabitTrackerTokens], or `ColorUI.tokens` for colors that depend on the habit.
+ */
 object HabitTrackerColors {
+    // Neutral
+    val white = Color(0xFFFFFFFF)
+    val neutral50 = Color(0xFFF3F6FA)
+    val neutral100 = Color(0xFFEDF1F6)
+    val neutral200 = Color(0xFFE7ECF2)
+    val neutral300 = Color(0xFFE0E6ED)
+    val neutral400 = Color(0xFFC6CCD4)
+    val neutral600 = Color(0xFF73797F)
+    val neutral800 = Color(0xFF4A4F57)
+
+    // Vivid Green
+    val vividGreen50 = Color(0xFFE0FAF4)
+    val vividGreen100 = Color(0xFFA3EEDF)
+    val vividGreen200 = Color(0xFF7FE3CF)
+    val vividGreen500 = Color(0xFF00A58D)
+    val vividGreen800 = Color(0xFF00574B)
+
+    // Vivid Blue
+    val vividBlue50 = Color(0xFFE6F4FF)
+    val vividBlue100 = Color(0xFFB3DDFF)
+    val vividBlue200 = Color(0xFF8CCBFF)
+    val vividBlue500 = Color(0xFF1F8FFF)
+    val vividBlue800 = Color(0xFF0B4F8A)
+
+    // Vivid Purple
+    val vividPurple50 = Color(0xFFFDEBFE)
+    val vividPurple100 = Color(0xFFF4BDF8)
+    val vividPurple200 = Color(0xFFEC9BF2)
+    val vividPurple500 = Color(0xFFB800C2)
+    val vividPurple800 = Color(0xFF720078)
+
     // Custom Colors
     val backgroundColor = Color(0xFFFAFCFF)
     val textColor = Color(0xFF1E1E1E)

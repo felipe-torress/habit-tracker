@@ -32,7 +32,7 @@ import com.example.habittracker.ui.composables.loading.HabitTrackerPullToRefresh
 import com.example.habittracker.ui.composables.topbar.TopBar
 import com.example.habittracker.ui.screens.habits.add.task.TaskEntryFlow
 import com.example.habittracker.ui.screens.habits.model.HabitUIData
-import com.example.habittracker.ui.theme.HabitTrackerColors
+import com.example.habittracker.ui.theme.HabitTrackerTokens
 import com.example.habittracker.ui.theme.HabitTrackerTypography
 import com.example.habittracker.ui.utils.previews.Mocks
 import com.example.habittracker.ui.utils.testTags.TestTagState
@@ -183,7 +183,7 @@ private fun NoHabitsPlaceholder() {
         Text(
             text = stringResource(R.string.habit_list_screen_no_habits_placeholder_title),
             style = HabitTrackerTypography.subtitle1,
-            color = HabitTrackerColors.green700
+            color = HabitTrackerTokens.onPrimaryContainer
         )
     }
 }

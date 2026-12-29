@@ -26,7 +26,7 @@ import com.example.habittracker.R
 import com.example.habittracker.ui.composables.buttons.iconbuttons.EditButton
 import com.example.habittracker.ui.screens.habits.model.ColorUI
 import com.example.habittracker.ui.screens.habits.model.HabitTaskUIData
-import com.example.habittracker.ui.theme.HabitTrackerColors
+import com.example.habittracker.ui.theme.HabitTrackerTokens
 import com.example.habittracker.ui.theme.HabitTrackerTypography
 import com.example.habittracker.ui.utils.datetime.toDaysOfWeekText
 import com.example.habittracker.ui.utils.datetime.toLocalizedTime
@@ -48,7 +48,7 @@ fun HabitTaskCard(
         verticalArrangement = Arrangement.spacedBy(16.dp),
         modifier = modifier
             .clip(RoundedCornerShape(16.dp))
-            .background(HabitTrackerColors.softGreen)
+            .background(HabitTrackerTokens.primarySurface)
             .padding(16.dp)
             .testTag(testTag),
     ) {
@@ -82,7 +82,7 @@ fun Header(
             text = name,
             style = HabitTrackerTypography.bodyLarge,
             fontWeight = FontWeight.Bold,
-            color = HabitTrackerColors.textColor,
+            color = HabitTrackerTokens.onSurface,
             modifier = Modifier
                 .weight(1f)
                 .testTag("${testTagState.origin}Name"),
@@ -158,7 +158,7 @@ private fun DateTimeInfoItem(
         Icon(
             painter = painterResource(iconResId),
             contentDescription = null,
-            tint = HabitTrackerColors.green700,
+            tint = HabitTrackerTokens.onPrimaryContainer,
             modifier = Modifier.size(16.dp),
         )
 
@@ -166,7 +166,7 @@ private fun DateTimeInfoItem(
             text = info,
             style = HabitTrackerTypography.bodySmall,
             fontWeight = FontWeight.Normal,
-            color = HabitTrackerColors.textColor,
+            color = HabitTrackerTokens.onSurface,
         )
     }
 }

@@ -15,7 +15,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -35,7 +34,9 @@ import com.example.habittracker.ui.composables.buttons.ColorfulButton
 import com.example.habittracker.ui.composables.progress.ProgressIndicator
 import com.example.habittracker.ui.screens.habits.model.ColorUI
 import com.example.habittracker.ui.screens.habits.model.HabitTaskUIData
-import com.example.habittracker.ui.theme.HabitTrackerColors
+import com.example.habittracker.ui.screens.habits.model.tokens
+import com.example.habittracker.ui.theme.HabitColorTokens
+import com.example.habittracker.ui.theme.HabitTrackerTokens
 import com.example.habittracker.ui.theme.HabitTrackerTypography
 import com.example.habittracker.ui.utils.compose.rememberInteractionsSource
 import com.example.habittracker.ui.utils.datetime.toDaysOfWeekText
@@ -60,12 +61,12 @@ fun HabitCard(
     val localTestTag = "${testTagState.origin}HabitCard${testTagState.index}"
     val localTestTagState = TestTagState(localTestTag)
 
-    val colors: HabitCardColors = remember { getCardColors(color) }
+    val colors = color.tokens
 
     Column(
         modifier = modifier
             .clip(RoundedCornerShape(16.dp))
-            .background(colors.background)
+            .background(colors.surface)
             .testTag(localTestTag),
     ) {
         Header(
@@ -89,7 +90,7 @@ private fun Header(
     title: String,
     daysOfWeek: List<DayOfWeek>,
     onClick: () -> Unit,
-    colors: HabitCardColors,
+    colors: HabitColorTokens,
     testTagState: TestTagState,
     modifier: Modifier = Modifier,
 ) {
@@ -99,10 +100,10 @@ private fun Header(
         modifier = modifier
             .clip(RoundedCornerShape(16.dp))
             .heightIn(78.dp)
-            .background(colors.header)
+            .background(colors.container)
             .clickable(
                 interactionSource = rememberInteractionsSource(),
-                indication = ripple(color = colors.ripple),
+                indication = ripple(color = colors.accent),
             ) { onClick() }
             .padding(16.dp),
     ) {
@@ -114,7 +115,7 @@ private fun Header(
             Text(
                 text = title,
                 style = HabitTrackerTypography.subtitle1,
-                color = HabitTrackerColors.textColor,
+                color = HabitTrackerTokens.onSurface,
                 modifier = Modifier.testTag("${testTagState.origin}Title"),
             )
 
@@ -130,7 +131,7 @@ private fun Header(
         Icon(
             painter = painterResource(R.drawable.ic_maximize_24dp),
             contentDescription = null,
-            tint = colors.icon,
+            tint = colors.onContainer,
         )
     }
 }
@@ -138,7 +139,7 @@ private fun Header(
 @Composable
 private fun RepeatInfo(
     daysOfWeek: List<DayOfWeek>,
-    colors: HabitCardColors,
+    colors: HabitColorTokens,
     testTagState: TestTagState,
     modifier: Modifier = Modifier,
 ) {
@@ -150,13 +151,13 @@ private fun RepeatInfo(
         Icon(
             painter = painterResource(R.drawable.ic_repeat_16dp),
             contentDescription = null,
-            tint = colors.icon,
+            tint = colors.onContainer,
         )
         Text(
             text = daysOfWeek.toDaysOfWeekText(),
             style = HabitTrackerTypography.bodySmall,
             fontWeight = FontWeight.Normal,
-            color = HabitTrackerColors.textColor,
+            color = HabitTrackerTokens.onSurface,
             modifier = Modifier.testTag("${testTagState.origin}RepeatInformation"),
         )
     }
@@ -170,7 +171,7 @@ private fun Content(
     onAddTaskClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val iconColor = remember { getCardColors(color).icon }
+    val iconColor = color.tokens.onContainer
 
     Column(
         verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -240,14 +241,14 @@ fun TaskItem(
             Text(
                 text = name,
                 style = HabitTrackerTypography.bodySmall,
-                color = HabitTrackerColors.textColor,
+                color = HabitTrackerTokens.onSurface,
                 modifier = Modifier.testTag("${testTagState.origin}Task${testTagState.index}Name"),
             )
             Text(
                 text = time.toLocalizedTime(),
                 style = HabitTrackerTypography.caption,
                 fontWeight = FontWeight.Normal,
-                color = HabitTrackerColors.textColor,
+                color = HabitTrackerTokens.onSurface,
                 modifier = Modifier.testTag("${testTagState.origin}Task${testTagState.index}Time"),
             )
         }
@@ -267,11 +268,7 @@ private fun AddTaskSection(
     onAddTaskClick: () -> Unit,
     testTagState: TestTagState,
 ) {
-    val (textColor, iconColor) = when (color) {
-        ColorUI.GREEN -> HabitTrackerColors.green900 to HabitTrackerColors.green800
-        ColorUI.BLUE -> HabitTrackerColors.blue900 to HabitTrackerColors.blue800
-        ColorUI.PURPLE -> HabitTrackerColors.purple900 to HabitTrackerColors.purple800
-    }
+    val contentColor = color.tokens.onContainer
 
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -286,14 +283,14 @@ private fun AddTaskSection(
             Image(
                 painter = painterResource(R.drawable.ic_alert_16dp),
                 contentDescription = null,
-                colorFilter = ColorFilter.tint(iconColor),
+                colorFilter = ColorFilter.tint(contentColor),
                 modifier = Modifier.size(16.dp),
             )
 
             Text(
                 text = stringResource(R.string.habit_list_screen_no_tasks_for_habit_warning_message),
                 style = HabitTrackerTypography.bodySmall,
-                color = textColor,
+                color = contentColor,
             )
         }
 
@@ -306,44 +303,6 @@ private fun AddTaskSection(
         )
     }
 }
-
-//region --- Helper Methods ---
-private data class HabitCardColors(
-    val background: Color,
-    val header: Color,
-    val ripple: Color,
-    val icon: Color,
-    val sectionTitle: Color,
-)
-
-private fun getCardColors(color: ColorUI): HabitCardColors {
-    return when (color) {
-        ColorUI.GREEN -> HabitCardColors(
-            background = HabitTrackerColors.green50,
-            header = HabitTrackerColors.softGreen,
-            ripple = HabitTrackerColors.green500,
-            icon = HabitTrackerColors.green700,
-            sectionTitle = HabitTrackerColors.green700,
-        )
-
-        ColorUI.BLUE -> HabitCardColors(
-            background = HabitTrackerColors.blue50,
-            header = HabitTrackerColors.softBlue,
-            ripple = HabitTrackerColors.blue500,
-            icon = HabitTrackerColors.blue700,
-            sectionTitle = HabitTrackerColors.blue700,
-        )
-
-        ColorUI.PURPLE -> HabitCardColors(
-            background = HabitTrackerColors.purple50,
-            header = HabitTrackerColors.softPurple,
-            ripple = HabitTrackerColors.purple500,
-            icon = HabitTrackerColors.purple700,
-            sectionTitle = HabitTrackerColors.purple700,
-        )
-    }
-}
-//endregion
 
 //region --- Previews ---
 private data class HabitCardPreviewData(

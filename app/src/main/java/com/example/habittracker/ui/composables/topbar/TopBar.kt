@@ -16,7 +16,6 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarColors
 import androidx.compose.material3.TopAppBarDefaults.pinnedScrollBehavior
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -28,7 +27,8 @@ import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.dp
 import com.example.habittracker.R
 import com.example.habittracker.ui.screens.habits.model.ColorUI
-import com.example.habittracker.ui.theme.HabitTrackerColors
+import com.example.habittracker.ui.screens.habits.model.tokens
+import com.example.habittracker.ui.theme.HabitTrackerTokens
 import com.example.habittracker.ui.theme.HabitTrackerTypography
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -46,7 +46,7 @@ fun TopBar(
     actionButton: @Composable RowScope.(onClick: () -> Unit) -> Unit = { onClick -> AddButton(onClick) },
     onNavigationIconClick: () -> Unit = {},
     onActionButtonClick: () -> Unit = {},
-    navigationIconColor: Color = HabitTrackerColors.blue800,
+    navigationIconColor: Color = HabitTrackerTokens.onSurface,
     modifier: Modifier = Modifier,
 ) {
     TopAppBar(
@@ -56,13 +56,13 @@ fun TopBar(
         scrollBehavior = pinnedScrollBehavior(),
         colors =
             TopAppBarColors(
-                containerColor = HabitTrackerColors.backgroundColor,
-                scrolledContainerColor = HabitTrackerColors.backgroundColor,
-                navigationIconContentColor = HabitTrackerColors.green500,
-                titleContentColor = HabitTrackerColors.textColor,
-                actionIconContentColor = HabitTrackerColors.green500,
+                containerColor = HabitTrackerTokens.surface,
+                scrolledContainerColor = HabitTrackerTokens.surface,
+                navigationIconContentColor = HabitTrackerTokens.primary,
+                titleContentColor = HabitTrackerTokens.onSurface,
+                actionIconContentColor = HabitTrackerTokens.primary,
             ),
-        modifier = modifier.background(HabitTrackerColors.backgroundColor),
+        modifier = modifier.background(HabitTrackerTokens.surface),
     )
 }
 
@@ -84,19 +84,9 @@ fun GradientTopBar(
     color: ColorUI,
     modifier: Modifier = Modifier,
 ) {
-    val iconColor = when (color) {
-        ColorUI.BLUE -> HabitTrackerColors.blue800
-        ColorUI.GREEN -> HabitTrackerColors.green800
-        ColorUI.PURPLE -> HabitTrackerColors.purple800
-    }
+    val iconColor = color.tokens.onContainer
 
-    val (backgroundTopColor, backgroundBottomColor) = remember {
-        when (color) {
-            ColorUI.BLUE -> HabitTrackerColors.blue200 to HabitTrackerColors.softBlue
-            ColorUI.GREEN -> HabitTrackerColors.green200 to HabitTrackerColors.softGreen
-            ColorUI.PURPLE -> HabitTrackerColors.purple100 to HabitTrackerColors.softPurple
-        }
-    }
+    val (backgroundTopColor, backgroundBottomColor) = color.tokens.containerStrong to color.tokens.container
 
     val backgroundGradient = Brush.verticalGradient(
         colors = listOf(backgroundTopColor, backgroundBottomColor),
@@ -110,9 +100,9 @@ fun GradientTopBar(
         colors =
             TopAppBarColors(
                 containerColor = Color.Transparent,
-                scrolledContainerColor = HabitTrackerColors.backgroundColor,
+                scrolledContainerColor = HabitTrackerTokens.surface,
                 navigationIconContentColor = iconColor,
-                titleContentColor = HabitTrackerColors.textColor,
+                titleContentColor = HabitTrackerTokens.onSurface,
                 actionIconContentColor = iconColor,
             ),
         modifier = modifier.background(backgroundGradient),
@@ -125,14 +115,14 @@ private fun Title(title: String) {
     Text(
         text = title,
         style = HabitTrackerTypography.headline4,
-        color = HabitTrackerColors.textColor,
+        color = HabitTrackerTokens.onSurface,
     )
 }
 
 @Composable
 private fun CollapseIcon(
     onClick: () -> Unit,
-    color: Color = HabitTrackerColors.blue800,
+    color: Color = HabitTrackerTokens.onSurface,
 ) {
     IconButton(onClick = onClick) {
         Icon(
@@ -151,15 +141,15 @@ private fun AddButton(onClick: () -> Unit) {
         shape = RoundedCornerShape(16.dp),
         colors =
             buttonColors(
-                containerColor = HabitTrackerColors.green500,
-                contentColor = HabitTrackerColors.backgroundColor,
+                containerColor = HabitTrackerTokens.action,
+                contentColor = HabitTrackerTokens.onAction,
             ),
         modifier = Modifier.heightIn(48.dp),
     ) {
         Image(
             painter = painterResource(R.drawable.ic_plus_24dp),
             contentDescription = null,
-            colorFilter = ColorFilter.tint(HabitTrackerColors.backgroundColor),
+            colorFilter = ColorFilter.tint(HabitTrackerTokens.onAction),
             modifier = Modifier.size(24.dp),
         )
     }

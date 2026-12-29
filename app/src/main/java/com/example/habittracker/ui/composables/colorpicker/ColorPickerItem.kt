@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
@@ -16,7 +15,7 @@ import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.dp
 import com.example.habittracker.ui.screens.habits.model.ColorUI
-import com.example.habittracker.ui.theme.HabitTrackerColors
+import com.example.habittracker.ui.screens.habits.model.tokens
 import com.example.habittracker.ui.utils.compose.thenIf
 import com.example.habittracker.ui.utils.testTags.TestTagState
 
@@ -30,13 +29,7 @@ fun ColorPickerItem(
 ) {
     val shape = RoundedCornerShape(16.dp)
 
-    val (backgroundColor, borderColor) = remember {
-        when (color) {
-            ColorUI.GREEN -> HabitTrackerColors.green300 to HabitTrackerColors.green600
-            ColorUI.BLUE -> HabitTrackerColors.blue300 to HabitTrackerColors.blue600
-            ColorUI.PURPLE -> HabitTrackerColors.purple200 to HabitTrackerColors.purple500
-        }
-    }
+    val (backgroundColor, borderColor) = color.tokens.accent to color.tokens.onContainer
 
     Box(
         modifier = modifier

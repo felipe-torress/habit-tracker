@@ -22,7 +22,7 @@ import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.dp
 import com.example.habittracker.R
-import com.example.habittracker.ui.theme.HabitTrackerColors
+import com.example.habittracker.ui.theme.HabitTrackerTokens
 import com.example.habittracker.ui.theme.HabitTrackerTypography
 import com.example.habittracker.ui.utils.previews.DefaultBackgroundPreview
 import com.example.habittracker.ui.utils.testTags.TestTagState
@@ -63,19 +63,19 @@ fun HabitTrackerTextField(
             },
             colors = TextFieldDefaults.colors(
                 // background colors
-                focusedContainerColor = HabitTrackerColors.softGreen,
-                unfocusedContainerColor = HabitTrackerColors.softGreen,
-                disabledContainerColor = HabitTrackerColors.softGreen,
+                focusedContainerColor = HabitTrackerTokens.primarySurface,
+                unfocusedContainerColor = HabitTrackerTokens.primarySurface,
+                disabledContainerColor = HabitTrackerTokens.primarySurface,
                 // text color
-                focusedTextColor = HabitTrackerColors.green900,
-                unfocusedTextColor = HabitTrackerColors.green900,
-                disabledTextColor = HabitTrackerColors.green900,
+                focusedTextColor = HabitTrackerTokens.onPrimaryContainer,
+                unfocusedTextColor = HabitTrackerTokens.onPrimaryContainer,
+                disabledTextColor = HabitTrackerTokens.onPrimaryContainer,
                 // cursor color
-                cursorColor = HabitTrackerColors.green900,
+                cursorColor = HabitTrackerTokens.onPrimaryContainer,
                 // label color
-                focusedLabelColor = HabitTrackerColors.green900,
-                unfocusedLabelColor = HabitTrackerColors.green900,
-                disabledLabelColor = HabitTrackerColors.green900,
+                focusedLabelColor = HabitTrackerTokens.onPrimaryContainer,
+                unfocusedLabelColor = HabitTrackerTokens.onPrimaryContainer,
+                disabledLabelColor = HabitTrackerTokens.onPrimaryContainer,
                 // indicator color
                 focusedIndicatorColor = Color.Transparent,
                 unfocusedIndicatorColor = Color.Transparent,
@@ -98,7 +98,7 @@ private fun Placeholder(
     Text(
         text = placeholder,
         style = HabitTrackerTypography.bodyLarge,
-        color = HabitTrackerColors.green600,
+        color = HabitTrackerTokens.onSurfaceVariant,
         modifier = modifier.testTag("${testTagState.origin}Placeholder"),
     )
 }
@@ -120,7 +120,7 @@ private fun Label(
                 Icon(
                     painter = painterResource(iconResId),
                     contentDescription = null,
-                    tint = HabitTrackerColors.green700,
+                    tint = HabitTrackerTokens.onPrimaryContainer,
                     modifier = Modifier
                         .size(16.dp)
                         .testTag("${testTagState.origin}LabelIcon"),
@@ -130,7 +130,7 @@ private fun Label(
             Text(
                 text = label,
                 style = HabitTrackerTypography.bodyLarge,
-                color = HabitTrackerColors.green700,
+                color = HabitTrackerTokens.onPrimaryContainer,
                 modifier = Modifier.testTag("${testTagState.origin}LabelText"),
             )
         }

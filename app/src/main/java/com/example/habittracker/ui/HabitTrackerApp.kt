@@ -24,7 +24,7 @@ import androidx.navigation.NavDestination.Companion.hierarchy
 import com.example.habittracker.navigation.HabitTrackerNavHost
 import com.example.habittracker.navigation.TopLevelDestination
 import com.example.habittracker.ui.composables.bottombar.HabitTrackerBottomBar
-import com.example.habittracker.ui.theme.HabitTrackerColors
+import com.example.habittracker.ui.theme.HabitTrackerTokens
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
@@ -50,7 +50,7 @@ fun HabitTrackerApp(
 
     Scaffold(
         modifier = Modifier.semantics { testTagsAsResourceId = true },
-        containerColor = HabitTrackerColors.backgroundColor,
+        containerColor = HabitTrackerTokens.surface,
         bottomBar = {
             HabitTrackerBottomBar(
                 destinations = appState.topLevelDestinations,

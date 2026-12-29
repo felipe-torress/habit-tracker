@@ -36,9 +36,8 @@ import com.example.habittracker.ui.screens.habits.add.task.TaskEntryFlow
 import com.example.habittracker.ui.screens.habits.details.HabitDetailsDialogType.Companion.getDialogResources
 import com.example.habittracker.ui.screens.habits.details.composables.Header
 import com.example.habittracker.ui.screens.habits.details.sections.tasksSection
-import com.example.habittracker.ui.screens.habits.model.ColorUI
 import com.example.habittracker.ui.screens.habits.model.HabitUIData
-import com.example.habittracker.ui.theme.HabitTrackerColors
+import com.example.habittracker.ui.screens.habits.model.tokens
 import com.example.habittracker.ui.utils.di.activityHiltViewModel
 import com.example.habittracker.ui.utils.previews.Mocks
 import com.example.habittracker.ui.utils.testTags.TestTagState
@@ -79,11 +78,7 @@ fun HabitDetailsRoute(
         // Set custom Status Bar color
         if (habitUIState is HabitDetailsUIState.Success) {
             val habit = (habitUIState as HabitDetailsUIState.Success).habit
-            val color = when (habit.color) {
-                ColorUI.BLUE -> HabitTrackerColors.blue200
-                ColorUI.GREEN -> HabitTrackerColors.green200
-                ColorUI.PURPLE -> HabitTrackerColors.purple100
-            }
+            val color = habit.color.tokens.containerStrong
             mainActivityViewModel.updateStatusBarColor(color)
         }
 
