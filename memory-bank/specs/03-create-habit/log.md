@@ -138,3 +138,46 @@ entry that names the old one.
 - **What happened:** the requester approved the spec, with 30 criteria. It includes optional
   tasks, the new font, the dark theme and both languages.
 - **Evidence:** in the chat, for the version of the commit `43b1758`
+
+## L-15 · The design starts from scratch, on its own page
+
+- **When:** 2026-12-28T23:42:54-03:00
+- **Type:** finding
+- **What happened:** the requester asked for the design of this spec to start from scratch, on a
+  new page of the Figma file with all its scenarios and screens. The agent understood it as:
+  every screen of the spec is drawn again there, in light and dark, with the components,
+  variables and visual rules that exist. The older screens in "Screens" and "Screens · Dark"
+  stay untouched until the approval.
+- **Evidence:** in the chat
+
+## L-16 · The design builds on the screens that exist
+
+- **When:** 2026-12-28T23:47:56-03:00
+- **Type:** finding
+- **What happened:** the requester asked to reuse the current screens, light and dark, and build
+  on them. This corrects L-15, where every screen was drawn again. The new page stays: the
+  current screens are copied to it and changed there, and the originals stay untouched.
+- **Evidence:** in the chat
+
+## L-17 · Components stay on the Components page
+
+- **When:** 2026-12-28T23:51:24-03:00
+- **Type:** finding
+- **What happened:** the requester saw many components being created on the page of the spec, and
+  asked for them to be centralized on the Components page, and for the available ones to be
+  reused. The page of the spec keeps only screens. A new component needs a reason.
+- **Evidence:** in the chat
+
+## L-18 · Design ready for approval
+
+- **When:** 2026-12-28T23:59:23-03:00
+- **Type:** finding
+- **What happened:** the designer finished 26 screens, each in light and dark, on the page
+  "03 · Create a habit" of the Figma file, and filled in the screens, states and texts of
+  `spec.md`. The screens were built from copies of the current ones. The new components are on
+  the Components page, and none is left on the page of the spec. Every section was looked at
+  again, in both themes, and every text of today is covered, except `app_name`, which is a
+  question for the requester. Not checked: the flow as a prototype, and the Portuguese texts in
+  the layout. The white check on the blue circle, in dark, has a contrast of 2.8:1, below the
+  3:1 for icons. It comes from the current design.
+- **Evidence:** the links in "Screens" of `spec.md`

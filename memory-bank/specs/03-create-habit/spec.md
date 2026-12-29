@@ -334,32 +334,42 @@ Then every text of the app is in English, the days of the week and TalkBack incl
 
 ## Screens
 
-| Screen | Figma |
-| --- | --- |
-| Habits, in dark | [66:2112](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=66-2112) |
-| New habit, in dark | [66:2681](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=66-2681) |
-| Make it easier, in dark | [66:2587](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=66-2587) |
-| Habits | [9:987](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=9-987) |
-| New habit | [48:1496](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=48-1496) |
-| Make it easier | [33:957](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=33-957) |
-| Habits with no habits yet | To be designed |
-| A card with neither preparation step nor trigger | To be designed |
-| New habit: nothing filled in | To be designed |
-| "Write your own": the open field | To be designed |
-| "Your plan" as lines | To be designed. It replaces the sentence in 33:957 |
-| Tasks in "Make it easier" and on the cards | To be designed |
-| Adding and editing a task, without days | To be designed |
-| Discard warning | To be designed |
-| The form when editing | To be designed |
-| The form when saving fails | To be designed |
-| Habit details, with and without tasks | To be designed. Spec 04 replaces it later |
+All of them are on one page of the Figma file, [03 · Create a habit](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=105-1895), in the order of the flow.
 
-Every screen to be designed is made in light and dark. The colors for errors and for disabled
-parts have no dark value in Figma yet, and get one in the design. Home, Progress and Profile are
-still empty screens: they only take the dark colors.
+| Screen | Light | Dark |
+| --- | --- | --- |
+| 1a · Habits, no habits yet | [111:2038](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=111-2038) | [112:3266](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=112-3266) |
+| 1b · Habits: preparation step, only trigger, neither, with tasks | [111:2162](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=111-2162) | [112:3279](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=112-3279) |
+| 2a · New habit, nothing filled in | [111:2331](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=111-2331) | [112:3294](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=112-3294) |
+| 2b · New habit, typing the name | [111:2432](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=111-2432) | [112:3330](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=112-3330) |
+| 2c · New habit, choosing the time | [111:2535](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=111-2535) | [112:3366](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=112-3366) |
+| 2d · New habit, filled in | [111:2681](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=111-2681) | [112:3448](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=112-3448) |
+| 2e · New habit, choosing the days | [111:2779](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=111-2779) | [112:3483](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=112-3483) |
+| 3a · Make it easier, nothing selected | [111:2876](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=111-2876) | [112:3521](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=112-3521) |
+| 3b · "Write your own", the open field | [111:2985](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=111-2985) | [112:3557](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=112-3557) |
+| 3c · Make it easier, one answer and "Your plan" | [111:3110](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=111-3110) | [112:3596](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=112-3596) |
+| 3d · Make it easier, all filled in, with tasks | [111:3225](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=111-3225) | [112:3637](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=112-3637) |
+| 3e · Make it easier, could not save | [111:3360](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=111-3360) | [112:3684](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=112-3684) |
+| 4a · Add task, nothing filled in | [111:3479](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=111-3479) | [112:3732](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=112-3732) |
+| 4b · Add task, filled in | [111:3581](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=111-3581) | [112:3749](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=112-3749) |
+| 4c · Edit task | [111:3680](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=111-3680) | [112:3765](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=112-3765) |
+| 4d · Delete task, asking first | [111:3784](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=111-3784) | [112:3782](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=112-3782) |
+| 5a · Discard warning, for a new habit and for an edit | [111:3896](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=111-3896) | [112:3804](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=112-3804) |
+| 6a · Habit details, with tasks. Spec 04 replaces it later | [111:4002](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=111-4002) | [112:3844](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=112-3844) |
+| 6b · Habit details, no tasks | [111:4109](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=111-4109) | [112:3862](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=112-3862) |
+| 6c · Delete habit, asking first | [111:4206](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=111-4206) | [112:3878](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=112-3878) |
+| 7a · Edit habit, first step | [111:4322](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=111-4322) | [112:3901](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=112-3901) |
+| 7b · Edit habit, saved name too long | [111:4419](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=111-4419) | [112:3936](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=112-3936) |
+| 7c · Edit habit, second step | [111:4520](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=111-4520) | [112:3971](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=112-3971) |
+| 8a · Habits, 200% font | [111:4654](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=111-4654) | [112:4021](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=112-4021) |
+| 8b · New habit, 200% font | [111:4800](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=111-4800) | [112:4031](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=112-4031) |
+| 8c · Make it easier, 200% font | [111:4897](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=111-4897) | [112:4066](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=112-4066) |
 
-Where Figma differs from this spec, the spec wins: the cards have no count or bar, no "by
-18:00", and always "Night before" as the label of the preparation step.
+Frames taller than a phone show the whole content of a screen that scrolls. The main button stays
+fixed at the bottom of the phone. Home, Progress and Profile are still empty screens: they only
+take the dark colors.
+
+Where Figma differs from this spec, the spec wins.
 
 ### Flow
 
@@ -441,7 +451,7 @@ It is hidden while nothing is selected on this step.
 ### Suggestions
 
 They are inside the app and need no internet. The group comes from words in the name, ignoring
-accents and capital letters. The final words are approved with the design.
+accents and capital letters. The final words, in both languages, are in "App texts".
 
 | Group | Words in the name | Night before | 2-minute version |
 | --- | --- | --- | --- |
@@ -459,42 +469,262 @@ both languages always work.
 
 | State | What the person sees |
 | --- | --- |
-| No habits yet | An invitation to create the first one |
-| Loading | As today |
-| Could not save | The form stays open with everything filled in, and a message |
-| Could not load a habit | As today |
+| No habits yet | An invitation to create the first one. The add button also shows its text, "Add habit", in the same corner. With one habit or more, it is only the icon (1a, 1b) |
+| Loading | As today: the same indicator, over `surface` |
+| "Continue" not available | The button is disabled, and a line above it says what is missing (2a) |
+| Typing | The field gets an outline and a counter. The counter hides when the person leaves the field (2b) |
+| Name over the limit | Typing stops at 40. A saved longer name shows a message only when edited, and "Continue" waits until it fits (7b) |
+| Could not save | The form stays open with everything filled in. A message appears above the button, with "Try again". It stays until the person tries again or changes something (3e) |
+| Could not load a habit | As today, with the texts of "App texts" |
+
+### Details of each screen
+
+**Cards**
+
+- The header has the name, and one line with the days, the time and the number of tasks, such as
+  "Mon, Wed, Fri · 18:00 · 2 tasks". With no tasks, the line ends in the time.
+- Below it, "Night before" and the preparation step, or "After" and the trigger. With neither, the
+  card is only the header.
+- Names and answers wrap to as many lines as they need. Nothing is cut with "…".
+
+**New habit**
+
+- The time field opens the time picker of today, in 24 hours. It opens at the time already chosen,
+  or at the current time. Nothing is filled in until the person taps "OK".
+- While the keyboard is open, the main button hides and the field in use scrolls into view.
+
+**Make it easier**
+
+- "Write your own" opens a field below the options of that question, with the keyboard. The round
+  button and the key of the keyboard both confirm. The answer becomes a selected option.
+- Tapping "Write your own" again opens the field with that text, to change it. Confirming an empty
+  field changes nothing.
+- The person has one answer of their own for each question. If they clear it, it stays as an option
+  until they leave the form.
+- "Your plan" has the name and the goal, and then "Night before", "After", "At" and "On hard days",
+  only the ones filled in. Tasks alone do not show it, as they are listed right above.
+- Days, options and "Your plan" take the color chosen for the habit. Figma shows them in blue.
+
+**Task**
+
+- The same screen adds and edits. Editing also has "Delete task", which asks first, as today.
+- The name has up to 40 characters, as the name of a habit. A longer one already saved is kept.
+- Tapping a task opens it. The whole row is the touch area.
+
+**Details**
+
+- The header keeps the wash of colors of today's design, with the color of the habit. Its deep color
+  goes behind all the text, and the header grows with a longer name or list of days.
+
+**Touch, font and TalkBack**
+
+- Every touch area has at least 48, even when the drawing is smaller, such as days and options.
+- At 200%, everything grows and wraps, except the labels of the tabs, which stop at 16.
+- A selected day or option also changes in shape: it has a fill, and options have a check.
+- A color, a day or an option is announced with its full name and whether it is selected. Icons with
+  no text use the names in "App texts".
+
+**Colors**
+
+| Figma | App | Light | Dark | Use |
+| --- | --- | --- | --- | --- |
+| `Schemes/Error` | `error` | `#DA0021` | `#F88A9A` | Message in a field, and the action that deletes or discards |
+| `Schemes/Error Container` | `errorContainer` | `#FEE6E9` | `#43121A` | Delete buttons |
+| `Schemes/On Error Container` | new | `#840014` | `#FAB0BB` | Text and icon of delete buttons |
+| `Action/Disabled Container` | `disabledContainer` | `#E9E9E9` | `#25292D` | Disabled button |
+| `Action/On Disabled Container` | `onDisabledContainer` | `#686868` | `#8C929A` | Its text |
+| `Schemes/Scrim` | new | `#000000` | `#000000` | Behind dialogs, at 40% |
+
+`error` changes in light, from `#F00024`, which does not reach a contrast of 4.5:1 for text.
+
+**Motion**
+
+| What | How long |
+| --- | --- |
+| Selecting a color, a day or an option | 150 ms, fading |
+| Opening the "Write your own" field | 200 ms, opening down |
+| "Your plan" showing, hiding or getting a line | 250 ms, opening and fading |
+| Between the two steps | 300 ms, sliding |
+| Dialogs and the message of a failed save | 200 ms, fading |
+
+With less motion on the phone, all of them become a fade of 150 ms.
 
 ## App texts
 
-The app shows both languages. Two groups of texts enter here with the design approval: the ones
-of the screens to be designed, and the English of the texts that stay from today, such as the
-tabs and the dialogs. The Portuguese ones that stay are corrected to follow the glossary.
+The app shows both languages. The numbers are the ones of the frames in "Screens". The texts marked
+"Today" already exist: they get an English version, and the Portuguese here replaces the current one.
+
+### Habits
 
 | Key | English | Portuguese | Screen |
 | --- | --- | --- | --- |
-| `habit_form_title_new` | New habit | Novo hábito | 48:1496 |
-| `habit_form_name_label` | Name | Nome | 48:1496 |
-| `habit_form_goal_label` | Daily goal | Meta do dia | 48:1496 |
-| `habit_form_color_title` | Color | Cor | 48:1496 |
-| `habit_form_days_title` | Days | Dias | 48:1496 |
-| `habit_form_time_title` | Time | Horário | 48:1496 |
-| `habit_form_continue` | Continue | Continuar | 48:1496 |
-| `days_every_day` | Every day | Todos os dias | 48:1496 |
-| `days_weekdays` | Weekdays | Dias de semana | 48:1496 |
-| `days_weekends` | Weekends | Fins de semana | 48:1496 |
-| `habit_easier_title` | Make it easier | Deixe mais fácil | 33:957 |
-| `habit_easier_prep_question` | What can you set up the night before? | O que deixar pronto na véspera? | 33:957 |
-| `habit_easier_trigger_question` | After which moment? | Depois de qual momento? | 33:957 |
-| `habit_easier_hard_days_question` | What about hard days? | E nos dias difíceis? | 33:957 |
-| `habit_easier_hard_days_hint` | A 2-minute version keeps the habit alive. | Uma versão de 2 minutos mantém o hábito vivo. | 33:957 |
-| `habit_easier_write_own` | Write your own | Escrever outro | 33:957 |
-| `habit_easier_plan_title` | Your plan | Seu plano | 33:957 |
-| `habit_easier_save` | Save habit | Salvar hábito | 33:957 |
-| `habit_card_prep_label` | Night before | Na véspera | 9:987 |
-| Words for walking | walk | caminhar, caminhada, andar | 33:957 |
-| Words for meditating | meditate | meditar, meditação | 33:957 |
-| Words for water | water | água | 33:957 |
-| Words for reading | read, book | ler, leitura, livro | 33:957 |
+| `habits_add` | Add habit | Adicionar hábito | 1a, and TalkBack in 1b |
+| `habits_empty_title` | Start with one small habit | Comece com um hábito pequeno | 1a |
+| `habits_empty_description` | One simple action, such as a short walk. You can make it easier along the way. | Uma ação simples, como uma caminhada curta. Você pode deixar mais fácil ao longo do caminho. | 1a |
+| `habit_card_prep_label` | Night before | Na véspera | 1b |
+| `habit_card_trigger_label` | After | Depois de | 1b |
+| `habit_card_tasks (one)` | %d task | %d tarefa | 1b |
+| `habit_card_tasks (other)` | %d tasks | %d tarefas | 1b |
+| `days_every_day` | Every day | Todos os dias | 1b, 2d |
+| `days_weekdays` | Weekdays | Dias de semana | 1b, 7a |
+| `days_weekends` | Weekends | Fins de semana | 2e |
+
+### New habit and edit habit
+
+| Key | English | Portuguese | Screen |
+| --- | --- | --- | --- |
+| `habit_form_title_new` | New habit | Novo hábito | 2a |
+| `habit_form_title_edit` | Edit habit | Editar hábito | 7a, and TalkBack on the pencil in 6a |
+| `habit_form_name_label` | Name | Nome | 2a, 4a |
+| `habit_form_name_placeholder` | What do you want to do? | O que você quer fazer? | 2a, 4a |
+| `habit_form_name_too_long` | Use up to %d characters. | Use até %d caracteres. | 7b |
+| `habit_form_goal_label` | Daily goal | Meta do dia | 2a |
+| `habit_form_goal_placeholder` | Optional, like 20 min in the park | Opcional, como 20 min no parque | 2a |
+| `habit_form_color_title` | Color | Cor | 2a |
+| `habit_form_days_title` | Days | Dias | 2a |
+| `habit_form_time_title` | Time | Horário | 2a, 4a |
+| `habit_form_time_placeholder` | Choose a time | Escolha um horário | 2a, 4a |
+| `habit_form_missing` | Fill in the name and the time to continue. | Preencha o nome e o horário para continuar. | 2a |
+| `habit_form_continue` | Continue | Continuar | 2a |
+| `habit_form_discard_title` | Discard changes? | Descartar alterações? | 5a |
+| `habit_form_discard_description` | What you changed here will not be saved. | O que você mudou aqui não será salvo. | 5a |
+| `habit_form_discard_confirm` | Discard | Descartar | 5a |
+| `habit_form_discard_dismiss` | Keep editing | Continuar editando | 5a |
+
+### Make it easier
+
+| Key | English | Portuguese | Screen |
+| --- | --- | --- | --- |
+| `habit_easier_title` | Make it easier | Deixe mais fácil | 3a |
+| `habit_easier_prep_question` | What can you set up the night before? | O que deixar pronto na véspera? | 3a |
+| `habit_easier_trigger_question` | After which moment? | Depois de qual momento? | 3a |
+| `habit_easier_hard_days_question` | What about hard days? | E nos dias difíceis? | 3a |
+| `habit_easier_hard_days_hint` | A 2-minute version keeps the habit alive. | Uma versão de 2 minutos mantém o hábito vivo. | 3a |
+| `habit_easier_write_own` | Write your own | Escrever outro | 3a, 3b |
+| `habit_easier_tasks_title` | Tasks | Tarefas | 3a, 6a |
+| `habit_easier_tasks_hint` | Optional. Small steps, each with its own time. | Opcional. Pequenos passos, cada um com seu horário. | 3a |
+| `habit_easier_plan_title` | Your plan | Seu plano | 3c |
+| `habit_easier_plan_prep` | Night before: %s | Na véspera: %s | 3d |
+| `habit_easier_plan_trigger` | After: %s | Depois de: %s | 3c |
+| `habit_easier_plan_time` | At: %s | Horário: %s | 3c |
+| `habit_easier_plan_hard_days` | On hard days: %s | Nos dias difíceis: %s | 3d |
+| `habit_easier_save` | Save habit | Salvar hábito | 3a, 7c |
+| `habit_form_save_failed` | The habit was not saved. Everything you filled in is still here. | O hábito não foi salvo. Tudo o que você preencheu continua aqui. | 3e |
+
+### Task and habit details
+
+The ones that start with `task_entry_`, `habit_details_` or `dialog_` are "Today".
+
+| Key | English | Portuguese | Screen |
+| --- | --- | --- | --- |
+| `task_entry_screen_toolbar_title_add` | Add task | Adicionar tarefa | 4a |
+| `task_entry_screen_toolbar_title_edit` | Edit task | Editar tarefa | 4c |
+| `task_form_same_days` | It happens on the same days as the habit. | Acontece nos mesmos dias do hábito. | 4a |
+| `task_form_missing` | Fill in the name and the time to add it. | Preencha o nome e o horário para adicionar. | 4a |
+| `task_entry_screen_confirm_add_task_button_title_add` | Add task | Adicionar tarefa | 3a, 4a, 6a |
+| `task_entry_screen_confirm_add_task_button_title_edit` | Save task | Salvar tarefa | 4c |
+| `task_entry_screen_delete_task_button_title` | Delete task | Excluir tarefa | 4c |
+| `task_delete_title` | Delete task? | Excluir tarefa? | 4d |
+| `task_entry_screen_delete_task_dialog_description` | This cannot be undone. | Esta ação não pode ser desfeita. | 4d |
+| `habit_details_tasks_empty` | No tasks yet. If small steps help, add the first one. | Nenhuma tarefa ainda. Se pequenos passos ajudarem, adicione a primeira. | 6b |
+| `habit_details_screen_delete_button_title` | Delete habit | Excluir hábito | 6a |
+| `habit_details_screen_delete_habit_dialog_title` | Delete habit? | Excluir hábito? | 6c |
+| `habit_details_screen_delete_habit_dialog_description` | Its tasks are deleted too. This cannot be undone. | As tarefas dele também serão excluídas. Esta ação não pode ser desfeita. | 6c |
+| `habit_details_screen_load_habit_failed_dialog_title` | This habit could not be opened | Não foi possível abrir o hábito | As today |
+| `habit_details_screen_load_habit_failed_dialog_description` | Try again in a moment. | Tente de novo daqui a pouco. | As today |
+
+### Tabs, dialogs and other texts of today
+
+| Key | English | Portuguese | Screen |
+| --- | --- | --- | --- |
+| `home_tab_title` | Home | Início | 1a |
+| `habits_tab_title` | Habits | Hábitos | 1a, title and tab |
+| `progress_tab_title` | Progress | Progresso | 1a |
+| `profile_tab_title` | Profile | Perfil | 1a |
+| `home_screen_toolbar_title` | Hello, %s | Olá, %s | Home |
+| `progress_screen_toolbar_title` | Your progress | Seu progresso | Progress |
+| `progress_indicator_text` | %1$s/%2$s | %1$s/%2$s | As today |
+| `time_picker_dialog_title` | Choose a time | Escolha um horário | 2c |
+| `dialog_generic_title` | Something went wrong | Algo deu errado | As today |
+| `dialog_generic_description` | It was not possible to do this now. | Não foi possível fazer isso agora. | As today |
+| `dialog_generic_try_again_description` | It was not possible to do this now. Try again in a moment. | Não foi possível fazer isso agora. Tente de novo daqui a pouco. | As today |
+| `dialog_delete_generic_title` | Delete? | Excluir? | As today |
+| `dialog_delete_generic_description` | This cannot be undone. | Esta ação não pode ser desfeita. | As today |
+| `dialog_text_cancel` | Cancel | Cancelar | 2c, 4d, 6c |
+| `dialog_text_ok` | OK | OK | 2c |
+| `dialog_text_save` | Save | Salvar | As today |
+| `dialog_text_try_again` | Try again | Tentar de novo | 3e |
+| `dialog_text_delete` | Delete | Excluir | 4d, 6c |
+
+### Only for TalkBack
+
+| Key | English | Portuguese | Screen |
+| --- | --- | --- | --- |
+| `a11y_back` | Back | Voltar | 2a, 3a, 4a |
+| `a11y_close` | Close | Fechar | 6a |
+| `a11y_color_blue` | Blue | Azul | 2a |
+| `a11y_color_green` | Green | Verde | 2a |
+| `a11y_color_purple` | Purple | Roxo | 2a |
+| `a11y_use_answer` | Use this answer | Usar esta resposta | 3b |
+| `a11y_edit_item` | Edit %s | Editar %s | 3d, 6a |
+| `a11y_counter` | %1$d of %2$d characters | %1$d de %2$d caracteres | 2b |
+| `a11y_time_typing` | Type the time | Digitar o horário | 2c |
+| `a11y_time_clock` | Choose on the clock | Escolher no relógio | 2c |
+
+### Days of the week
+
+They come from the system, in the language of the app and never of the phone, starting on Monday.
+
+| Use | English | Portuguese |
+| --- | --- | --- |
+| Circles in the form | M T W T F S S | S T Q Q S S D |
+| List, in the form and the cards | Mon, Tue, Wed, Thu, Fri, Sat, Sun | Seg, Ter, Qua, Qui, Sex, Sáb, Dom |
+| TalkBack | Monday, Tuesday, … | Segunda-feira, terça-feira, … |
+
+### Suggestions
+
+| Group | Question | English | Portuguese |
+| --- | --- | --- | --- |
+| Walking | Night before | Shoes and clothes by the door | Tênis e roupa perto da porta |
+| Walking | Night before | Charge headphones | Carregar o fone |
+| Walking | 2-minute version | Walk to the corner | Caminhar até a esquina |
+| Walking | 2-minute version | Just put on shoes | Só calçar o tênis |
+| Meditating | Night before | Leave the cushion out | Deixar a almofada à vista |
+| Meditating | Night before | Choose the audio | Escolher o áudio |
+| Meditating | 2-minute version | Take three deep breaths | Respirar fundo três vezes |
+| Meditating | 2-minute version | Sit for one minute | Sentar por um minuto |
+| Water | Night before | Fill the bottle | Encher a garrafa |
+| Water | Night before | Leave a glass on the table | Deixar um copo na mesa |
+| Water | 2-minute version | Drink one glass | Beber um copo |
+| Water | 2-minute version | Take one sip | Tomar um gole |
+| Reading | Night before | Book on the pillow | Livro no travesseiro |
+| Reading | Night before | Charge the e-reader | Carregar o leitor digital |
+| Reading | 2-minute version | Read one page | Ler uma página |
+| Reading | 2-minute version | Open the book | Abrir o livro |
+| Anything else | Night before | Leave what you need in sight | Deixar à vista o que vai usar |
+| Anything else | Night before | Choose the place | Escolher o lugar |
+| Anything else | 2-minute version | Do it for two minutes | Fazer por dois minutos |
+| Anything else | 2-minute version | Do only the first step | Fazer só o primeiro passo |
+| All | Trigger | Brush my teeth | Escovar os dentes |
+| All | Trigger | Have coffee | Tomar café |
+| All | Trigger | Wake up | Acordar |
+
+| Words that choose the group | English | Portuguese |
+| --- | --- | --- |
+| Walking | walk | caminhar, caminhada, andar |
+| Meditating | meditate | meditar, meditação |
+| Water | water | água |
+| Reading | read, book | ler, leitura, livro |
+
+### No longer used
+
+These leave with the screens they belonged to: every `add_habit_screen_*`, every `rename_habit_*`,
+`habit_card_tasks_header_title`, `habit_list_screen_no_habits_placeholder_title`,
+`habit_list_screen_no_tasks_for_habit_warning_message`, `habit_details_screen_toolbar_title`,
+`habit_details_screen_tasks_section_title`, `habit_details_screen_tasks_section_description`,
+`habit_details_screen_task_card_weekly_goal`, `task_entry_screen_task_name_text_field_label`,
+`task_entry_screen_task_name_text_field_placeholder`, `task_entry_screen_days_of_week_section_title`,
+`task_entry_screen_time_picker_label` and `task_entry_screen_time_picker_placeholder`.
 
 ## Out of scope
 

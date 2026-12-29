@@ -3,10 +3,10 @@
   "branch": "feature/03-create-habit",
   "target_branch": "develop",
   "pull_request": null,
-  "updated_at": "2026-12-28T23:24:29-03:00",
+  "updated_at": "2026-12-28T23:59:23-03:00",
   "design_required": true,
   "phase": "design",
-  "status": "in_progress",
+  "status": "waiting_approval",
   "approvals": {
     "spec": "2026-12-28T23:24:29-03:00",
     "design": null,
@@ -16,5 +16,5 @@
   "tasks": {},
   "last_check": null,
   "blocker": null,
-  "next_step": "figma-designer creates the screens marked \"To be designed\" in spec.md, in light and dark, and writes the texts in both languages. Then the requester approves them"
+  "next_step": "The requester reviews the 26 screens, in light and dark, and the texts in both languages, linked in spec.md, and answers whether app_name becomes Todia. After the approval, fill in approvals.design and start plan-spec"
 }
