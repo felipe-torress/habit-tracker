@@ -1473,3 +1473,39 @@ entry that names the old one.
 - **What happened:** the new step of `03-create-habit.yaml` and `ChoicesAccessibilityTest.kt` were not listed.
 - **Evidence:** `criteria.json`
 - **Could have been caught by:** the last step of T-14
+
+## L-105 · T-15 done: a habit is not saved while a task screen opens, and a new text stays the answer
+
+- **When:** 2026-12-29T14:49:27-03:00
+- **Type:** task done
+- **What happened:**
+  - L-102: from the moment "Add task" or a task is tapped until the form is shown again, the form does not save ("Save habit"
+    and "Try again") and does not leave (arrow and back of the phone, S-39). The view model holds the flag, set where the task
+    screen is asked for and cleared by `onFormShown`, which the route calls on each resume of its entry
+    (`LifecycleResumeEffect`). It is not kept in the SavedStateHandle. A navigation that is dropped leaves the form not resumed,
+    so the next resume clears the flag too. A save tapped while the form comes back is ignored and works a moment later.
+  - The form stuck after a recreation: besides the save of L-102, one more path was found by reading. The arrow of the form,
+    tapped while the task screen was still coming in, left the form under it, and that way back is forgotten if the screen is
+    recreated. The same flag closes it. No save can end under a task screen now. `popWhenCurrent` stays as a safety net, also
+    used by the details and the task screen.
+  - S-37 is removed: no task can be confirmed during a save. `writeDraft` is gone, and the tasks use `updateDraft`. The test
+    `aTaskConfirmedDuringASaveThatFailsIsKept` called `addTask` in the middle of a save, an order that can no longer happen. It
+    was replaced by `tryAgainAskedAfterATaskStartsToOpenWaitsForTheReturn`, which also ends in a failed save that keeps the
+    task.
+  - L-103: a tap that only clears the answer, with a different, non-empty text in the field, leaves the field open (S-35).
+- **Evidence:**
+  - Failed before the fix and pass now: `aSaveAskedAfterATaskStartsToOpenWaitsForTheReturn`,
+    `aSaveAskedAfterATaskIsTappedWaitsForTheReturn`, `tryAgainAskedAfterATaskStartsToOpenWaitsForTheReturn`,
+    `theFormDoesNotLeaveWhileATaskOpens`, `aTextTypedStaysTheAnswerWhenTheOldOneIsOnlyCleared` and
+    `clearingTheOwnAnswerWhileAnotherIsTypedKeepsBothUntilTheTextIsConfirmed`. `onFormShown` was added empty first, so that
+    they compiled. The three tests of T-14 pass unchanged
+  - On the committed code: `ktlintFormat` (no change) and `ktlintCheck testDebugUnitTest assembleDebug assembleDebugAndroidTest`
+    passed, 130 unit tests, 0 failures
+  - Flows on emulator-5580, one run each, seconds: `03-create-habit` 176, `03-everything-is-saved` 211,
+    `03-tasks-from-details` 190, `03-edit-habit` 282; all passed, with an empty crash log
+  - By hand, with the animations at 10x: "Add task" then "Save habit" could not be produced. When the Android CLI read the
+    screen for the second tap, the task screen had already replaced the button (`no_matches`). After that, the task was
+    confirmed, the habit saved after the return, and the details showed the task. The scales are back to their old values
+  - Not run: the UI tests and the database tests (L-86). The other flows run in the validation. The wiring of
+    `onFormShown` in the route has no unit test: the flows that save after a task screen depend on it
+- **Assumptions:** S-35 (changed), S-37 (removed), S-39

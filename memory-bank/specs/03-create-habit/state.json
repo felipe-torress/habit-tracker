@@ -3,7 +3,7 @@
   "branch": "feature/03-create-habit",
   "target_branch": "develop",
   "pull_request": null,
-  "updated_at": "2026-12-29T14:29:26-03:00",
+  "updated_at": "2026-12-29T14:49:27-03:00",
   "design_required": true,
   "phase": "implement",
   "status": "in_progress",
@@ -28,13 +28,13 @@
     "T-12": "done",
     "T-13": "done",
     "T-14": "done",
-    "T-15": "in_progress"
+    "T-15": "done"
   },
   "last_check": {
-    "when": "2026-12-29T14:25:13-03:00",
-    "command": "ktlintFormat; ktlintCheck testDebugUnitTest assembleDebug assembleDebugAndroidTest; flows 03-create-habit, 03-discard, 03-closed-by-the-system, 03-everything-is-saved, 03-edit-habit, 03-delete-habit, 03-tasks-from-details (L-100). UI and database tests on the emulator: not run, by decision of the requester (L-86)",
+    "when": "2026-12-29T14:49:27-03:00",
+    "command": "ktlintFormat; ktlintCheck testDebugUnitTest assembleDebug assembleDebugAndroidTest; flows 03-create-habit, 03-everything-is-saved, 03-tasks-from-details, 03-edit-habit (L-105). UI and database tests on the emulator: not run, by decision of the requester (L-86)",
     "result": "passed"
   },
   "blocker": null,
-  "next_step": "Finish T-15, which fixes L-102 and L-103. Then review the fix and validate. Before the pull request, the conductor runs the database tests once (L-86). UI tests are skipped for now by decision of the requester. The medium problems (L-93 to L-97, L-81) go in the pull request. Assumptions to confirm there: S-1 to S-8, S-10 to S-17, S-20 to S-38"
+  "next_step": "Review T-15, then validate. Before the pull request, the conductor runs the database tests once (L-86). UI tests are skipped for now by decision of the requester. The medium problems (L-93 to L-97, L-81) go in the pull request. Assumptions to confirm there: S-1 to S-8, S-10 to S-17, S-20 to S-36, S-38 and S-39"
 }

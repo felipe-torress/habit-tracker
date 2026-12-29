@@ -24,6 +24,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.data.model.HabitColor
 import com.example.habittracker.ui.composables.dialogs.DialogCallbacks
@@ -65,6 +66,12 @@ fun HabitFormRoute(
             is HabitFormViewModel.HabitFormEvent.NavigateToTaskEntryEdit ->
                 navigateToTaskEntry(TaskEntryFlow.FormTask.Edit(event.taskId))
         }
+    }
+
+    // Resumed means shown: no task screen covers the form, and none is on its way
+    LifecycleResumeEffect(viewModel) {
+        viewModel.onFormShown()
+        onPauseOrDispose {}
     }
 
     // The back of the phone does what the arrow does: back a step, or leave, asking when something would be lost

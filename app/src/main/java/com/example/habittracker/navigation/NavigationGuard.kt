@@ -33,8 +33,7 @@ fun NavController.navigateOnce(
 
 /**
  * Pops the screen that asked, and only while it is the one on top, so it never closes two screens. A back from
- * a screen that another one covers, such as a save that ends under the task screen, waits until that screen is
- * shown again. A screen that was already closed is never shown again, so its back pops nothing.
+ * a screen that another one covers waits until that screen is shown again. A screen that was already closed is never shown again, so its back pops nothing.
  */
 fun NavController.popBackStackIfCurrent(asking: NavBackStackEntry) {
     popWhenCurrent(asking.lifecycle, isCurrent = { isStillCurrent(currentBackStackEntry, asking) }, pop = { popBackStack() })

@@ -383,7 +383,11 @@ request. Doubts with a high impact are not here: they stop the work.
 - **Question:** the field of a question is open with a text, and the person taps or clears an option of that question. What happens to the text?
 - **Why this answer:** the spec only says what happens on a save and on a back. The tap is the later choice, and the text is not lost without a sign, as in S-17. It is the one own answer of that question, so it replaces the one written before.
 - **Other option:** discard the typed text and keep the earlier own answer
-- **Affects:** T-14, `HabitFormViewModel.onAnswerClick`
+- **Changed by T-15:** a tap that only clears the selected answer, with a different, non-empty text in the field, is not a choice
+  against that text (L-103). The field stays open, the cleared answer stays as an option, and a save or a back turns the text into
+  the answer. The person has one own answer for each question, so when the cleared one was their own, the confirmed text takes
+  its place then, as the spec says. With the same text, or an empty field, or another option chosen, it is as written above.
+- **Affects:** T-14 and T-15, `HabitFormViewModel.onAnswerClick`
 - **To undo:** keep `written` as it was
 - **Answer:** none yet
 
@@ -400,7 +404,9 @@ request. Doubts with a high impact are not here: they stop the work.
 
 ## S-37 · A task confirmed during a save is kept in the draft
 
-- **Status:** waiting
+- **Status:** removed
+- **Removed:** by T-15. No save starts from the moment a task screen is asked for until the form is shown again, and no task
+  screen opens during a save. So no task can be confirmed during a save, and there is nothing left to confirm here.
 - **When:** 2026-12-29T14:25:13-03:00
 - **Question:** a task screen opened just before the save confirms a task. Is it written?
 - **Why this answer:** if the save fails, nothing is lost (C-19). If it succeeds, the form leaves and that task is not saved. It takes two taps at almost the same time.
@@ -418,4 +424,16 @@ request. Doubts with a high impact are not here: they stop the work.
 - **Other option:** a button, or a radio button with its own click action for the accessibility services
 - **Affects:** T-14, `OptionChip.kt`
 - **To undo:** change the role
+- **Answer:** none yet
+
+## S-39 · The arrow and the back of the phone wait for a task screen that is opening
+
+- **Status:** waiting
+- **When:** 2026-12-29T14:49:27-03:00
+- **Question:** what do they do from the moment a task screen is asked for until the form is shown again?
+- **Why this answer:** a form that left under the task screen would wait to be shown again, and a recreation of the screen
+  forgets that wait: the form would stay with no way out. It lasts only while the screen changes.
+- **Other option:** let them leave, and keep the pending way back in the view model
+- **Affects:** T-15, `HabitFormViewModel.onBackClick`
+- **To undo:** remove the check of `isTaskOpening` there
 - **Answer:** none yet

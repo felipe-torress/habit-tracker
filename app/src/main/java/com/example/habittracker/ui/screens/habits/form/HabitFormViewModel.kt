@@ -83,14 +83,9 @@ class HabitFormViewModel @Inject constructor(
         initialValue = draft.value.canContinue(),
     )
 
-    // A change made in the form. While a save runs there is none: what is on the screen is what is being saved
+    // A change to the draft. While a save runs there is none: what is on the screen is what is being saved
     private fun updateDraft(transform: (HabitFormDraft) -> HabitFormDraft) {
         if (_isSaving.value) return
-        writeDraft(transform)
-    }
-
-    // The tasks confirmed on their own screen are written even during a save, so a failed save does not lose them
-    private fun writeDraft(transform: (HabitFormDraft) -> HabitFormDraft) {
         savedStateHandle[KEY_DRAFT] = transform(draft.value)
         // A change ends the message of a failed save: it stays until a new try or a change
         _isSaveFailed.update { false }
@@ -161,16 +156,23 @@ class HabitFormViewModel @Inject constructor(
     //region --- Step two ---
     // Tapping the selected answer clears it. The person's own answer stays as an option until the form is left.
     // With the field of this question open, the tap wins: the field closes, and what was typed stays as the person's
-    // own option, not selected
+    // own option, not selected. A tap that only clears the answer chooses nothing, so a different text in the field
+    // stays there, to become the answer
     fun onAnswerClick(
         question: HabitQuestion,
         option: String,
     ) {
         val answer = draft.value.answerOf(question)
         val field = draft.value.ownField?.takeIf { it.question == question }
+        val typed = field?.text?.trim()?.ifEmpty { null }
+        val isClearing = answer.selected == option
+        if (isClearing && typed != null && typed != option) {
+            updateDraft { it.withAnswer(question, answer.copy(selected = null)) }
+            return
+        }
         val newAnswer = HabitAnswer(
-            selected = if (answer.selected == option) null else option,
-            written = field?.text?.trim()?.ifEmpty { null } ?: answer.written,
+            selected = if (isClearing) null else option,
+            written = typed ?: answer.written,
         )
         updateDraft {
             val answered = it.withAnswer(question, newAnswer)
@@ -217,15 +219,24 @@ class HabitFormViewModel @Inject constructor(
     //endregion
 
     //region --- Tasks of the form: they are saved with the habit ---
-    // No task screen opens while a save runs
-    fun onAddTaskClick() {
-        if (_isSaving.value) return
-        _uiEvent.send(HabitFormEvent.NavigateToTaskEntryAdd)
+    // True from the moment a task screen is asked for until the form is shown again. Meanwhile the form neither saves
+    // nor leaves: the task would be lost, and the way back would wait under the task screen. It is not saved with the
+    // draft, and every return to the form ends it, also when the task screen did not open
+    private var isTaskOpening = false
+
+    fun onFormShown() {
+        isTaskOpening = false
     }
 
-    fun onTaskClick(taskId: String) {
+    // No task screen opens while a save runs
+    fun onAddTaskClick() = openTaskEntry(HabitFormEvent.NavigateToTaskEntryAdd)
+
+    fun onTaskClick(taskId: String) = openTaskEntry(HabitFormEvent.NavigateToTaskEntryEdit(taskId))
+
+    private fun openTaskEntry(event: HabitFormEvent) {
         if (_isSaving.value) return
-        _uiEvent.send(HabitFormEvent.NavigateToTaskEntryEdit(taskId))
+        isTaskOpening = true
+        _uiEvent.send(event)
     }
 
     override fun findTask(taskId: String): TaskEntryUIData? =
@@ -238,7 +249,7 @@ class HabitFormViewModel @Inject constructor(
     ) {
         val now = ZonedDateTime.now(clock)
         val task = TaskDraft(id = UUID.randomUUID().toString(), name = name, time = time, createdAt = now, updatedAt = now)
-        writeDraft { it.copy(tasks = it.tasks + task) }
+        updateDraft { it.copy(tasks = it.tasks + task) }
     }
 
     // A task keeps its dates unless its name or its time changes
@@ -248,7 +259,7 @@ class HabitFormViewModel @Inject constructor(
         time: LocalTime,
     ) {
         val now = ZonedDateTime.now(clock)
-        writeDraft { draft ->
+        updateDraft { draft ->
             draft.copy(
                 tasks = draft.tasks.map { task ->
                     if (task.id != taskId) return@map task
@@ -264,15 +275,16 @@ class HabitFormViewModel @Inject constructor(
     }
 
     override fun deleteTask(taskId: String) {
-        writeDraft { draft -> draft.copy(tasks = draft.tasks.filterNot { it.id == taskId }) }
+        updateDraft { draft -> draft.copy(tasks = draft.tasks.filterNot { it.id == taskId }) }
     }
     //endregion
 
     //region --- Leaving and saving ---
     // The arrow and the back of the phone: on the second step they go back to the first one. On the first one they
-    // leave, asking first when something would be lost. While a save runs they do nothing: the save leaves by itself
+    // leave, asking first when something would be lost. While a save runs they do nothing: the save leaves by itself.
+    // While a task screen opens they do nothing either
     fun onBackClick() {
-        if (_isSaving.value) return
+        if (_isSaving.value || isTaskOpening) return
         val current = draft.value
         when {
             current.step == HabitFormStep.MAKE_IT_EASIER -> updateDraft {
@@ -297,9 +309,9 @@ class HabitFormViewModel @Inject constructor(
 
     // Two taps save one habit: the first one sets the flag, and the next ones do nothing while it runs. The habit has
     // the ID of the draft, so a save repeated after the app was closed replaces the same row. Nothing is saved before
-    // the saved habit is loaded
+    // the saved habit is loaded, or while a task screen opens
     fun onSaveClick() {
-        if (_uiState.value != HabitFormUIState.Ready || _isSaving.value || hasLeft.get()) return
+        if (_uiState.value != HabitFormUIState.Ready || _isSaving.value || isTaskOpening || hasLeft.get()) return
         val saved = confirmOpenOwnField(draft.value)
         if (saved != draft.value) savedStateHandle[KEY_DRAFT] = saved
         if (!saved.canContinue()) return
