@@ -1,7 +1,7 @@
 # 03 · Create a habit
 
-**Design required:** yes. The empty Habits screen, the "Write your own" field, clearing a
-time, the discard warning, the edit version of the form, a card with nothing below its title,
+**Design required:** yes. The empty Habits screen, the "Write your own" field,
+the discard warning, the edit version of the form, a card with nothing below its title,
 and where tasks appear in the new form, cards and details are not in Figma. "Your plan" and the cards also change.
 
 ## Why
@@ -17,38 +17,40 @@ such as "Walk", created in seconds, with optional help to make it easier to keep
   habit works without any.
 - Creating a habit takes two steps: "New habit" (what and when) and "Make it easier"
   (optional).
-- Only the name is required.
+- Only the name and the time are required. The days start with all seven selected.
 - The person can add a daily goal, a preparation step, a trigger and a 2-minute version.
 - The same form, already filled in, edits a habit. It opens from the pencil on the details
   screen, and replaces the dialog that only changed the name.
 - Habits already saved keep their name, color and tasks. Their days are the days of their
-  tasks, as the cards show today, or every day when there are no tasks. They have no time.
+  tasks, as the cards show today, or every day when there are no tasks. Their time is
+  the earliest one of their tasks. With no tasks, the time is asked for on the next edit.
 - The Habits screen gets new cards. The add button moves to the bottom right corner.
 - The details screen shows the days and time, and the tasks, which can be added, edited and deleted there as today. Delete stays.
 - The app's font becomes Plus Jakarta Sans on every screen.
 
 ## Acceptance criteria
 
-### C-1 · A habit needs only a name
+### C-1 · A habit needs only a name and a time
 
 ```gherkin
 Given I am on "New habit"
-When I type "Walk", tap "Continue" and tap "Save habit"
-Then Habits shows "Walk", for every day and with no time
+When I type "Walk", choose 07:00, tap "Continue" and tap "Save habit"
+Then Habits shows "Walk", for every day at 07:00
 ```
 
-### C-2 · "Continue" waits for a name
+### C-2 · "Continue" waits for a name and a time
 
 ```gherkin
 Given I am on "New habit"
-When the name is <name>
+When the name is <name> and the time is <time>
 Then "Continue" is <state>
 
 Examples:
-  | name        | state    |
-  | empty       | disabled |
-  | only spaces | disabled |
-  | "Walk"      | enabled  |
+  | name        | time  | state    |
+  | empty       | 07:00 | disabled |
+  | only spaces | 07:00 | disabled |
+  | "Walk"      | empty | disabled |
+  | "Walk"      | 07:00 | enabled  |
 ```
 
 ### C-3 · Everything I filled in is saved
@@ -146,14 +148,14 @@ Then "Walk" appears once, on weekdays at 07:00, with the same trigger
 ```gherkin
 Given the version before has a blue habit "Health" with <tasks>
 When I open the new version
-Then Habits shows "Health" in blue, <days>
+Then Habits shows "Health" in blue, <when>
 And its details show the same tasks, with the same days and times
 
 Examples:
-  | tasks                                                | days                    |
-  | no tasks                                             | for every day           |
-  | "Walk" on Mondays at 07:00                           | on Mondays              |
-  | "Walk" on Mondays at 07:00, "Read" on Fridays at 21:00 | on Mondays and Fridays |
+  | tasks                                                  | when                            |
+  | no tasks                                               | for every day, with no time     |
+  | "Walk" on Mondays at 07:00                             | on Mondays at 07:00             |
+  | "Read" on Fridays at 21:00, "Walk" on Mondays at 07:00 | on Mondays and Fridays at 07:00 |
 ```
 
 ### C-14 · Cards show the preparation step, or the trigger
@@ -249,7 +251,7 @@ Then the details of "Wellness" show "Walk" and "Read"
 | Make it easier | [33:957](https://www.figma.com/design/dTvdufSuMw81QUEqDT0JpG?node-id=33-957) |
 | Habits with no habits yet | To be designed |
 | A card with neither preparation step nor trigger | To be designed |
-| New habit: nothing filled in, no time, and clearing a time | To be designed |
+| New habit: nothing filled in | To be designed |
 | "Write your own": the open field | To be designed |
 | "Your plan" as lines | To be designed. It replaces the sentence in 33:957 |
 | Tasks in the form and on the cards | To be designed |
@@ -274,7 +276,7 @@ Where Figma differs from this spec, the spec wins: the cards have no count or ba
 | Daily goal | No | Empty | 60 characters |
 | Color: blue, green or purple | Yes | Blue | |
 | Days | At least one | All seven | |
-| Time | No | Empty | |
+| Time | Yes | Empty | |
 | Preparation step, trigger, 2-minute version | No | Nothing selected | One answer each. 60 characters when written by the person |
 
 - Spaces at the start and end of a text are removed.
@@ -282,6 +284,8 @@ Where Figma differs from this spec, the spec wins: the cards have no count or ba
 - A saved name longer than 40 characters is kept whole. It must be shortened only if the
   person edits the name.
 - If the name changes, the suggestions change, but an answer already selected stays.
+- The trigger is only a text that reminds the person. It does nothing else, and never replaces
+  the time.
 - "Save habit" is always enabled. After saving a new habit, the app returns to Habits. After an
   edit, it returns to the details.
 
@@ -359,6 +363,9 @@ screens to be designed enter with the design approval.
 - The new details screen, with week and history: spec 04.
 - Analytics events: spec 08.
 - Reminders: spec 07.
+- Notifications based on the trigger, and help from AI to plan around it. Ideas for the future,
+  with no spec yet. AI would have to respect guideline 8 of `product.md`: nothing the person
+  types leaves the phone.
 
 ## Refinement questions
 
@@ -403,3 +410,18 @@ screens to be designed enter with the design approval.
 
 - **Answer:** Yes, as today. They are independent of each other.
 - **Answered by:** requester
+
+### Q-9 · Is the time required?
+
+- **Answer:** Yes. The draft in Figma left it optional.
+- **Answered by:** requester
+
+### Q-10 · What does the trigger do?
+
+- **Answer:** For now, it is only a text, and optional. What else it can do is decided later.
+- **Answered by:** requester
+
+### Q-11 · Which time does a saved habit get?
+
+- **Answer:** The earliest time of its tasks. With no tasks, none until the person edits it.
+- **Answered by:** agent, as a suggestion to be confirmed in the approval

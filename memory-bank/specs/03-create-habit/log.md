@@ -62,3 +62,12 @@ entry that names the old one.
   habit's days are worked out from its tasks. The second problem in L-02, where a new task
   replaces the one before, now matters for C-21.
 - **Evidence:** in the chat, `TaskEntryUIData.isValidToSave`, `HabitUIData.kt`
+
+## L-07 · The time became required
+
+- **When:** 2026-12-28T22:46:49-03:00
+- **Type:** finding
+- **What happened:** reviewing C-1, the requester asked why a habit could have no time. It came
+  from the draft in Figma, without being asked as a question. The time is now required, which
+  also follows guideline 2 of `product.md`. Only saved habits without tasks can be without one.
+- **Evidence:** in the chat

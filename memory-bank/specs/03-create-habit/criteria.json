@@ -3,7 +3,7 @@
   "criteria": [
     {
       "id": "C-1",
-      "title": "A habit needs only a name",
+      "title": "A habit needs only a name and a time",
       "human_review_required": false,
       "tests": [],
       "result": "pending",
@@ -12,7 +12,7 @@
     },
     {
       "id": "C-2",
-      "title": "\"Continue\" waits for a name",
+      "title": "\"Continue\" waits for a name and a time",
       "human_review_required": false,
       "tests": [],
       "result": "pending",
