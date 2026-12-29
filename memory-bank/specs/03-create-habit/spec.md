@@ -24,7 +24,8 @@ such as "Walk", created in seconds, with optional help to make it easier to keep
   screen, and replaces the dialog that only changed the name.
 - Habits already saved keep their name, color and tasks. Their days are the days of their
   tasks, as the cards show today, or every day when there are no tasks. Their time is
-  the earliest one of their tasks, or 08:00 when there are no tasks. The person can change it.
+  the earliest one of their tasks. The version before never saved a time for the habit itself,
+  so one with no tasks gets 08:00, only in this conversion. The person can change it.
 - The Habits screen gets new cards. The add button moves to the bottom right corner.
 - The details screen shows the days and time, and the tasks, which can be added, edited and
   deleted there as today. Deleting the habit stays there too.
@@ -156,7 +157,6 @@ And its details show the same tasks, with the same days and times
 
 Examples:
   | tasks                                                  | when                            |
-  | no tasks                                               | for every day at 08:00          |
   | "Walk" on Mondays at 07:00                             | on Mondays at 07:00             |
   | "Read" on Fridays at 21:00, "Walk" on Mondays at 07:00 | on Mondays and Fridays at 07:00 |
 ```
@@ -253,6 +253,14 @@ When I change the time of "Walk" to 18:00
 Then Habits still shows "Health" at 07:00
 ```
 
+### C-24 · A habit without tasks keeps the time it was set for
+
+```gherkin
+Given I set the habit "Health" for every day at 08:00, with no tasks
+When I close the app and open it again
+Then Habits shows "Health", for every day at 08:00
+```
+
 ## Screens
 
 | Screen | Figma |
@@ -287,7 +295,7 @@ Where Figma differs from this spec, the spec wins: the cards have no count or ba
 | Daily goal | No | Empty | 60 characters |
 | Color: blue, green or purple | Yes | Blue | |
 | Days | At least one | All seven | |
-| Time | Yes | Empty | |
+| Time | Yes | Empty. The person always chooses it, and the form never fills one in | |
 | Preparation step, trigger, 2-minute version | No | Nothing selected | One answer each. 60 characters when written by the person |
 
 - Spaces at the start and end of a text are removed.

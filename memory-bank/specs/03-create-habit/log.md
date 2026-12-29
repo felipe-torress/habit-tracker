@@ -88,3 +88,14 @@ entry that names the old one.
 - **What happened:** the last question was answered, and the spec was checked against the
   quality list of `refine-spec`. It has 23 criteria and waits for the approval.
 - **Evidence:** `spec.md`, Q-1 to Q-14
+
+## L-10 · 08:00 is not a default time
+
+- **When:** 2026-12-28T23:05:39-03:00
+- **Type:** finding
+- **What happened:** the requester asked that 08:00 in C-13 be a time already set, not a created
+  or default one. The version before saves no time for a habit, so that example could not be
+  true there. It left C-13 and became C-24, where the person sets the time. The conversion
+  still needs a value for old habits with no tasks: 08:00 is proposed, to be confirmed in the
+  approval.
+- **Evidence:** in the chat, `HabitEntity.kt`

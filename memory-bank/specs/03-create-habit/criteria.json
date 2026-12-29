@@ -207,6 +207,15 @@
       "result": "pending",
       "evidence": null,
       "commit": null
+    },
+    {
+      "id": "C-24",
+      "title": "A habit without tasks keeps the time it was set for",
+      "human_review_required": false,
+      "tests": [],
+      "result": "pending",
+      "evidence": null,
+      "commit": null
     }
   ]
 }
