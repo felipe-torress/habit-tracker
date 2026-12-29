@@ -1,6 +1,6 @@
 # C-3: every field of both steps is filled in, with a written answer and a task. The habit and its task are saved
 # together, and are still there after the app is closed and opened. The card and the details show the days, the time,
-# the task and the answers. The goal and the color are read back by editing, in 03-edit-habit.
+# the task and the answers. The goal and the color are read back by the edit after the restart (C-3 below).
 # C-20: the task added in the form is saved with the habit, and the habit is at 18:00 and the task at 07:00.
 # C-24: a second habit, at 08:00 and with no tasks, is kept too.
 appId: com.example.habittracker

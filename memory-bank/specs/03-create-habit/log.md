@@ -949,3 +949,28 @@ entry that names the old one.
   - The form on a device: the restored argument `habitId` after the system closes the app, the keyboard and the gaps of the task screen
 - **Assumptions:** S-24, S-25, S-26
 - **Could have been caught by:** the tests above on the emulator, after T-11. For the task screen, the comparison of each gap with the frame at the time of T-6, not in L-66 after T-8
+
+## L-69 · Correction of L-68: the tests and flows written for the emulator had mistakes
+
+- **When:** 2026-12-29T04:38:02-03:00
+- **Type:** correction of L-68
+- **What was wrong (found when the tests were read against the code, none run):**
+  - `ThemeChangeTest`, edit case: a new habit starts with all seven days, so tapping Saturday turned it off, and the final check asserted it selected. Fixed: Saturday is not selected, Sunday is. The activity was read after the theme change and could miss a recreation that had already happened. Fixed: it is read before. The light start is asserted in both cases. The edit now saves a habit with a selected answer and a task, and checks the answer, the task, the plan line, the color and the time after the change. The shared steps are helpers
+  - `03-edit-habit.yaml` C-12: after the save the app shows the details, not the card line. Fixed: the details' own texts are asserted (days, time, answers, task, trigger), and the card line "Weekdays · 07:00 · 1 task" is asserted after going back to Habits. The habit also gets a goal, purple and a written answer, and the form is checked after the edit
+  - `03-edit-habit.yaml` C-10: the app was killed without going to the background first. Fixed: `pressKey: Home`, then `killApp`, then `launchApp` with `clearState: false` and `stopApp: false`, as in `03-closed-by-the-system.yaml`
+  - `03-edit-habit.yaml` C-9: after "Discard" only the name was checked. Fixed: the days, the trigger and the task are checked too
+  - `03-everything-is-saved.yaml`: the header said the goal and the color are read back in `03-edit-habit`. Fixed: the header points to the edit after the restart in this flow
+- **Review of the flows and of `EditHabitStepTest` against the code (findings):**
+  - Both flows open the right screen at each step, and each text is whole in the flow (Maestro matches whole text). `Weekdays · 07:00 · 1 task` is the card line from `HabitCard`; the details show the days and the time as separate texts
+  - The goal is not shown on the details: it is checked only in the form
+  - Back: on the second step it goes to the first one at once and confirms a written answer that is open (`confirmOpenOwnField`). It does not close the keyboard first. The keyboard leaves when the field leaves the screen. On the first step, Back asks "Discard changes?" only when something changed. The flows close the keyboard with Enter before a Back, except the C-10 step, which goes to Home
+  - `EditHabitStepTest`: the texts, the message and the draft constant exist. 7a asserts Continue is enabled, but `assertIsEnabled` also passes when the button is below the fold. Not changed: a check that Continue is on screen needs a run first
+  - No app bug found. The app code is not changed in this correction
+- **Evidence:**
+  - `sh gradlew ktlintFormat`: BUILD SUCCESSFUL
+  - `sh gradlew ktlintCheck testDebugUnitTest assembleDebug assembleDebugAndroidTest`: BUILD SUCCESSFUL. Unit tests run again: 115 in `app` and 1 in `data`, 0 failures, 0 errors, 0 skipped. `assembleDebugAndroidTest` compiles the changed `ThemeChangeTest`
+- **Not run:**
+  - `ThemeChangeTest`, `EditHabitStepTest`, `LocalHabitsRepositoryTest`, `HabitDetailsAnswersTest`, `HabitDetailsHeaderTest`: compiled, not run (no emulator)
+  - The Maestro flows `03-edit-habit.yaml` and `03-everything-is-saved.yaml`: changed, not run. The Maestro check of the selected state uses `selected: true`, not run yet
+- **Assumptions:** none new
+- **Could have been caught by:** reading each test and flow against the screen it drives before the commit, and running the emulator tests in T-11

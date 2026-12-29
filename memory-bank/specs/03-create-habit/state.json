@@ -3,7 +3,7 @@
   "branch": "feature/03-create-habit",
   "target_branch": "develop",
   "pull_request": null,
-  "updated_at": "2026-12-29T04:32:05-03:00",
+  "updated_at": "2026-12-29T04:38:02-03:00",
   "design_required": true,
   "phase": "implement",
   "status": "in_progress",
@@ -28,8 +28,8 @@
     "T-12": "pending"
   },
   "last_check": {
-    "when": "2026-12-29T04:32:05-03:00",
-    "command": "sh gradlew ktlintCheck testDebugUnitTest assembleDebug assembleDebugAndroidTest",
+    "when": "2026-12-29T04:38:02-03:00",
+    "command": "sh gradlew ktlintFormat; sh gradlew ktlintCheck testDebugUnitTest assembleDebug assembleDebugAndroidTest",
     "result": "passed"
   },
   "blocker": null,

@@ -1,5 +1,6 @@
-# C-12: "Walk", saved for every day at 07:00 with a trigger and a task, is edited to weekdays only. It is still one habit,
-# with the same trigger and the same task, and the details show it.
+# C-12: "Walk", saved with a goal, a purple color, every day at 07:00, a written answer, a trigger and a task, is edited to
+# weekdays only. The details show the days and the time, the habit card in Habits shows them in one line, and the form
+# still has every value that was saved: the goal, the color, both answers, the task and the time.
 # C-22: the name changes to "Wellness", and both the task and the trigger are still there.
 # C-9: in an edit, "Discard" leaves the details and changes nothing.
 # C-10: in an edit, what was typed in the second step is there after the app is closed and opened again.
@@ -18,11 +19,21 @@ appId: com.example.habittracker
     id: "NewHabitNameTextField"
 - inputText: "Walk"
 - pressKey: Enter
+- tapOn:
+    id: "NewHabitGoalTextField"
+- inputText: "20 min in the park"
+- pressKey: Enter
+- tapOn: "Purple"
 - tapOn: "Choose a time"
 - tapOn: "Type the time"
 - inputText: "0700"
 - tapOn: "OK"
 - tapOn: "Continue"
+- tapOn:
+    text: "Write your own"
+    index: 0
+- inputText: "Shoes by the door"
+- pressKey: Enter
 - tapOn: "Have coffee"
 - scrollUntilVisible:
     element:
@@ -52,7 +63,11 @@ appId: com.example.habittracker
 - assertVisible: "Weekdays"
 - tapOn: "Continue"
 - tapOn: "Save habit"
-- assertVisible: "Weekdays · 07:00 · 1 task"
+
+# After the save the details show the days and the time as their own texts, with the answers, the task and the trigger
+- assertVisible: "Weekdays"
+- assertVisible: "07:00"
+- assertVisible: "Shoes by the door"
 - assertVisible: "Have coffee"
 - assertVisible: "Stretch"
 - assertVisible: "06:50"
@@ -60,6 +75,30 @@ appId: com.example.habittracker
 - pressKey: Back
 - assertVisible: "Weekdays · 07:00 · 1 task"
 - assertNotVisible: "Every day · 07:00"
+
+# C-12: the form still has what was saved: the goal, the color, the days, the time, both answers and the task
+- tapOn: "Walk"
+- tapOn:
+    id: "HabitDetailsScreenEditButton"
+- assertVisible: "Edit habit"
+- assertVisible: "20 min in the park"
+- assertVisible:
+    text: "Purple"
+    selected: true
+- assertVisible: "Weekdays"
+- assertVisible: "07:00"
+- tapOn: "Continue"
+- assertVisible:
+    text: "Shoes by the door"
+    selected: true
+- assertVisible:
+    text: "Have coffee"
+    selected: true
+- assertVisible: "Stretch"
+- pressKey: Back
+- pressKey: Back
+- pressKey: Back
+- assertVisible: "Weekdays · 07:00 · 1 task"
 
 # C-22: the name changes, and the task and the trigger are kept
 - tapOn: "Walk"
@@ -88,10 +127,14 @@ appId: com.example.habittracker
 - assertVisible: "Discard changes?"
 - tapOn: "Discard"
 - assertVisible: "Wellness"
+- assertVisible: "Weekdays"
+- assertVisible: "Have coffee"
+- assertVisible: "Stretch"
 - assertNotVisible: "WellnessX"
 
 # C-10: an edit in the second step survives the app being closed. The name changed on the first step and the own answer
-# typed on the second one are both there when the app is opened again
+# typed on the second one are both there when the app is opened again. Home first, as the system does when it closes the
+# app in the background; stopApp: false keeps what Android saved
 - tapOn:
     id: "HabitDetailsScreenEditButton"
 - tapOn:
@@ -105,6 +148,7 @@ appId: com.example.habittracker
     index: 1
 - inputText: "Feed the cat"
 - pressKey: Enter
+- pressKey: Home
 - killApp
 - launchApp:
     clearState: false
