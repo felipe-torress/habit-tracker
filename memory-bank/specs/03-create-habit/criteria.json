@@ -9,9 +9,9 @@
         { "type": "unit", "file": "HabitFormViewModelTest.kt" },
         { "type": "maestro", "file": "03-create-habit.yaml", "records": "video" }
       ],
-      "result": "pending",
-      "evidence": null,
-      "commit": null
+      "result": "passed",
+      "evidence": ".evidence/03-create-habit/C-1-create-with-name-and-time.mp4, flow run 03-create-habit (L-109)",
+      "commit": "c3b03c5"
     },
     {
       "id": "C-2",
@@ -21,9 +21,9 @@
         { "type": "unit", "file": "HabitFormViewModelTest.kt" },
         { "type": "ui", "file": "NewHabitStepTest.kt" }
       ],
-      "result": "pending",
-      "evidence": null,
-      "commit": null
+      "result": "passed",
+      "evidence": ".evidence/03-create-habit/C-2-empty-name.png, .evidence/03-create-habit/C-2-only-spaces.png, .evidence/03-create-habit/C-2-no-time.png, .evidence/03-create-habit/C-2-enabled.png",
+      "commit": "c3b03c5"
     },
     {
       "id": "C-3",
@@ -33,9 +33,9 @@
         { "type": "database", "file": "LocalHabitsRepositoryTest.kt" },
         { "type": "maestro", "file": "03-everything-is-saved.yaml", "records": "images" }
       ],
-      "result": "pending",
-      "evidence": null,
-      "commit": null
+      "result": "passed",
+      "evidence": ".evidence/03-create-habit/03-everything-is-saved-after-restart.png, flow run 03-everything-is-saved (L-109)",
+      "commit": "c3b03c5"
     },
     {
       "id": "C-4",
@@ -44,9 +44,9 @@
       "tests": [
         { "type": "unit", "file": "HabitFormViewModelTest.kt" }
       ],
-      "result": "pending",
-      "evidence": null,
-      "commit": null
+      "result": "passed",
+      "evidence": ".evidence/03-create-habit/C-4-only-day.mp4, .evidence/03-create-habit/C-4-monday-still-selected.png",
+      "commit": "c3b03c5"
     },
     {
       "id": "C-5",
@@ -57,9 +57,9 @@
         { "type": "unit", "file": "HabitSuggestionsTest.kt" },
         { "type": "ui", "file": "MakeItEasierStepTest.kt" }
       ],
-      "result": "pending",
-      "evidence": null,
-      "commit": null
+      "result": "passed",
+      "evidence": ".evidence/03-create-habit/C-5-walking.png, .evidence/03-create-habit/C-5-water.png, .evidence/03-create-habit/C-5-other.png",
+      "commit": "c3b03c5"
     },
     {
       "id": "C-6",
@@ -70,9 +70,9 @@
         { "type": "ui", "file": "MakeItEasierStepTest.kt" },
         { "type": "maestro", "file": "03-create-habit.yaml" }
       ],
-      "result": "pending",
-      "evidence": null,
-      "commit": null
+      "result": "passed",
+      "evidence": ".evidence/03-create-habit/C-6-written-selected.png, flow run 03-create-habit (L-109)",
+      "commit": "c3b03c5"
     },
     {
       "id": "C-7",
@@ -83,9 +83,9 @@
         { "type": "ui", "file": "MakeItEasierStepTest.kt" },
         { "type": "ui", "file": "ChoicesAccessibilityTest.kt" }
       ],
-      "result": "pending",
-      "evidence": null,
-      "commit": null
+      "result": "passed",
+      "evidence": ".evidence/03-create-habit/C-7-clear-answer.mp4, .evidence/03-create-habit/C-7-cleared.png",
+      "commit": "c3b03c5"
     },
     {
       "id": "C-8",
@@ -96,9 +96,9 @@
         { "type": "maestro", "file": "03-everything-is-saved.yaml" },
         { "type": "maestro", "file": "03-create-habit.yaml" }
       ],
-      "result": "pending",
-      "evidence": null,
-      "commit": null
+      "result": "passed",
+      "evidence": "flow run 03-create-habit (L-109), flow run 03-everything-is-saved (L-109)",
+      "commit": "c3b03c5"
     },
     {
       "id": "C-9",
@@ -108,9 +108,9 @@
         { "type": "unit", "file": "HabitFormViewModelTest.kt" },
         { "type": "maestro", "file": "03-discard.yaml", "records": "images" }
       ],
-      "result": "pending",
-      "evidence": null,
-      "commit": null
+      "result": "passed",
+      "evidence": ".evidence/03-create-habit/03-discard-dialog.png, .evidence/03-create-habit/03-discard-left.png, flow run 03-discard (L-109)",
+      "commit": "c3b03c5"
     },
     {
       "id": "C-10",
@@ -120,9 +120,9 @@
         { "type": "unit", "file": "HabitFormViewModelTest.kt" },
         { "type": "maestro", "file": "03-closed-by-the-system.yaml", "records": "video" }
       ],
-      "result": "pending",
-      "evidence": null,
-      "commit": null
+      "result": "passed",
+      "evidence": ".evidence/03-create-habit/C-10-closed-by-the-system.mp4, .evidence/03-create-habit/C-10-after-return.png, flow run 03-closed-by-the-system (L-109)",
+      "commit": "c3b03c5"
     },
     {
       "id": "C-11",
@@ -132,9 +132,9 @@
         { "type": "unit", "file": "HabitFormViewModelTest.kt" },
         { "type": "database", "file": "LocalHabitsRepositoryTest.kt" }
       ],
-      "result": "pending",
-      "evidence": null,
-      "commit": null
+      "result": "passed",
+      "evidence": ".evidence/03-create-habit/C-11-two-quick-taps.mp4, .evidence/03-create-habit/C-11-habits-once.png",
+      "commit": "c3b03c5"
     },
     {
       "id": "C-12",
@@ -145,9 +145,9 @@
         { "type": "database", "file": "LocalHabitsRepositoryTest.kt" },
         { "type": "maestro", "file": "03-edit-habit.yaml", "records": "video" }
       ],
-      "result": "pending",
-      "evidence": null,
-      "commit": null
+      "result": "passed",
+      "evidence": ".evidence/03-create-habit/C-12-edit-to-weekdays.mp4, .evidence/03-create-habit/C-12-walk-once-on-weekdays.png, flow run 03-edit-habit (L-109)",
+      "commit": "c3b03c5"
     },
     {
       "id": "C-13",
@@ -158,9 +158,9 @@
         { "type": "database", "file": "DatabaseUpgradeTest.kt" },
         { "type": "maestro", "file": "03-update-from-version-1.yaml", "records": "images" }
       ],
-      "result": "pending",
-      "evidence": null,
-      "commit": null
+      "result": "passed",
+      "evidence": ".evidence/03-create-habit/C-13-before-update-develop.png, .evidence/03-create-habit/C-13-after-update-list.png, .evidence/03-create-habit/C-13-after-update-details-health.png, .evidence/03-create-habit/C-13-after-update-details-reading.png, flow run v1-update (L-109)",
+      "commit": "c3b03c5"
     },
     {
       "id": "C-14",
@@ -170,9 +170,9 @@
         { "type": "ui", "file": "HabitsListCardTest.kt" },
         { "type": "maestro", "file": "03-everything-is-saved.yaml" }
       ],
-      "result": "pending",
-      "evidence": null,
-      "commit": null
+      "result": "passed",
+      "evidence": ".evidence/03-create-habit/C-14-cards.png",
+      "commit": "c3b03c5"
     },
     {
       "id": "C-15",
@@ -182,9 +182,9 @@
         { "type": "unit", "file": "HabitDetailsViewModelTest.kt" },
         { "type": "maestro", "file": "03-delete-habit.yaml", "records": "images" }
       ],
-      "result": "pending",
-      "evidence": null,
-      "commit": null
+      "result": "passed",
+      "evidence": ".evidence/03-create-habit/03-delete-habit-cancelled.png, .evidence/03-create-habit/03-delete-habit-confirmed.png, flow run 03-delete-habit (L-109)",
+      "commit": "c3b03c5"
     },
     {
       "id": "C-16",
@@ -195,9 +195,9 @@
         { "type": "ui", "file": "LargeFontTest.kt" },
         { "type": "maestro", "file": "03-every-screen.yaml", "records": "images" }
       ],
-      "result": "pending",
-      "evidence": null,
-      "commit": null
+      "result": "passed",
+      "evidence": ".evidence/03-create-habit/C-16-habits-200.png, .evidence/03-create-habit/C-16-C-18-overview-light-200.png, .evidence/03-create-habit/C-16-keyboard-name-200.png, .evidence/03-create-habit/C-16-keyboard-goal-200.png, .evidence/03-create-habit/C-16-keyboard-own-answer-200.png, .evidence/03-create-habit/C-16-keyboard-last-answer-200.png, .evidence/03-create-habit/C-16-keyboard-task-name-200.png",
+      "commit": "c3b03c5"
     },
     {
       "id": "C-17",
@@ -206,9 +206,9 @@
       "tests": [
         { "type": "ui", "file": "ChoicesAccessibilityTest.kt" }
       ],
-      "result": "pending",
-      "evidence": null,
-      "commit": null
+      "result": "passed",
+      "evidence": ".evidence/03-create-habit/C-17-first-step-tree.xml, .evidence/03-create-habit/C-17-second-step-tree.xml",
+      "commit": "c3b03c5"
     },
     {
       "id": "C-18",
@@ -218,9 +218,9 @@
         { "type": "unit", "file": "TypographyTest.kt" },
         { "type": "maestro", "file": "03-every-screen.yaml", "records": "images" }
       ],
-      "result": "pending",
-      "evidence": null,
-      "commit": null
+      "result": "unknown",
+      "evidence": ".evidence/03-create-habit/C-18-overview-light-100.png, .evidence/03-create-habit/C-16-C-18-overview-light-200.png",
+      "commit": "c3b03c5"
     },
     {
       "id": "C-19",
@@ -230,9 +230,9 @@
         { "type": "unit", "file": "HabitFormViewModelTest.kt" },
         { "type": "ui", "file": "MakeItEasierStepTest.kt" }
       ],
-      "result": "pending",
-      "evidence": null,
-      "commit": null
+      "result": "passed",
+      "evidence": ".evidence/03-create-habit/C-19-failed-save.mp4, .evidence/03-create-habit/C-19-failed-save.png, .evidence/03-create-habit/C-19-first-step-after-failure.png",
+      "commit": "c3b03c5"
     },
     {
       "id": "C-20",
@@ -243,9 +243,9 @@
         { "type": "maestro", "file": "03-everything-is-saved.yaml" },
         { "type": "unit", "file": "HabitFormViewModelTest.kt" }
       ],
-      "result": "pending",
-      "evidence": null,
-      "commit": null
+      "result": "passed",
+      "evidence": ".evidence/03-create-habit/03-everything-is-saved-after-restart.png, flow run 03-everything-is-saved (L-109)",
+      "commit": "c3b03c5"
     },
     {
       "id": "C-21",
@@ -255,9 +255,9 @@
         { "type": "database", "file": "LocalHabitTasksRepositoryTest.kt" },
         { "type": "maestro", "file": "03-tasks-from-details.yaml" }
       ],
-      "result": "pending",
-      "evidence": null,
-      "commit": null
+      "result": "passed",
+      "evidence": ".evidence/03-create-habit/C-21-both-tasks.png, flow run 03-tasks-from-details (L-109)",
+      "commit": "c3b03c5"
     },
     {
       "id": "C-22",
@@ -267,9 +267,9 @@
         { "type": "database", "file": "LocalHabitsRepositoryTest.kt" },
         { "type": "maestro", "file": "03-edit-habit.yaml" }
       ],
-      "result": "pending",
-      "evidence": null,
-      "commit": null
+      "result": "passed",
+      "evidence": ".evidence/03-create-habit/C-22-renamed-keeps-tasks.png, flow run 03-edit-habit (L-109)",
+      "commit": "c3b03c5"
     },
     {
       "id": "C-23",
@@ -279,9 +279,9 @@
         { "type": "database", "file": "LocalHabitTasksRepositoryTest.kt" },
         { "type": "maestro", "file": "03-tasks-from-details.yaml" }
       ],
-      "result": "pending",
-      "evidence": null,
-      "commit": null
+      "result": "passed",
+      "evidence": ".evidence/03-create-habit/C-23-habit-still-0700.png, flow run 03-tasks-from-details (L-109)",
+      "commit": "c3b03c5"
     },
     {
       "id": "C-24",
@@ -291,9 +291,9 @@
         { "type": "maestro", "file": "03-create-habit.yaml" },
         { "type": "maestro", "file": "03-everything-is-saved.yaml" }
       ],
-      "result": "pending",
-      "evidence": null,
-      "commit": null
+      "result": "passed",
+      "evidence": ".evidence/03-create-habit/03-everything-is-saved-second-habit.png, flow run 03-everything-is-saved (L-109)",
+      "commit": "c3b03c5"
     },
     {
       "id": "C-25",
@@ -303,9 +303,9 @@
         { "type": "ui", "file": "ThemeTest.kt" },
         { "type": "maestro", "file": "03-opening.yaml", "records": "video" }
       ],
-      "result": "pending",
-      "evidence": null,
-      "commit": null
+      "result": "passed",
+      "evidence": ".evidence/03-create-habit/C-25-opening-light.mp4, .evidence/03-create-habit/C-25-opening-dark.mp4",
+      "commit": "c3b03c5"
     },
     {
       "id": "C-26",
@@ -314,9 +314,9 @@
       "tests": [
         { "type": "ui", "file": "ThemeChangeTest.kt" }
       ],
-      "result": "pending",
-      "evidence": null,
-      "commit": null
+      "result": "passed",
+      "evidence": ".evidence/03-create-habit/C-26-theme-change.mp4, .evidence/03-create-habit/C-26-before-light.png, .evidence/03-create-habit/C-26-after-dark-plan.png, .evidence/03-create-habit/C-26-after-dark-first-step.png",
+      "commit": "c3b03c5"
     },
     {
       "id": "C-27",
@@ -326,9 +326,9 @@
         { "type": "unit", "file": "ContrastTest.kt" },
         { "type": "maestro", "file": "03-every-screen.yaml", "records": "images" }
       ],
-      "result": "pending",
-      "evidence": null,
-      "commit": null
+      "result": "unknown",
+      "evidence": ".evidence/03-create-habit/C-27-overview-dark-100-form.png, .evidence/03-create-habit/C-27-overview-dark-100-list-details.png",
+      "commit": "c3b03c5"
     },
     {
       "id": "C-28",
@@ -338,9 +338,9 @@
         { "type": "ui", "file": "TaskEntryScreenTest.kt" },
         { "type": "maestro", "file": "03-tasks-from-details.yaml" }
       ],
-      "result": "pending",
-      "evidence": null,
-      "commit": null
+      "result": "passed",
+      "evidence": ".evidence/03-create-habit/C-28-add-task-from-details.png, flow run 03-tasks-from-details (L-109)",
+      "commit": "c3b03c5"
     },
     {
       "id": "C-29",
@@ -350,9 +350,9 @@
         { "type": "ui", "file": "AppLanguageTest.kt" },
         { "type": "maestro", "file": "03-app-language.yaml", "records": "images" }
       ],
-      "result": "pending",
+      "result": "unknown",
       "evidence": null,
-      "commit": null
+      "commit": "c3b03c5"
     },
     {
       "id": "C-30",
@@ -364,9 +364,9 @@
         { "type": "ui", "file": "EnglishScreensTest.kt" },
         { "type": "maestro", "file": "03-every-screen.yaml", "records": "images" }
       ],
-      "result": "pending",
-      "evidence": null,
-      "commit": null
+      "result": "unknown",
+      "evidence": "flow run every-light-100 (L-109), flow run every-dark-200 (L-109)",
+      "commit": "c3b03c5"
     },
     {
       "id": "C-31",
@@ -377,9 +377,9 @@
         { "type": "maestro", "file": "03-everything-is-saved.yaml" },
         { "type": "maestro", "file": "03-delete-habit.yaml" }
       ],
-      "result": "pending",
-      "evidence": null,
-      "commit": null
+      "result": "passed",
+      "evidence": ".evidence/03-create-habit/C-31-details-answers.png, flow run 03-delete-habit (L-109)",
+      "commit": "c3b03c5"
     }
   ]
 }

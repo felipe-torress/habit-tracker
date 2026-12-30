@@ -3,9 +3,9 @@
   "branch": "feature/03-create-habit",
   "target_branch": "develop",
   "pull_request": null,
-  "updated_at": "2026-12-29T14:53:53-03:00",
+  "updated_at": "2026-12-30T18:14:37-03:00",
   "design_required": true,
-  "phase": "validate",
+  "phase": "pull_request",
   "status": "in_progress",
   "approvals": {
     "spec": "2026-12-28T23:24:29-03:00",
@@ -31,10 +31,10 @@
     "T-15": "done"
   },
   "last_check": {
-    "when": "2026-12-29T14:49:27-03:00",
-    "command": "ktlintFormat; ktlintCheck testDebugUnitTest assembleDebug assembleDebugAndroidTest; flows 03-create-habit, 03-everything-is-saved, 03-tasks-from-details, 03-edit-habit (L-105). UI and database tests on the emulator: not run, by decision of the requester (L-86)",
+    "when": "2026-12-30T18:14:37-03:00",
+    "command": "sh gradlew ktlintCheck testDebugUnitTest assembleDebug",
     "result": "passed"
   },
   "blocker": null,
-  "next_step": "Validate each criterion on the emulator, at the code of c3b03c5. The database tests already ran once and passed (L-108). UI tests are skipped for now by decision of the requester (L-86). The medium problems (L-93 to L-97, L-81) go in the pull request. Assumptions to confirm there: S-1 to S-8, S-10 to S-17, S-20 to S-36, S-38 and S-39"
+  "next_step": "Open the pull request to develop. Four criteria are not proven (C-18, C-27, C-29, C-30), by decision of the requester (L-110)"
 }

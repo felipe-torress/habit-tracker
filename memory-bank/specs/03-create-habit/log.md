@@ -1537,3 +1537,68 @@ entry that names the old one.
 - **What happened:** all 20 passed, 0 failures, on the code of `c3b03c5`, with `sh gradlew :data:connectedDebugAndroidTest` on Android 14
   (L-86). If the code of `data` changes after this, they have to run again.
 - **Could have been caught by:** nothing to catch
+
+## L-109 · Validation: 27 criteria passed, 0 failed, 4 not proven
+
+- **When:** 2026-12-30T18:14:37-03:00
+- **Type:** validation
+- **What happened:** validated on the code of `c3b03c5`, on a Pixel 7a emulator with Android 14, by an agent that did not write the
+  code. It was stopped before the end by decision of the requester (L-110).
+- **Not proven:** C-18 and C-27 (Home and some error messages were not seen as images, and both need the look of a person), C-29 (no
+  language of the phone was tried) and C-30 (the "could not open" dialog and the names read by TalkBack on the details).
+- **Evidence:**
+  - Flows, 14 runs, all passed the first time: `03-update-from-version-1` over habits saved by `develop` at `98de896`,
+    `03-create-habit`, `03-delete-habit`, `03-discard`, `03-closed-by-the-system`, `03-edit-habit`, `03-everything-is-saved`,
+    `03-tasks-from-details`, `03-opening` in light and dark, and `03-every-screen` in light and dark at 100% and 200%.
+    No crash
+  - `03-app-language` did not run here. Its last run, in English, Portuguese and Spanish, passed at `b8174b4` (L-85). The code
+    changed after that, in T-14 and T-15
+  - By hand: C-1, C-2, C-4 to C-7, C-10 to C-13, C-16, C-17, C-19, C-21 to C-23, C-25, C-26 and C-28. For C-19, a trigger in the
+    database of the emulator made the save fail
+- **Not tested:** the UI tests (L-86), Portuguese, L-93 and L-94, less motion, a saved name over 40 characters, "Try again" with
+  success, and TalkBack itself, which the emulator does not have. C-17 was read in the accessibility tree
+
+## L-110 · Decision: the pull request opens with four criteria not proven
+
+- **When:** 2026-12-30T18:14:37-03:00
+- **Type:** decision
+- **What happened:** the requester found the validation too long, and asked, in chat, to finish it where it was and create the pull
+  request. The rule of `build-spec` and `open-pr` is that every criterion is proven before. The four are shown in the description.
+- **For the retro:** the validation is one more slow phase, as in L-76
+
+## L-111 · The status bar icons do turn dark over the gradient (L-95)
+
+- **When:** 2026-12-30T18:14:37-03:00
+- **Type:** problem
+- **Rating:** medium
+- **What happened:** seen on the emulator after saving an edit, in the light theme, with a purple habit. The clock and the icons are hard
+  to read. It does not happen every time: two other edits kept them white.
+- **Evidence:** the image of `03-edit-habit`, in the pull request
+- **Could have been caught by:** a check of the status bar after an edit
+
+## L-112 · The circle of the empty list is green, and blue in Figma
+
+- **When:** 2026-12-30T18:14:37-03:00
+- **Type:** problem
+- **Rating:** medium
+- **What happened:** the circle over "Start with one small habit" is green in both themes. Frame 1a shows it in blue.
+- **Evidence:** image of C-25 in the pull request; frames `111:2038` and `112:3266`
+- **Could have been caught by:** the comparison with Figma in T-7
+
+## L-113 · The line of days and time on the cards has a neutral color
+
+- **When:** 2026-12-30T18:14:37-03:00
+- **Type:** problem
+- **Rating:** medium
+- **What happened:** "days · time · tasks" takes the color of the habit in frame 1b, and a neutral dark one in the app.
+- **Evidence:** image of C-14 in the pull request; frame `111:2162`
+- **Could have been caught by:** the comparison with Figma in T-7
+
+## L-114 · On the task screen, the button covers the time at 200% with the keyboard open
+
+- **When:** 2026-12-30T18:14:37-03:00
+- **Type:** finding
+- **What happened:** the button and the line of missing fields stay above the keyboard and cover "Time". The spec only says that the
+  button hides on "New habit". Not rated.
+- **Evidence:** image of C-16 in the pull request
+- **Could have been caught by:** a line in the spec about the task screen with the keyboard open
