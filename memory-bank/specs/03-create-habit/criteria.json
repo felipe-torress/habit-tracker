@@ -1,0 +1,385 @@
+{
+  "spec": "03-create-habit",
+  "criteria": [
+    {
+      "id": "C-1",
+      "title": "A habit needs only a name and a time",
+      "human_review_required": false,
+      "tests": [
+        { "type": "unit", "file": "HabitFormViewModelTest.kt" },
+        { "type": "maestro", "file": "03-create-habit.yaml", "records": "video" }
+      ],
+      "result": "passed",
+      "evidence": "https://github.com/user-attachments/assets/4664ff96-a96c-495d-acbb-2f0006eaead8, flow run 03-create-habit (L-109)",
+      "commit": "c3b03c5"
+    },
+    {
+      "id": "C-2",
+      "title": "\"Continue\" waits for a name and a time",
+      "human_review_required": false,
+      "tests": [
+        { "type": "unit", "file": "HabitFormViewModelTest.kt" },
+        { "type": "ui", "file": "NewHabitStepTest.kt" }
+      ],
+      "result": "passed",
+      "evidence": "https://github.com/user-attachments/assets/70107397-ad9a-4937-9b3a-173fc68aefe6, https://github.com/user-attachments/assets/2358d1b4-43eb-4eaa-9137-56e33b21c723, https://github.com/user-attachments/assets/06827e07-a429-4649-b3b7-9e4b9d027b72",
+      "commit": "c3b03c5"
+    },
+    {
+      "id": "C-3",
+      "title": "Everything I filled in is saved",
+      "human_review_required": false,
+      "tests": [
+        { "type": "database", "file": "LocalHabitsRepositoryTest.kt" },
+        { "type": "maestro", "file": "03-everything-is-saved.yaml", "records": "images" }
+      ],
+      "result": "passed",
+      "evidence": "https://github.com/user-attachments/assets/28cca320-bf0c-4b99-a7dc-bfd581ace173, flow run 03-everything-is-saved (L-109)",
+      "commit": "c3b03c5"
+    },
+    {
+      "id": "C-4",
+      "title": "At least one day stays selected",
+      "human_review_required": false,
+      "tests": [
+        { "type": "unit", "file": "HabitFormViewModelTest.kt" }
+      ],
+      "result": "passed",
+      "evidence": "https://github.com/user-attachments/assets/7f9fe3c3-1975-40f1-987f-4f061d8b4f6b",
+      "commit": "c3b03c5"
+    },
+    {
+      "id": "C-5",
+      "title": "Suggestions follow the name",
+      "human_review_required": false,
+      "tests": [
+        { "type": "unit", "file": "HabitFormDraftTest.kt" },
+        { "type": "unit", "file": "HabitSuggestionsTest.kt" },
+        { "type": "ui", "file": "MakeItEasierStepTest.kt" }
+      ],
+      "result": "passed",
+      "evidence": "https://github.com/user-attachments/assets/c0baaaf0-448e-40c1-b62f-3d8e34b6f8d0, https://github.com/user-attachments/assets/05e31139-1609-4399-96f5-ea18c786681e, https://github.com/user-attachments/assets/64875fc6-baa8-4c1a-8930-eb1baa0bee72",
+      "commit": "c3b03c5"
+    },
+    {
+      "id": "C-6",
+      "title": "I can write my own answer",
+      "human_review_required": false,
+      "tests": [
+        { "type": "unit", "file": "HabitFormViewModelTest.kt" },
+        { "type": "ui", "file": "MakeItEasierStepTest.kt" },
+        { "type": "maestro", "file": "03-create-habit.yaml" }
+      ],
+      "result": "passed",
+      "evidence": "https://github.com/user-attachments/assets/23789729-0a86-4ce0-9903-4fabe7c3f2ec, flow run 03-create-habit (L-109)",
+      "commit": "c3b03c5"
+    },
+    {
+      "id": "C-7",
+      "title": "An answer can be cleared",
+      "human_review_required": false,
+      "tests": [
+        { "type": "unit", "file": "HabitFormViewModelTest.kt" },
+        { "type": "ui", "file": "MakeItEasierStepTest.kt" },
+        { "type": "ui", "file": "ChoicesAccessibilityTest.kt" }
+      ],
+      "result": "passed",
+      "evidence": "https://github.com/user-attachments/assets/6e6a4193-4145-4c15-9b71-9c23962ce3f3",
+      "commit": "c3b03c5"
+    },
+    {
+      "id": "C-8",
+      "title": "Going back between steps keeps the answers",
+      "human_review_required": false,
+      "tests": [
+        { "type": "unit", "file": "HabitFormViewModelTest.kt" },
+        { "type": "maestro", "file": "03-everything-is-saved.yaml" },
+        { "type": "maestro", "file": "03-create-habit.yaml" }
+      ],
+      "result": "passed",
+      "evidence": "flow run 03-create-habit (L-109), flow run 03-everything-is-saved (L-109)",
+      "commit": "c3b03c5"
+    },
+    {
+      "id": "C-9",
+      "title": "Leaving with something filled in asks first",
+      "human_review_required": false,
+      "tests": [
+        { "type": "unit", "file": "HabitFormViewModelTest.kt" },
+        { "type": "maestro", "file": "03-discard.yaml", "records": "images" }
+      ],
+      "result": "passed",
+      "evidence": "https://github.com/user-attachments/assets/2ea1504f-fcdd-46fb-936b-1e1b0b27f52c, flow run 03-discard (L-109)",
+      "commit": "c3b03c5"
+    },
+    {
+      "id": "C-10",
+      "title": "What I typed survives the system closing the app",
+      "human_review_required": false,
+      "tests": [
+        { "type": "unit", "file": "HabitFormViewModelTest.kt" },
+        { "type": "maestro", "file": "03-closed-by-the-system.yaml", "records": "video" }
+      ],
+      "result": "passed",
+      "evidence": "https://github.com/user-attachments/assets/c6da8e63-7f46-4a8a-b844-03098361e98e, flow run 03-closed-by-the-system (L-109)",
+      "commit": "c3b03c5"
+    },
+    {
+      "id": "C-11",
+      "title": "Two quick taps save one habit",
+      "human_review_required": false,
+      "tests": [
+        { "type": "unit", "file": "HabitFormViewModelTest.kt" },
+        { "type": "database", "file": "LocalHabitsRepositoryTest.kt" }
+      ],
+      "result": "passed",
+      "evidence": "https://github.com/user-attachments/assets/0d79e81f-0c6d-456a-b6ec-bb321fbac195",
+      "commit": "c3b03c5"
+    },
+    {
+      "id": "C-12",
+      "title": "Editing keeps the habit and changes only what I changed",
+      "human_review_required": false,
+      "tests": [
+        { "type": "unit", "file": "HabitFormViewModelTest.kt" },
+        { "type": "database", "file": "LocalHabitsRepositoryTest.kt" },
+        { "type": "maestro", "file": "03-edit-habit.yaml", "records": "video" }
+      ],
+      "result": "passed",
+      "evidence": "https://github.com/user-attachments/assets/f154b67e-b7ab-4c3e-8d2b-3ea55e9ae85a, flow run 03-edit-habit (L-109)",
+      "commit": "c3b03c5"
+    },
+    {
+      "id": "C-13",
+      "title": "Habits from the version before keep their tasks and get days and a time",
+      "human_review_required": false,
+      "tests": [
+        { "type": "database", "file": "Migration1To2Test.kt" },
+        { "type": "database", "file": "DatabaseUpgradeTest.kt" },
+        { "type": "maestro", "file": "03-update-from-version-1.yaml", "records": "images" }
+      ],
+      "result": "passed",
+      "evidence": "https://github.com/user-attachments/assets/8ce3e8c8-c9c8-4d86-8d9c-7a4af43ec0f7, https://github.com/user-attachments/assets/67588405-7c31-4b9b-8fbf-f140075184ef, https://github.com/user-attachments/assets/2cd4164c-f06f-4a54-8602-4dca99d4d176, flow run v1-update (L-109)",
+      "commit": "c3b03c5"
+    },
+    {
+      "id": "C-14",
+      "title": "Cards show the preparation step, or the trigger",
+      "human_review_required": false,
+      "tests": [
+        { "type": "ui", "file": "HabitsListCardTest.kt" },
+        { "type": "maestro", "file": "03-everything-is-saved.yaml" }
+      ],
+      "result": "passed",
+      "evidence": "https://github.com/user-attachments/assets/f2355bc2-08cd-4551-b7f7-627c454b40d6",
+      "commit": "c3b03c5"
+    },
+    {
+      "id": "C-15",
+      "title": "Deleting a habit still asks first",
+      "human_review_required": false,
+      "tests": [
+        { "type": "unit", "file": "HabitDetailsViewModelTest.kt" },
+        { "type": "maestro", "file": "03-delete-habit.yaml", "records": "images" }
+      ],
+      "result": "passed",
+      "evidence": "https://github.com/user-attachments/assets/eb8fe267-1095-451c-962d-2a6414ebf2e4, flow run 03-delete-habit (L-109)",
+      "commit": "c3b03c5"
+    },
+    {
+      "id": "C-16",
+      "title": "Long texts and large fonts fit",
+      "human_review_required": true,
+      "tests": [
+        { "type": "ui", "file": "KeyboardTest.kt" },
+        { "type": "ui", "file": "LargeFontTest.kt" },
+        { "type": "maestro", "file": "03-every-screen.yaml", "records": "images" }
+      ],
+      "result": "passed",
+      "evidence": "https://github.com/user-attachments/assets/30f9676b-4291-47cc-9533-2d8de0fc661c, https://github.com/user-attachments/assets/18b34ab6-9599-474a-b3e3-bc7de7826b20, https://github.com/user-attachments/assets/7cf25fd9-db60-4309-acf3-416256d2fef6, https://github.com/user-attachments/assets/5dc822ea-7ea5-4f4c-bf68-817151b53fe2",
+      "commit": "c3b03c5"
+    },
+    {
+      "id": "C-17",
+      "title": "TalkBack describes the choices",
+      "human_review_required": false,
+      "tests": [
+        { "type": "ui", "file": "ChoicesAccessibilityTest.kt" }
+      ],
+      "result": "passed",
+      "evidence": "accessibility tree read by hand (L-109)",
+      "commit": "c3b03c5"
+    },
+    {
+      "id": "C-18",
+      "title": "The whole app uses the new font",
+      "human_review_required": true,
+      "tests": [
+        { "type": "unit", "file": "TypographyTest.kt" },
+        { "type": "maestro", "file": "03-every-screen.yaml", "records": "images" }
+      ],
+      "result": "unknown",
+      "evidence": "https://github.com/user-attachments/assets/316cdb43-4e98-46ff-a075-b0b359fbfc58, https://github.com/user-attachments/assets/30f9676b-4291-47cc-9533-2d8de0fc661c",
+      "commit": "c3b03c5"
+    },
+    {
+      "id": "C-19",
+      "title": "A failed save loses nothing",
+      "human_review_required": false,
+      "tests": [
+        { "type": "unit", "file": "HabitFormViewModelTest.kt" },
+        { "type": "ui", "file": "MakeItEasierStepTest.kt" }
+      ],
+      "result": "passed",
+      "evidence": "https://github.com/user-attachments/assets/0513cb8e-e5a1-434b-aa75-70ce2ac8a639",
+      "commit": "c3b03c5"
+    },
+    {
+      "id": "C-20",
+      "title": "A habit can be created with tasks",
+      "human_review_required": false,
+      "tests": [
+        { "type": "database", "file": "LocalHabitsRepositoryTest.kt" },
+        { "type": "maestro", "file": "03-everything-is-saved.yaml" },
+        { "type": "unit", "file": "HabitFormViewModelTest.kt" }
+      ],
+      "result": "passed",
+      "evidence": "https://github.com/user-attachments/assets/28cca320-bf0c-4b99-a7dc-bfd581ace173, flow run 03-everything-is-saved (L-109)",
+      "commit": "c3b03c5"
+    },
+    {
+      "id": "C-21",
+      "title": "Two tasks added to a saved habit are both kept",
+      "human_review_required": false,
+      "tests": [
+        { "type": "database", "file": "LocalHabitTasksRepositoryTest.kt" },
+        { "type": "maestro", "file": "03-tasks-from-details.yaml" }
+      ],
+      "result": "passed",
+      "evidence": "https://github.com/user-attachments/assets/b187c1d7-d613-4b3f-a3af-44f7beac056d, flow run 03-tasks-from-details (L-109)",
+      "commit": "c3b03c5"
+    },
+    {
+      "id": "C-22",
+      "title": "Editing a habit keeps its tasks",
+      "human_review_required": false,
+      "tests": [
+        { "type": "database", "file": "LocalHabitsRepositoryTest.kt" },
+        { "type": "maestro", "file": "03-edit-habit.yaml" }
+      ],
+      "result": "passed",
+      "evidence": "https://github.com/user-attachments/assets/77376a92-f003-4842-b428-83d2a504aabb, flow run 03-edit-habit (L-109)",
+      "commit": "c3b03c5"
+    },
+    {
+      "id": "C-23",
+      "title": "The habit's time does not follow its tasks",
+      "human_review_required": false,
+      "tests": [
+        { "type": "database", "file": "LocalHabitTasksRepositoryTest.kt" },
+        { "type": "maestro", "file": "03-tasks-from-details.yaml" }
+      ],
+      "result": "passed",
+      "evidence": "https://github.com/user-attachments/assets/d3c7e337-566c-4898-8cd7-6b24d5f88d60, flow run 03-tasks-from-details (L-109)",
+      "commit": "c3b03c5"
+    },
+    {
+      "id": "C-24",
+      "title": "A habit without tasks keeps the time it was set for",
+      "human_review_required": false,
+      "tests": [
+        { "type": "maestro", "file": "03-create-habit.yaml" },
+        { "type": "maestro", "file": "03-everything-is-saved.yaml" }
+      ],
+      "result": "passed",
+      "evidence": "https://github.com/user-attachments/assets/ee795e2d-56ba-4294-81ca-f5786079fc8a, flow run 03-everything-is-saved (L-109)",
+      "commit": "c3b03c5"
+    },
+    {
+      "id": "C-25",
+      "title": "The app follows the phone's theme",
+      "human_review_required": false,
+      "tests": [
+        { "type": "ui", "file": "ThemeTest.kt" },
+        { "type": "maestro", "file": "03-opening.yaml", "records": "video" }
+      ],
+      "result": "passed",
+      "evidence": "https://github.com/user-attachments/assets/b9ade5da-7aa4-412f-980b-8d9568403c36, https://github.com/user-attachments/assets/8fe2a571-4575-492a-a063-ec3eb7ab1385",
+      "commit": "c3b03c5"
+    },
+    {
+      "id": "C-26",
+      "title": "Changing the phone's theme loses nothing",
+      "human_review_required": false,
+      "tests": [
+        { "type": "ui", "file": "ThemeChangeTest.kt" }
+      ],
+      "result": "passed",
+      "evidence": "https://github.com/user-attachments/assets/2fdf69e7-d8ca-43ee-8d03-78a9f8008eb8",
+      "commit": "c3b03c5"
+    },
+    {
+      "id": "C-27",
+      "title": "Everything can be read in dark",
+      "human_review_required": true,
+      "tests": [
+        { "type": "unit", "file": "ContrastTest.kt" },
+        { "type": "maestro", "file": "03-every-screen.yaml", "records": "images" }
+      ],
+      "result": "unknown",
+      "evidence": "https://github.com/user-attachments/assets/b38a6be6-d7ef-42e9-8a08-abec581dd55a, https://github.com/user-attachments/assets/0a53283e-d221-4ce3-aed3-c55212be7df9",
+      "commit": "c3b03c5"
+    },
+    {
+      "id": "C-28",
+      "title": "A task asks only for a name and a time",
+      "human_review_required": false,
+      "tests": [
+        { "type": "ui", "file": "TaskEntryScreenTest.kt" },
+        { "type": "maestro", "file": "03-tasks-from-details.yaml" }
+      ],
+      "result": "passed",
+      "evidence": "https://github.com/user-attachments/assets/b2151102-3f5c-41f0-92a6-f6014fdea904, flow run 03-tasks-from-details (L-109)",
+      "commit": "c3b03c5"
+    },
+    {
+      "id": "C-29",
+      "title": "The app follows the phone's language",
+      "human_review_required": false,
+      "tests": [
+        { "type": "ui", "file": "AppLanguageTest.kt" },
+        { "type": "maestro", "file": "03-app-language.yaml", "records": "images" }
+      ],
+      "result": "unknown",
+      "evidence": null,
+      "commit": "c3b03c5"
+    },
+    {
+      "id": "C-30",
+      "title": "No screen mixes the two languages",
+      "human_review_required": false,
+      "tests": [
+        { "type": "ui", "file": "AppTextsTest.kt" },
+        { "type": "ui", "file": "DaysTextTest.kt" },
+        { "type": "ui", "file": "EnglishScreensTest.kt" },
+        { "type": "maestro", "file": "03-every-screen.yaml", "records": "images" }
+      ],
+      "result": "unknown",
+      "evidence": "flow run every-light-100 (L-109), flow run every-dark-200 (L-109)",
+      "commit": "c3b03c5"
+    },
+    {
+      "id": "C-31",
+      "title": "The details show only the answers filled in",
+      "human_review_required": false,
+      "tests": [
+        { "type": "ui", "file": "HabitDetailsAnswersTest.kt" },
+        { "type": "maestro", "file": "03-everything-is-saved.yaml" },
+        { "type": "maestro", "file": "03-delete-habit.yaml" }
+      ],
+      "result": "passed",
+      "evidence": "https://github.com/user-attachments/assets/a0dbec13-2579-45d7-8559-18c00c0191c3, flow run 03-delete-habit (L-109)",
+      "commit": "c3b03c5"
+    }
+  ]
+}

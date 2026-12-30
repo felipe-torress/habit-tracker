@@ -11,13 +11,12 @@ sealed interface HabitDetailsDialogType {
     sealed interface BasicDialog : HabitDetailsDialogType {
         data object DeleteHabit : BasicDialog
 
+        // "Something went wrong": its OK only closes it, and the habit stays
+        data object DeleteHabitFailed : BasicDialog
+
         data object LoadHabitFailed : BasicDialog
 
         data object Generic : BasicDialog
-    }
-
-    sealed interface InputDialog : HabitDetailsDialogType {
-        data object RenameHabit : InputDialog
     }
 
     companion object {
@@ -38,22 +37,12 @@ sealed interface HabitDetailsDialogType {
         }
 
         @Composable
-        private fun renameHabitDialog(): DialogResources.InputDialog {
-            return DialogResources.InputDialog(
-                title = stringResource(R.string.rename_habit_dialog_title),
-                positiveTitle = stringResource(R.string.dialog_text_save),
-                negativeTitle = stringResource(R.string.dialog_text_cancel),
-                textFieldPlaceholder = stringResource(R.string.rename_habit_dialog_placeholder),
-            )
-        }
-
-        @Composable
         fun getDialogResources(dialogType: HabitDetailsDialogType): DialogResources {
             return when (dialogType) {
                 BasicDialog.Generic -> genericDialog()
                 BasicDialog.DeleteHabit -> deleteHabitDialog()
+                BasicDialog.DeleteHabitFailed -> genericDialog()
                 BasicDialog.LoadHabitFailed -> loadHabitFailedDialog()
-                InputDialog.RenameHabit -> renameHabitDialog()
             }
         }
     }

@@ -24,7 +24,7 @@ fun NegativeButton(
         iconResId = iconResId,
         colors = ButtonDefaults.buttonColors(
             containerColor = HabitTrackerTokens.errorContainer,
-            contentColor = HabitTrackerTokens.error,
+            contentColor = HabitTrackerTokens.onErrorContainer,
         ),
         onClick = onClick,
         testTagState = testTagState,
@@ -40,7 +40,7 @@ private class NegativeButtonPreviewProvider : PreviewParameterProvider<NegativeB
         // No Icon
         NegativeButtonPreviewData(),
         // With Icon
-        NegativeButtonPreviewData(iconResId = R.drawable.ic_trash_24dp),
+        NegativeButtonPreviewData(iconResId = R.drawable.ic_trash_20dp),
     )
 }
 

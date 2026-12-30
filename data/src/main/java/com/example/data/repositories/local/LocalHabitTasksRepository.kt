@@ -9,30 +9,31 @@ import com.example.data.repositories.HabitTasksRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
-import java.time.DayOfWeek
+import java.time.Clock
 import java.time.LocalTime
 import java.time.ZonedDateTime
+import java.util.UUID
 import javax.inject.Inject
 
-class LocalHabitTasksRepository @Inject constructor(private val habitTaskDao: HabitTaskDao) : HabitTasksRepository {
-    override suspend fun createHabitTask(habitTask: HabitTask) = habitTaskDao.insertHabitTask(habitTask.asHabitTaskEntity())
+class LocalHabitTasksRepository @Inject constructor(
+    private val habitTaskDao: HabitTaskDao,
+    private val clock: Clock,
+) : HabitTasksRepository {
+    override suspend fun createHabitTask(habitTask: HabitTask) = habitTaskDao.upsertHabitTask(habitTask.asHabitTaskEntity())
 
     override suspend fun createHabitTask(
         habitId: String,
         name: String,
-        daysOfWeek: List<DayOfWeek>,
         time: LocalTime,
     ) {
+        val now = ZonedDateTime.now(clock)
         val habitTask = HabitTask(
-            id = habitId,
+            id = UUID.randomUUID().toString(),
             habitId = habitId,
             name = name.trim(),
             time = time,
-            currentWeeklyCompletions = 0,
-            requiredWeeklyCompletions = daysOfWeek.size,
-            daysOfWeek = daysOfWeek,
-            createdAt = ZonedDateTime.now(),
-            updatedAt = ZonedDateTime.now(),
+            createdAt = now,
+            updatedAt = now,
         )
 
         createHabitTask(habitTask)
@@ -56,17 +57,14 @@ class LocalHabitTasksRepository @Inject constructor(private val habitTaskDao: Ha
     override suspend fun updateHabitTask(
         habitTaskId: String,
         name: String,
-        daysOfWeek: List<DayOfWeek>,
         time: LocalTime,
     ) {
         val habitTask = getHabitTaskById(habitTaskId)
         habitTask.first()?.let { task ->
             val updatedHabitTask = task.copy(
                 name = name.trim(),
-                daysOfWeek = daysOfWeek,
                 time = time,
-                requiredWeeklyCompletions = daysOfWeek.size,
-                updatedAt = ZonedDateTime.now(),
+                updatedAt = ZonedDateTime.now(clock),
             )
             createHabitTask(updatedHabitTask)
         }

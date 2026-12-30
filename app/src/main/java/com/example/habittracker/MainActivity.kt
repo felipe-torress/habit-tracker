@@ -5,8 +5,6 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import com.example.habittracker.ui.HabitTrackerApp
 import com.example.habittracker.ui.theme.HabitTrackerTheme
@@ -27,9 +25,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             HabitTrackerTheme {
-                val statusBarColor by mainActivityViewModel.statusBarColor.collectAsState()
-
-                HabitTrackerApp(statusBarColor = statusBarColor)
+                HabitTrackerApp()
             }
         }
     }

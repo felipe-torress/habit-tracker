@@ -7,6 +7,7 @@ import com.example.data.repositories.HabitsRepository
 import com.example.habittracker.ui.composables.dialogs.DialogCallbacks
 import com.example.habittracker.ui.screens.habits.add.task.TaskEntryFlow
 import com.example.habittracker.ui.screens.habits.model.toHabitUIData
+import com.example.habittracker.ui.utils.compose.UiEvents
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -30,20 +31,22 @@ class HabitDetailsViewModel @Inject constructor(
     private val habitsRepository: HabitsRepository,
 ) : ViewModel() {
     //region --- UI Events ---
-    val uiEvent: MutableSharedFlow<HabitDetailsEvent> = MutableSharedFlow()
+    val uiEvents = UiEvents<HabitDetailsEvent>()
 
     sealed class HabitDetailsEvent {
         data object NavigateBack : HabitDetailsEvent()
 
         data class NavigateToTaskEntry(val taskEntryFlow: TaskEntryFlow) : HabitDetailsEvent()
+
+        data class NavigateToHabitForm(val habitId: String) : HabitDetailsEvent()
     }
     //endregion
 
     private val habit = MutableStateFlow<Habit?>(null)
     private var isDeleting: Boolean = false
 
-    private val _temporaryHabitName = MutableStateFlow("")
-    val temporaryHabitName: StateFlow<String> get() = _temporaryHabitName.asStateFlow()
+    // A second tap that leaves the screen again would go back one screen too far
+    private var isLeaving: Boolean = false
 
     private val habitRefreshTrigger = MutableSharedFlow<String>(replay = 1)
 
@@ -76,14 +79,14 @@ class HabitDetailsViewModel @Inject constructor(
     fun onDeleteClick() = showDialog(HabitDetailsDialogType.BasicDialog.DeleteHabit)
 
     fun onEditTaskClick(taskId: String) {
-        viewModelScope.launch {
-            uiEvent.emit(HabitDetailsEvent.NavigateToTaskEntry(taskEntryFlow = TaskEntryFlow.SavedTask.Edit(taskId)))
-        }
+        uiEvents.send(HabitDetailsEvent.NavigateToTaskEntry(taskEntryFlow = TaskEntryFlow.SavedTask.Edit(taskId)))
     }
 
-    fun onEditNameClick() {
-        _temporaryHabitName.update { habit.value?.name.orEmpty() }
-        showDialog(HabitDetailsDialogType.InputDialog.RenameHabit)
+    // The pencil opens the form of the habit, which edits it in the same two steps as a new one
+    fun onEditClick() {
+        habit.value?.let { habit ->
+            uiEvents.send(HabitDetailsEvent.NavigateToHabitForm(habitId = habit.id))
+        } ?: Timber.w("Not able to edit habit: habit is null")
     }
 
     fun refreshHabit(habitId: String) {
@@ -94,43 +97,38 @@ class HabitDetailsViewModel @Inject constructor(
 
     fun onAddTask() {
         habit.value?.let { habit ->
-            viewModelScope.launch {
-                uiEvent.emit(
-                    HabitDetailsEvent.NavigateToTaskEntry(
-                        taskEntryFlow = TaskEntryFlow.SavedTask.Add(habitId = habit.id),
-                    ),
-                )
-            }
+            uiEvents.send(
+                HabitDetailsEvent.NavigateToTaskEntry(
+                    taskEntryFlow = TaskEntryFlow.SavedTask.Add(habitId = habit.id),
+                ),
+            )
         } ?: Timber.w("Not able to add task: habit is null")
     }
     //endregion
 
+    // Only the habit that was opened is deleted. If that fails, the dialog says so and the screen stays.
     private fun deleteHabit() {
+        val habitUIState = habitUIState.value
+        // A second tap while the habit is being deleted does nothing
+        if (isDeleting || habitUIState !is HabitDetailsUIState.Success) return
+        isDeleting = true
+
         viewModelScope.launch {
-            val habitUIState = habitUIState.value
-            if (habitUIState is HabitDetailsUIState.Success) {
-                isDeleting = true
-                habitsRepository.deleteHabit(habitUIState.habit.id)
+            val isDeleted = deleteOneHabit(habitUIState.habit.id, habitsRepository::deleteHabit)
+            if (isDeleted) {
+                dismissDialog()
                 navigateBack()
+            } else {
+                isDeleting = false
+                showDialog(HabitDetailsDialogType.BasicDialog.DeleteHabitFailed)
             }
         }
     }
 
     private fun navigateBack() {
-        viewModelScope.launch {
-            uiEvent.emit(HabitDetailsEvent.NavigateBack)
-        }
-    }
-
-    private fun renameHabit() {
-        viewModelScope.launch(Dispatchers.IO) {
-            val habitUIState = habitUIState.value
-            val habit = habit.value
-            if (habitUIState is HabitDetailsUIState.Success && habit != null) {
-                habitsRepository.upsertHabit(habit.copy(name = _temporaryHabitName.value))
-            }
-        }
-        dismissDialog()
+        if (isLeaving) return
+        isLeaving = true
+        uiEvents.send(HabitDetailsEvent.NavigateBack)
     }
 
     //region --- Dialog ---
@@ -157,6 +155,11 @@ class HabitDetailsViewModel @Inject constructor(
                 onDismiss = ::dismissDialog,
             )
 
+            HabitDetailsDialogType.BasicDialog.DeleteHabitFailed -> DialogCallbacks.BasicDialog(
+                onPositiveAction = ::dismissDialog,
+                onDismiss = ::dismissDialog,
+            )
+
             HabitDetailsDialogType.BasicDialog.LoadHabitFailed -> DialogCallbacks.BasicDialog(
                 onPositiveAction = ::navigateBack,
                 onDismiss = ::navigateBack,
@@ -166,22 +169,6 @@ class HabitDetailsViewModel @Inject constructor(
                 onPositiveAction = ::navigateBack,
                 onDismiss = ::navigateBack,
             )
-
-            HabitDetailsDialogType.InputDialog.RenameHabit -> DialogCallbacks.InputDialog(
-                onPositiveAction = ::renameHabit,
-                onNegativeAction = ::onDismissRenameHabitDialog,
-                onDismiss = ::onDismissRenameHabitDialog,
-                onTextValueChange = ::onRenameHabitTextValueChange,
-            )
         }
-
-    private fun onRenameHabitTextValueChange(newName: String) {
-        _temporaryHabitName.update { newName }
-    }
-
-    private fun onDismissRenameHabitDialog() {
-        _temporaryHabitName.update { "" }
-        dismissDialog()
-    }
     //endregion
 }

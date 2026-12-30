@@ -89,8 +89,18 @@ Habits can reveal health information.
 
 ## Business rules
 
-None yet. Rules enter here with the spec that builds them, as described in
+Rules enter here with the spec that builds them, as described in
 [README.md](README.md#business-rules).
+
+- A habit needs only a name and a time. Everything else is optional (03, C-1 and C-2).
+- A habit always has at least one day (03, C-4).
+- The time of a habit is its own. The times of its tasks never change it (03, C-23).
+- A task has no days: it happens on the days of its habit (03, C-13 and C-28).
+- Editing a habit never deletes its tasks or changes what the person did not touch (03, C-12 and
+  C-22).
+- A suggestion can always be replaced with the person's own words, or cleared (03, C-6 and C-7).
+- What was typed is never discarded without asking, and a failed save loses nothing (03, C-9 and
+  C-19).
 
 ## Sources
 

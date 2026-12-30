@@ -32,8 +32,10 @@ val uiState: StateFlow<HabitsListUIState> = habitsRepository.getAllHabits()
 
 - Private `MutableStateFlow` with an underscore, public `StateFlow`.
 - Screens collect with `collectAsStateWithLifecycle()`.
-- Navigation leaves the view model as an event (`uiEvent`). The view model
-  never sees the `NavController`.
+- Navigation leaves the view model as an event, through `UiEvents`, and the route reads it with
+  `ObserveEvents`. It is a queue: an event equal to the last one is not ignored, and none is lost in
+  the background. The view model never sees the `NavController`.
+- What the person types and has not saved goes in the `SavedStateHandle`.
 - Screens receive UI data classes, not models from `:data`.
 
 ## Look
@@ -54,8 +56,7 @@ val uiState: StateFlow<HabitsListUIState> = habitsRepository.getAllHabits()
 - A comment above each text says where it appears and how much space it has.
   Translation depends on it.
 - English goes in `values/strings.xml` and Portuguese in
-  `values-pt/strings.xml`. While `values-pt/` does not exist, `values/` still
-  holds Portuguese: moving it comes before adding English.
+  `values-pt/strings.xml`, both in the same change.
 - Words come from [glossary.md](glossary.md).
 
 ## Data
@@ -73,6 +74,7 @@ val uiState: StateFlow<HabitsListUIState> = habitsRepository.getAllHabits()
 |---|---|---|
 | Unit, JUnit 4 | `src/test` | Rules, mappers, view models |
 | Database | `src/androidTest` in `:data` | Queries, migrations |
+| UI | `src/androidTest` in `:app` | A component or a screen: accessibility, large font, texts |
 | Maestro | `.maestro/` | Full paths on the emulator |
 
 - A plan that needs a new test library says so. Check

@@ -1,25 +1,37 @@
 package com.example.habittracker.ui.screens.habits.list
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExtendedFloatingActionButton
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
@@ -30,37 +42,26 @@ import com.example.habittracker.R
 import com.example.habittracker.ui.composables.cards.HabitCard
 import com.example.habittracker.ui.composables.loading.HabitTrackerPullToRefreshBox
 import com.example.habittracker.ui.composables.topbar.TopBar
-import com.example.habittracker.ui.screens.habits.add.task.TaskEntryFlow
 import com.example.habittracker.ui.screens.habits.model.HabitUIData
 import com.example.habittracker.ui.theme.HabitTrackerTokens
 import com.example.habittracker.ui.theme.HabitTrackerTypography
+import com.example.habittracker.ui.utils.compose.ObserveEvents
 import com.example.habittracker.ui.utils.previews.Mocks
 import com.example.habittracker.ui.utils.testTags.TestTagState
+import com.example.habittracker.ui.theme.HabitTrackerTheme
 
 @Composable
 fun HabitsListRoute(
     viewModel: HabitsListViewModel = hiltViewModel(),
     navigateToAddHabit: () -> Unit,
     navigateToHabitDetails: (habitId: String) -> Unit,
-    navigateToTaskEntry: (taskEntryFlow: TaskEntryFlow) -> Unit,
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
-    val uiEvent by viewModel.uiEvent.collectAsStateWithLifecycle(null)
-    LaunchedEffect(uiEvent) {
-        when (uiEvent) {
+    ObserveEvents(events = viewModel.uiEvent.flow) { event ->
+        when (event) {
             is HabitsListViewModel.HabitsListEvent.NavigateToAddHabit -> navigateToAddHabit()
-            is HabitsListViewModel.HabitsListEvent.NavigateToHabitDetails -> {
-                val habitId = (uiEvent as HabitsListViewModel.HabitsListEvent.NavigateToHabitDetails).habitId
-                navigateToHabitDetails(habitId)
-            }
-
-            is HabitsListViewModel.HabitsListEvent.NavigateToTaskEntry -> {
-                val taskEntryFlow = (uiEvent as HabitsListViewModel.HabitsListEvent.NavigateToTaskEntry).taskEntryFlow
-                navigateToTaskEntry(taskEntryFlow)
-            }
-
-            else -> {}
+            is HabitsListViewModel.HabitsListEvent.NavigateToHabitDetails -> navigateToHabitDetails(event.habitId)
         }
     }
 
@@ -69,7 +70,6 @@ fun HabitsListRoute(
         onRefresh = viewModel::refresh,
         onAddHabitClick = viewModel::onAddHabitClick,
         onHabitClick = viewModel::onHabitClick,
-        onAddTaskClick = viewModel::onAddTaskClick,
     )
 }
 
@@ -80,7 +80,6 @@ fun HabitsListScreen(
     onRefresh: () -> Unit,
     onAddHabitClick: () -> Unit,
     onHabitClick: (habitId: String) -> Unit,
-    onAddTaskClick: (habitId: String) -> Unit,
 ) {
     val testTagState = TestTagState("HabitsListScreen")
 
@@ -88,8 +87,13 @@ fun HabitsListScreen(
         topBar = {
             TopBar(
                 title = stringResource(id = R.string.habits_tab_title),
-                hasActionButton = true,
-                onActionButtonClick = onAddHabitClick,
+            )
+        },
+        floatingActionButton = {
+            AddHabitButton(
+                showText = uiState is HabitsListUIState.NoHabits,
+                onClick = onAddHabitClick,
+                testTagState = testTagState,
             )
         },
     ) { paddingValues ->
@@ -106,9 +110,43 @@ fun HabitsListScreen(
             Content(
                 uiState = uiState,
                 onHabitCardClick = onHabitClick,
-                onAddTaskClick = onAddTaskClick,
                 testTagState = testTagState
             )
+        }
+    }
+}
+
+// With no habits, the button shows its text. With one or more, only the icon, with its name for TalkBack.
+@Composable
+private fun AddHabitButton(
+    showText: Boolean,
+    onClick: () -> Unit,
+    testTagState: TestTagState,
+) {
+    val shape = RoundedCornerShape(16.dp)
+    val iconPainter = painterResource(R.drawable.ic_plus_24dp)
+    val addText = stringResource(R.string.habits_add)
+
+    if (showText) {
+        ExtendedFloatingActionButton(
+            onClick = onClick,
+            shape = shape,
+            containerColor = HabitTrackerTokens.action,
+            contentColor = HabitTrackerTokens.onAction,
+            // The button hides its text from TalkBack, and takes its name from the icon
+            icon = { Icon(painter = iconPainter, contentDescription = addText) },
+            text = { Text(text = addText, style = HabitTrackerTypography.button) },
+            modifier = Modifier.testTag("${testTagState.origin}AddHabitButton"),
+        )
+    } else {
+        FloatingActionButton(
+            onClick = onClick,
+            shape = shape,
+            containerColor = HabitTrackerTokens.action,
+            contentColor = HabitTrackerTokens.onAction,
+            modifier = Modifier.testTag("${testTagState.origin}AddHabitButton"),
+        ) {
+            Icon(painter = iconPainter, contentDescription = addText)
         }
     }
 }
@@ -117,7 +155,6 @@ fun HabitsListScreen(
 private fun Content(
     uiState: HabitsListUIState,
     onHabitCardClick: (habitId: String) -> Unit,
-    onAddTaskClick: (habitId: String) -> Unit,
     testTagState: TestTagState
 ) {
     AnimatedContent(
@@ -130,30 +167,34 @@ private fun Content(
                 HabitsList(
                     habits = state.habits,
                     onHabitCardClick = onHabitCardClick,
-                    onAddTaskClick = onAddTaskClick,
                     testTagState = testTagState
                 )
             }
 
-            is HabitsListUIState.NoHabits -> NoHabitsPlaceholder()
+            is HabitsListUIState.NoHabits -> NoHabitsPlaceholder(testTagState = testTagState)
 
             else -> Box(modifier = Modifier.fillMaxSize())
         }
     }
 }
 
+// The button is 56 high and 16 from the bottom, with 16 more above it
+private val AddButtonSpace = 88.dp
+
 @Composable
 private fun HabitsList(
     habits: List<HabitUIData>,
     onHabitCardClick: (habitId: String) -> Unit,
-    onAddTaskClick: (habitId: String) -> Unit,
     testTagState: TestTagState,
     modifier: Modifier = Modifier,
 ) {
     LazyColumn(
-        contentPadding = PaddingValues(16.dp),
+        // The bottom space keeps the last card clear of the add button, which floats over the list
+        contentPadding = PaddingValues(start = 16.dp, top = 16.dp, end = 16.dp, bottom = AddButtonSpace),
         verticalArrangement = Arrangement.spacedBy(16.dp),
-        modifier = modifier.fillMaxSize()
+        modifier = modifier
+            .fillMaxSize()
+            .testTag("${testTagState.origin}HabitsList"),
     ) {
         itemsIndexed(
             items = habits,
@@ -162,10 +203,12 @@ private fun HabitsList(
             HabitCard(
                 title = habit.name,
                 daysOfWeek = habit.daysOfWeek,
-                tasks = habit.tasks,
+                time = habit.time,
+                taskCount = habit.tasks.size,
+                preparationStep = habit.preparationStep,
+                trigger = habit.trigger,
                 color = habit.color,
                 onHeaderClick = { onHabitCardClick(habit.id) },
-                onAddTaskClick = { onAddTaskClick(habit.id) },
                 testTagState = testTagState.index(index)
             )
         }
@@ -173,18 +216,52 @@ private fun HabitsList(
 }
 
 @Composable
-private fun NoHabitsPlaceholder() {
+private fun NoHabitsPlaceholder(
+    testTagState: TestTagState,
+) {
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
+            .padding(horizontal = 24.dp),
     ) {
-        Text(
-            text = stringResource(R.string.habit_list_screen_no_habits_placeholder_title),
-            style = HabitTrackerTypography.subtitle1,
-            color = HabitTrackerTokens.onPrimaryContainer
-        )
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier
+                    .size(84.dp)
+                    .clip(CircleShape)
+                    .background(HabitTrackerTokens.primaryContainer),
+            ) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_habits_24dp),
+                    contentDescription = null,
+                    tint = HabitTrackerTokens.onPrimaryContainer,
+                    modifier = Modifier.size(40.dp),
+                )
+            }
+
+            Text(
+                text = stringResource(R.string.habits_empty_title),
+                style = HabitTrackerTypography.subtitle1,
+                color = HabitTrackerTokens.onSurface,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.testTag("${testTagState.origin}EmptyTitle"),
+            )
+
+            Text(
+                text = stringResource(R.string.habits_empty_description),
+                style = HabitTrackerTypography.bodySmall,
+                color = HabitTrackerTokens.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.testTag("${testTagState.origin}EmptyDescription"),
+            )
+        }
     }
 }
 
@@ -195,7 +272,8 @@ private data class HabitsListScreenPreviewData(
 
 private class HabitsListScreenPreviewParameterProvider : PreviewParameterProvider<HabitsListScreenPreviewData> {
     override val values = sequenceOf(
-        HabitsListScreenPreviewData()
+        HabitsListScreenPreviewData(),
+        HabitsListScreenPreviewData(uiState = HabitsListUIState.NoHabits),
     )
 }
 
@@ -206,8 +284,60 @@ private fun HabitsListScreenPreview(@PreviewParameter(HabitsListScreenPreviewPar
         uiState = previewData.uiState,
         onAddHabitClick = {},
         onHabitClick = {},
-        onAddTaskClick = {},
         onRefresh = {}
     )
+}
+@Preview
+@Composable
+private fun AddHabitButtonPreview() {
+    HabitTrackerTheme {
+        Column(
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+            modifier = Modifier
+                .background(HabitTrackerTokens.surface)
+                .padding(16.dp),
+        ) {
+            AddHabitButton(showText = true, onClick = {}, testTagState = TestTagState("AddHabitButtonPreview"))
+            AddHabitButton(showText = false, onClick = {}, testTagState = TestTagState("AddHabitButtonPreview"))
+        }
+    }
+}
+
+@Preview
+@Composable
+private fun HabitsListItemsPreview() {
+    HabitTrackerTheme {
+        Box(modifier = Modifier.background(HabitTrackerTokens.surface)) {
+            HabitsList(
+                habits = listOf(Mocks.habitUIData_1, Mocks.habitUIData_purple, Mocks.habitUIData_green),
+                onHabitCardClick = {},
+                testTagState = TestTagState("HabitsListItemsPreview"),
+            )
+        }
+    }
+}
+
+@Preview
+@Composable
+private fun NoHabitsPlaceholderPreview() {
+    HabitTrackerTheme {
+        Box(modifier = Modifier.background(HabitTrackerTokens.surface)) {
+            NoHabitsPlaceholder(testTagState = TestTagState("NoHabitsPlaceholderPreview"))
+        }
+    }
+}
+
+@Preview
+@Composable
+private fun HabitsListContentPreview() {
+    HabitTrackerTheme {
+        Box(modifier = Modifier.background(HabitTrackerTokens.surface)) {
+            Content(
+                uiState = HabitsListUIState.Success(habits = listOf(Mocks.habitUIData_1)),
+                onHabitCardClick = {},
+                testTagState = TestTagState("HabitsListContentPreview"),
+            )
+        }
+    }
 }
 //endregion

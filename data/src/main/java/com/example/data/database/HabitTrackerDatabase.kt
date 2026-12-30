@@ -22,8 +22,8 @@ import com.example.data.database.util.ZonedDateTimeConverter
         GoalHabitTaskCrossRef::class,
         HabitEntity::class,
     ],
-    version = 1,
-    exportSchema = false,
+    version = 2,
+    exportSchema = true,
 )
 @TypeConverters(
     ZonedDateTimeConverter::class,

@@ -1,0 +1,87 @@
+# C-15: deleting a habit still asks first. Canceling deletes nothing; confirming deletes only "Walk".
+# C-31: the details of "Walk", created with a preparation step and a trigger, show those two answers and
+# not a 2-minute version.
+# Needs the form (T-8) and the cards (T-7). The steps use the texts of the spec.
+appId: com.example.habittracker
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "HabitTrackerBottomBar"
+    timeout: 10000
+
+- tapOn: "Add habit"
+- tapOn:
+    id: "NewHabitNameTextField"
+- inputText: "Walk"
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
+- tapOn: "Purple"
+- tapOn: "Choose a time"
+- tapOn: "Type the time"
+- inputText: "0700"
+- tapOn: "OK"
+- tapOn: "Continue"
+- tapOn: "Save habit"
+
+- tapOn: "Add habit"
+- tapOn:
+    id: "NewHabitNameTextField"
+- inputText: "Read"
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
+- tapOn: "Purple"
+- tapOn: "Choose a time"
+- tapOn: "Type the time"
+- inputText: "0800"
+- tapOn: "OK"
+- tapOn: "Continue"
+- tapOn: "Save habit"
+
+# Canceling asks first and deletes nothing
+- tapOn: "Walk"
+- tapOn: "Delete habit"
+- assertVisible: "Delete habit?"
+- tapOn: "Cancel"
+- assertVisible: "Walk"
+- takeScreenshot: 03-delete-habit-cancelled
+
+# Confirming deletes only "Walk"
+- tapOn: "Delete habit"
+- tapOn: "Delete"
+- assertNotVisible: "Walk"
+- assertVisible: "Read"
+- takeScreenshot: 03-delete-habit-confirmed
+
+# C-31: "Walk again" is created with a preparation step and a trigger, and no 2-minute version.
+# The answers are typed in "Write your own", the first one for the night before and the second for the trigger.
+- tapOn: "Add habit"
+- tapOn:
+    id: "NewHabitNameTextField"
+- inputText: "Walk again"
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
+- tapOn: "Choose a time"
+- tapOn: "OK"
+- tapOn: "Continue"
+- tapOn:
+    text: "Write your own"
+    index: 0
+- inputText: "Shoes by the door"
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
+- tapOn:
+    text: "Write your own"
+    index: 1
+- inputText: "Dinner"
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
+- tapOn: "Save habit"
+- tapOn: "Walk again"
+- assertVisible: "Night before"
+- assertVisible: "Shoes by the door"
+- assertVisible: "After"
+- assertVisible: "Dinner"
+- assertNotVisible: "2-minute version"
+- takeScreenshot: 03-details-answers

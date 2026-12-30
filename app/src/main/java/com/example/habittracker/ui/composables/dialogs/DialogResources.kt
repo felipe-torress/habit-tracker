@@ -6,22 +6,16 @@ sealed class DialogResources {
     abstract val description: String?
     abstract val negativeTitle: String?
 
+    /** The positive action loses something, so it takes the color of an error. */
+    open val isDestructive: Boolean = false
+
     data class BasicDialog(
         override val title: String,
         override val positiveTitle: String,
         override val description: String? = null,
         override val negativeTitle: String? = null,
-    ) : DialogResources()
-
-    data class InputDialog(
-        override val title: String,
-        override val positiveTitle: String,
-        override val description: String? = null,
-        override val negativeTitle: String? = null,
-        val textFieldPlaceholder: String? = null,
+        override val isDestructive: Boolean = false,
     ) : DialogResources()
 
     fun isBasicDialog() = this is BasicDialog
-
-    fun isInputDialog() = this is InputDialog
 }

@@ -1,9 +1,8 @@
 package com.example.data.database.dao
 
 import androidx.room.Dao
-import androidx.room.Insert
-import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import androidx.room.Upsert
 import com.example.data.database.model.GoalEntity
 import com.example.data.database.model.PopulatedGoal
 import kotlinx.coroutines.flow.Flow
@@ -16,13 +15,13 @@ interface GoalDao {
     /**
      * Inserts a list of Goals
      */
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Upsert
     suspend fun insertGoals(goals: List<GoalEntity>)
 
     /**
      * Inserts a new Goal
      */
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Upsert
     suspend fun insertGoal(goal: GoalEntity)
 
     /**

@@ -1,0 +1,14 @@
+# C-29: the app is in the language of the phone, and in English on a phone in any other language.
+# Set the language of the phone in Settings before each run (English, Portuguese, Spanish), then run:
+#   maestro test -e HOME_TAB=Home -e HABITS_TAB=Habits .maestro/03-app-language.yaml
+#   maestro test -e HOME_TAB=Início -e HABITS_TAB=Hábitos .maestro/03-app-language.yaml
+# With Spanish, use the English values. The screenshot is taken with `takeScreenshot`, once for each language.
+appId: com.example.habittracker
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "${HOME_TAB}"
+    timeout: 10000
+- assertVisible: "${HABITS_TAB}"
+- takeScreenshot: 03-app-language

@@ -1,0 +1,73 @@
+# C-10: the system closes the app while the form is in the background. When it is opened again, the form is the same:
+# the name, the time, the answer written and the task are still there. killApp ends the process in the background, and
+# the app is opened again with "stopApp: false": stopping it would also throw away what Android saved.
+appId: com.example.habittracker
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "HabitTrackerBottomBar"
+    timeout: 10000
+
+- tapOn: "Add habit"
+- tapOn:
+    id: "NewHabitNameTextField"
+- inputText: "Walk"
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
+- tapOn: "Choose a time"
+- tapOn: "Type the time"
+- inputText: "0700"
+- tapOn: "OK"
+- tapOn: "Continue"
+- tapOn:
+    text: "Write your own"
+    index: 0
+- inputText: "Shoes by the door"
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
+- scrollUntilVisible:
+    element:
+      text: "Add task"
+    direction: DOWN
+- tapOn: "Add task"
+- tapOn:
+    id: "TaskEntryScreenTaskNameTextField"
+- inputText: "Stretch"
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
+- tapOn:
+    id: "TaskEntryScreenTimeField"
+- tapOn: "Type the time"
+- inputText: "0600"
+- tapOn: "OK"
+- tapOn:
+    id: "TaskEntryScreenConfirmTaskEntryButton"
+- scrollUntilVisible:
+    element:
+      text: "Stretch"
+    direction: DOWN
+
+# The app goes to the background, and the system closes it
+- pressKey: Home
+- killApp
+- launchApp:
+    clearState: false
+    stopApp: false
+
+- scrollUntilVisible:
+    element:
+      text: "Night before: Shoes by the door"
+    direction: DOWN
+- assertVisible: "Night before: Shoes by the door"
+- scrollUntilVisible:
+    element:
+      text: "Stretch"
+    direction: UP
+- assertVisible: "Stretch"
+- takeScreenshot: 03-closed-by-the-system
+- tapOn: "Back"
+- assertVisible: "New habit"
+- assertVisible: "Walk"
+- assertVisible: "07:00"

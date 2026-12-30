@@ -9,6 +9,7 @@ import androidx.compose.ui.graphics.Color
 object HabitTrackerColors {
     // Neutral
     val white = Color(0xFFFFFFFF)
+    val black = Color(0xFF000000)
     val neutral50 = Color(0xFFF3F6FA)
     val neutral100 = Color(0xFFEDF1F6)
     val neutral200 = Color(0xFFE7ECF2)
@@ -20,21 +21,18 @@ object HabitTrackerColors {
     // Vivid Green
     val vividGreen50 = Color(0xFFE0FAF4)
     val vividGreen100 = Color(0xFFA3EEDF)
-    val vividGreen200 = Color(0xFF7FE3CF)
     val vividGreen500 = Color(0xFF00A58D)
     val vividGreen800 = Color(0xFF00574B)
 
     // Vivid Blue
     val vividBlue50 = Color(0xFFE6F4FF)
     val vividBlue100 = Color(0xFFB3DDFF)
-    val vividBlue200 = Color(0xFF8CCBFF)
     val vividBlue500 = Color(0xFF1F8FFF)
     val vividBlue800 = Color(0xFF0B4F8A)
 
     // Vivid Purple
     val vividPurple50 = Color(0xFFFDEBFE)
     val vividPurple100 = Color(0xFFF4BDF8)
-    val vividPurple200 = Color(0xFFEC9BF2)
     val vividPurple500 = Color(0xFFB800C2)
     val vividPurple800 = Color(0xFF720078)
 
@@ -100,7 +98,6 @@ object HabitTrackerColors {
     val red200 = Color(0xFFF88A9A)
     val red300 = Color(0xFFF5546C)
     val red400 = Color(0xFFF33350)
-    val red500 = Color(0xFFF00024)
     val red600 = Color(0xFFDA0021)
     val red700 = Color(0xFFAA001A)
     val red800 = Color(0xFF840014)

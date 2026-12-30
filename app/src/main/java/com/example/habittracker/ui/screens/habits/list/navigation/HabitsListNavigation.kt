@@ -4,9 +4,9 @@ import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavOptions
 import androidx.navigation.compose.composable
-import com.example.habittracker.ui.screens.habits.add.habit.navigation.AddHabit
-import com.example.habittracker.ui.screens.habits.add.task.navigation.TaskEntry
+import com.example.habittracker.navigation.navigateOnce
 import com.example.habittracker.ui.screens.habits.details.navigation.HabitDetails
+import com.example.habittracker.ui.screens.habits.form.navigation.HabitForm
 import com.example.habittracker.ui.screens.habits.list.HabitsListRoute
 import kotlinx.serialization.Serializable
 
@@ -15,12 +15,9 @@ fun NavGraphBuilder.habitsListScreen(
     navOptions: NavOptions,
 ) = composable<HabitList> {
     HabitsListRoute(
-        navigateToAddHabit = { navController.navigate(route = AddHabit, navOptions = navOptions) },
+        navigateToAddHabit = { navController.navigateOnce(route = HabitForm(), navOptions = navOptions) },
         navigateToHabitDetails = { habitId ->
-            navController.navigate(route = HabitDetails(habitId))
-        },
-        navigateToTaskEntry = { taskEntryFlow ->
-            navController.navigate(TaskEntry(taskEntryFlow))
+            navController.navigateOnce(route = HabitDetails(habitId))
         },
     )
 }

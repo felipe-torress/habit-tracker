@@ -1,0 +1,40 @@
+{
+  "spec": "03-create-habit",
+  "branch": "feature/03-create-habit",
+  "target_branch": "develop",
+  "pull_request": "https://github.com/felipe-torress/habit-tracker/pull/10",
+  "updated_at": "2026-12-30T18:15:47-03:00",
+  "design_required": true,
+  "phase": "pull_request",
+  "status": "waiting_approval",
+  "approvals": {
+    "spec": "2026-12-28T23:24:29-03:00",
+    "design": "2026-12-29T00:16:45-03:00",
+    "plan": "2026-12-29T00:35:04-03:00",
+    "pull_request": null
+  },
+  "tasks": {
+    "T-1": "done",
+    "T-2": "done",
+    "T-3": "done",
+    "T-4": "done",
+    "T-5": "done",
+    "T-6": "done",
+    "T-7": "done",
+    "T-8": "done",
+    "T-9": "done",
+    "T-10": "done",
+    "T-11": "done",
+    "T-12": "done",
+    "T-13": "done",
+    "T-14": "done",
+    "T-15": "done"
+  },
+  "last_check": {
+    "when": "2026-12-30T18:14:37-03:00",
+    "command": "sh gradlew ktlintCheck testDebugUnitTest assembleDebug",
+    "result": "passed"
+  },
+  "blocker": null,
+  "next_step": "Wait for the requester to review and merge the pull request. What comes back follows step 6 of open-pr. After the merge, run retro in a new session"
+}

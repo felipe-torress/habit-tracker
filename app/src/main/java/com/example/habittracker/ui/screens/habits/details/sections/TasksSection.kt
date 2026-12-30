@@ -1,176 +1,94 @@
 package com.example.habittracker.ui.screens.habits.details.sections
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
-import androidx.compose.material3.ripple
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.habittracker.R
-import com.example.habittracker.ui.composables.buttons.ColorfulButton
-import com.example.habittracker.ui.screens.habits.details.composables.HabitTaskCard
-import com.example.habittracker.ui.screens.habits.details.composables.habitDetailsSection
+import com.example.habittracker.ui.composables.buttons.AddTaskButton
+import com.example.habittracker.ui.composables.rows.StepRow
+import com.example.habittracker.ui.composables.rows.StepRowGroup
+import com.example.habittracker.ui.screens.habits.details.composables.DetailsSection
 import com.example.habittracker.ui.screens.habits.model.ColorUI
 import com.example.habittracker.ui.screens.habits.model.HabitTaskUIData
-import com.example.habittracker.ui.screens.habits.model.tokens
+import com.example.habittracker.ui.theme.HabitTrackerTheme
+import com.example.habittracker.ui.theme.HabitTrackerTokens
 import com.example.habittracker.ui.theme.HabitTrackerTypography
-import com.example.habittracker.ui.utils.compose.rememberInteractionsSource
+import com.example.habittracker.ui.utils.datetime.toLocalizedTime
+import com.example.habittracker.ui.utils.previews.Mocks
 import com.example.habittracker.ui.utils.testTags.TestTagState
 
-fun LazyListScope.tasksSection(
+/**
+ * "Tasks": one row for each task, with its time as the label. A tap anywhere on the row opens it.
+ * With no tasks, a line says so. "Add task" is always below them, 8 dp under the last one.
+ */
+@Composable
+fun TasksSection(
     tasks: List<HabitTaskUIData>,
     color: ColorUI,
     onEditTaskClick: (taskId: String) -> Unit,
     onAddTask: () -> Unit,
     testTagState: TestTagState,
 ) {
-    habitDetailsSection(
-        titleResId = R.string.habit_details_screen_tasks_section_title,
-        descriptionResId = R.string.habit_details_screen_tasks_section_description,
-        // TODO: Change it when goals section is done
-        isFirstSection = true,
-        color = color,
-    ) {
-        if (tasks.isNotEmpty()) {
-            tasksList(
-                tasks = tasks,
-                color = color,
-                onEditTaskClick = onEditTaskClick,
-                testTagState = testTagState,
-                onAddTask = onAddTask,
+    DetailsSection(R.string.habit_easier_tasks_title) {
+        if (tasks.isEmpty()) {
+            Text(
+                text = stringResource(R.string.habit_details_tasks_empty),
+                style = HabitTrackerTypography.bodySmall,
+                color = HabitTrackerTokens.onSurfaceVariant,
+                modifier = Modifier.padding(start = 24.dp, top = 8.dp, end = 24.dp),
             )
         } else {
-            addTaskWarning(
-                color = color,
-                onAddTaskClick = onAddTask,
-                testTagState = testTagState,
-            )
+            StepRowGroup(modifier = Modifier.padding(start = 16.dp, top = 8.dp, end = 16.dp)) {
+                tasks.forEachIndexed { index, task ->
+                    StepRow(
+                        iconResId = R.drawable.ic_clock_20dp,
+                        label = task.time.toLocalizedTime(),
+                        text = task.name,
+                        color = color,
+                        testTagState = testTagState.index(index),
+                        onClick = { onEditTaskClick(task.id) },
+                    )
+                }
+            }
         }
-    }
-}
 
-private fun LazyListScope.tasksList(
-    tasks: List<HabitTaskUIData>,
-    color: ColorUI,
-    onEditTaskClick: (taskId: String) -> Unit,
-    testTagState: TestTagState,
-    onAddTask: () -> Unit,
-) {
-    itemsIndexed(items = tasks) { index, task ->
-        val isFirstItem = index == 0
-
-        HabitTaskCard(
-            task = task,
+        AddTaskButton(
             color = color,
-            onEditClick = onEditTaskClick,
-            testTagState = testTagState.index(index),
-            modifier = Modifier.padding(top = if (isFirstItem) 16.dp else 8.dp),
+            onClick = onAddTask,
+            testTagState = testTagState.action("AddTask"),
+            modifier = Modifier.padding(start = 16.dp, top = 8.dp, end = 16.dp),
         )
     }
-
-    addTaskButton(
-        onAddTask = onAddTask,
-        color = color,
-    )
 }
 
-fun LazyListScope.addTaskWarning(
-    color: ColorUI,
-    onAddTaskClick: () -> Unit,
-    testTagState: TestTagState,
-) {
-    item {
-        val backgroundColor = color.tokens.surface
-
-        val contentColor = color.tokens.onContainer
-
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(16.dp),
-            modifier = Modifier
-                .padding(top = 16.dp)
-                .clip(RoundedCornerShape(16.dp))
-                .background(backgroundColor)
-                .fillMaxWidth()
-                .padding(16.dp),
-        ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(space = 8.dp, alignment = Alignment.CenterHorizontally),
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Image(
-                    painter = painterResource(R.drawable.ic_alert_16dp),
-                    contentDescription = null,
-                    colorFilter = ColorFilter.tint(contentColor),
-                    modifier = Modifier.size(16.dp),
-                )
-
-                Text(
-                    text = stringResource(R.string.habit_list_screen_no_tasks_for_habit_warning_message),
-                    style = HabitTrackerTypography.bodySmall,
-                    color = contentColor,
-                )
-            }
-
-            ColorfulButton(
-                onClick = onAddTaskClick,
-                color = color,
-                iconResId = R.drawable.ic_progress_24dp,
-                text = stringResource(R.string.add_habit_screen_add_task_button_title),
-                testTagState = testTagState.action("AddTask"),
+//region --- Preview ---
+@Preview
+@Composable
+private fun TasksSectionPreview() {
+    HabitTrackerTheme {
+        Column(modifier = Modifier.fillMaxWidth().background(HabitTrackerTokens.surface)) {
+            TasksSection(
+                tasks = Mocks.habitUIData_1.tasks,
+                color = Mocks.habitUIData_1.color,
+                onEditTaskClick = {},
+                onAddTask = {},
+                testTagState = TestTagState("TasksSectionPreview"),
+            )
+            TasksSection(
+                tasks = emptyList(),
+                color = ColorUI.GREEN,
+                onEditTaskClick = {},
+                onAddTask = {},
+                testTagState = TestTagState("TasksSectionEmptyPreview"),
             )
         }
     }
 }
-
-fun LazyListScope.addTaskButton(
-    onAddTask: () -> Unit,
-    color: ColorUI,
-) {
-    item {
-        val backgroundColor = color.tokens.accent
-
-        val rippleColor = color.tokens.onContainer
-
-        val iconColor = color.tokens.onAccent
-
-        Box(
-            contentAlignment = Alignment.Center,
-            modifier = Modifier
-                .padding(top = 8.dp)
-                .clip(RoundedCornerShape(8.dp))
-                .background(backgroundColor)
-                .clickable(
-                    interactionSource = rememberInteractionsSource(),
-                    indication = ripple(color = rippleColor),
-                    onClick = onAddTask,
-                )
-                .size(48.dp),
-        ) {
-            Icon(
-                painter = painterResource(id = R.drawable.ic_plus_16dp),
-                contentDescription = null,
-                tint = iconColor,
-                modifier = Modifier.size(18.dp),
-            )
-        }
-    }
-}
+//endregion

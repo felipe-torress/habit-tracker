@@ -1,0 +1,126 @@
+# C-1: a habit is created in two steps. The first asks for a name and a time, the second for the answers.
+# C-2: "Continue" waits for the name and the time. This habit keeps the starting values, as C-1 asks: every day, blue.
+# C-8: with answers and a task, going back a step and "Continue" again keeps them, with the arrow and with the back of
+# the phone. "Your plan" shows one line for each selected answer, so the lines prove which ones are selected.
+# Maestro matches the whole text, and the done key of the keyboard ends the typing.
+appId: com.example.habittracker
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "HabitTrackerBottomBar"
+    timeout: 10000
+
+- tapOn: "Add habit"
+- assertVisible: "New habit"
+- assertVisible: "Fill in the name and the time to continue."
+- tapOn:
+    id: "NewHabitNameTextField"
+- inputText: "Walk"
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
+- tapOn: "Choose a time"
+- tapOn: "Type the time"
+- inputText: "0700"
+- tapOn: "OK"
+- assertVisible: "07:00"
+- tapOn: "Continue"
+- assertVisible: "Make it easier"
+- takeScreenshot: 03-create-habit-second-step
+- tapOn: "Save habit"
+
+- assertVisible: "Walk"
+- assertVisible: "Every day · 07:00"
+- takeScreenshot: 03-create-habit-saved
+
+# C-8: a second habit, with three answers and a task. The last lines save it
+- tapOn: "Add habit"
+- tapOn:
+    id: "NewHabitNameTextField"
+- inputText: "Walk in the park"
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
+- tapOn: "Choose a time"
+- tapOn: "Type the time"
+- inputText: "1800"
+- tapOn: "OK"
+- tapOn: "Continue"
+- tapOn: "Charge headphones"
+- tapOn: "Have coffee"
+- scrollUntilVisible:
+    element:
+      text: "Just put on shoes"
+    direction: DOWN
+- tapOn: "Just put on shoes"
+- scrollUntilVisible:
+    element:
+      text: "Add task"
+    direction: DOWN
+- tapOn: "Add task"
+- tapOn:
+    id: "TaskEntryScreenTaskNameTextField"
+- inputText: "Stretch"
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
+- tapOn:
+    id: "TaskEntryScreenTimeField"
+- tapOn: "Type the time"
+- inputText: "0600"
+- tapOn: "OK"
+- tapOn:
+    id: "TaskEntryScreenConfirmTaskEntryButton"
+
+# With the arrow
+- tapOn: "Back"
+- assertVisible: "New habit"
+- assertVisible: "Walk in the park"
+- tapOn: "Continue"
+- scrollUntilVisible:
+    element:
+      text: "Stretch"
+    direction: DOWN
+- scrollUntilVisible:
+    element:
+      text: "On hard days: Just put on shoes"
+    direction: DOWN
+- assertVisible: "Night before: Charge headphones"
+- assertVisible: "After: Have coffee"
+- assertVisible: "On hard days: Just put on shoes"
+
+# With the back of the phone
+- pressKey: Back
+- assertVisible: "New habit"
+- assertVisible: "Walk in the park"
+- tapOn: "Continue"
+- scrollUntilVisible:
+    element:
+      text: "Stretch"
+    direction: DOWN
+- scrollUntilVisible:
+    element:
+      text: "On hard days: Just put on shoes"
+    direction: DOWN
+- assertVisible: "Night before: Charge headphones"
+- assertVisible: "After: Have coffee"
+- assertVisible: "On hard days: Just put on shoes"
+- takeScreenshot: 03-create-habit-answers-kept
+
+# C-6: a text typed and not confirmed gives way to a suggestion tapped after it, and the suggestion is what is saved
+- scrollUntilVisible:
+    element:
+      text: "Charge headphones"
+    direction: UP
+- tapOn:
+    id: "MakeItEasyWriteYourOwn"
+    below: "After which moment?"
+- inputText: "Read the news"
+- tapOn: "Wake up"
+- tapOn: "Save habit"
+- tapOn: "Walk in the park"
+- scrollUntilVisible:
+    element:
+      text: "Wake up"
+    direction: DOWN
+- assertNotVisible: "Read the news"
+- takeScreenshot: 03-create-habit-suggestion-wins

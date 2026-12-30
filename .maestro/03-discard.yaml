@@ -1,0 +1,41 @@
+# C-9: leaving the first step with changes asks first, with the arrow and with the back of the phone. "Keep editing"
+# stays, "Discard" leaves and saves nothing. With nothing changed, it leaves at once.
+appId: com.example.habittracker
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "HabitTrackerBottomBar"
+    timeout: 10000
+
+- tapOn: "Add habit"
+- tapOn:
+    id: "NewHabitNameTextField"
+- inputText: "Walk"
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
+- tapOn: "Back"
+- assertVisible: "Discard changes?"
+- takeScreenshot: 03-discard-dialog
+- tapOn: "Keep editing"
+- assertVisible: "New habit"
+- assertVisible: "Walk"
+
+- pressKey: Back
+- assertVisible: "Discard changes?"
+- tapOn: "Keep editing"
+- assertVisible: "Walk"
+
+- tapOn: "Back"
+- tapOn: "Discard"
+- assertVisible: "Start with one small habit"
+- assertNotVisible: "Walk"
+- takeScreenshot: 03-discard-left
+
+# Nothing changed: the back leaves at once, with no question
+- tapOn: "Add habit"
+- assertVisible: "New habit"
+- tapOn: "Back"
+- assertNotVisible: "Discard changes?"
+- assertVisible: "Start with one small habit"

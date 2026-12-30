@@ -2,8 +2,12 @@ package com.example.habittracker.ui.composables.topbar
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
@@ -14,20 +18,23 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarColors
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TopAppBarDefaults.pinnedScrollBehavior
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.habittracker.R
-import com.example.habittracker.ui.screens.habits.model.ColorUI
-import com.example.habittracker.ui.screens.habits.model.tokens
+import com.example.habittracker.ui.theme.HabitTrackerTheme
 import com.example.habittracker.ui.theme.HabitTrackerTokens
 import com.example.habittracker.ui.theme.HabitTrackerTypography
 
@@ -47,12 +54,15 @@ fun TopBar(
     onNavigationIconClick: () -> Unit = {},
     onActionButtonClick: () -> Unit = {},
     navigationIconColor: Color = HabitTrackerTokens.onSurface,
+    titleStyle: TextStyle = HabitTrackerTypography.headline4,
+    expandedHeight: Dp = TopAppBarDefaults.TopAppBarExpandedHeight,
     modifier: Modifier = Modifier,
 ) {
     TopAppBar(
-        title = { Title(title) },
+        title = { Title(title, titleStyle) },
         navigationIcon = { if (hasNavigationIcon) navigationIcon(onNavigationIconClick, navigationIconColor) },
         actions = { if (hasActionButton) actionButton(onActionButtonClick) },
+        expandedHeight = expandedHeight,
         scrollBehavior = pinnedScrollBehavior(),
         colors =
             TopAppBarColors(
@@ -66,10 +76,15 @@ fun TopBar(
     )
 }
 
+/**
+ * The bar of the details. Over the gradient of the header it is transparent, with white icons and
+ * title. Once the header has scrolled away, it is the surface of the theme.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun GradientTopBar(
     title: String,
+    isOverGradient: Boolean,
     hasNavigationIcon: Boolean = false,
     hasActionButton: Boolean = false,
     navigationIcon: @Composable (onClick: () -> Unit, color: Color) -> Unit = { onClick, color ->
@@ -81,41 +96,39 @@ fun GradientTopBar(
     actionButton: @Composable RowScope.(onClick: () -> Unit) -> Unit = { onClick -> AddButton(onClick) },
     onNavigationIconClick: () -> Unit = {},
     onActionButtonClick: () -> Unit = {},
-    color: ColorUI,
     modifier: Modifier = Modifier,
 ) {
-    val iconColor = color.tokens.onContainer
-
-    val (backgroundTopColor, backgroundBottomColor) = color.tokens.containerStrong to color.tokens.container
-
-    val backgroundGradient = Brush.verticalGradient(
-        colors = listOf(backgroundTopColor, backgroundBottomColor),
-    )
+    val contentColor = if (isOverGradient) Color.White else HabitTrackerTokens.onSurface
+    val containerColor = if (isOverGradient) Color.Transparent else HabitTrackerTokens.surface
 
     TopAppBar(
-        title = { Title(title) },
-        navigationIcon = { if (hasNavigationIcon) navigationIcon(onNavigationIconClick, iconColor) },
+        title = { Title(title, HabitTrackerTypography.headline4, contentColor) },
+        navigationIcon = { if (hasNavigationIcon) navigationIcon(onNavigationIconClick, contentColor) },
         actions = { if (hasActionButton) actionButton(onActionButtonClick) },
         scrollBehavior = pinnedScrollBehavior(),
         colors =
             TopAppBarColors(
-                containerColor = Color.Transparent,
-                scrolledContainerColor = HabitTrackerTokens.surface,
-                navigationIconContentColor = iconColor,
-                titleContentColor = HabitTrackerTokens.onSurface,
-                actionIconContentColor = iconColor,
+                containerColor = containerColor,
+                scrolledContainerColor = containerColor,
+                navigationIconContentColor = contentColor,
+                titleContentColor = contentColor,
+                actionIconContentColor = contentColor,
             ),
-        modifier = modifier.background(backgroundGradient),
+        modifier = modifier,
     )
 }
 
 //region --- Inner Components ---
 @Composable
-private fun Title(title: String) {
+private fun Title(
+    title: String,
+    style: TextStyle,
+    color: Color = HabitTrackerTokens.onSurface,
+) {
     Text(
         text = title,
-        style = HabitTrackerTypography.headline4,
-        color = HabitTrackerTokens.onSurface,
+        style = style,
+        color = color,
     )
 }
 
@@ -127,8 +140,24 @@ private fun CollapseIcon(
     IconButton(onClick = onClick) {
         Icon(
             painter = painterResource(R.drawable.ic_minimize_24dp),
-            contentDescription = "Collapse Icon",
+            contentDescription = stringResource(R.string.a11y_close),
             tint = color,
+            modifier = Modifier.size(24.dp),
+        )
+    }
+}
+
+/** The arrow of the screens that go back a step. */
+@Composable
+fun BackButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    IconButton(onClick = onClick, modifier = modifier.size(48.dp)) {
+        Icon(
+            painter = painterResource(R.drawable.ic_back_24dp),
+            contentDescription = stringResource(R.string.a11y_back),
+            tint = HabitTrackerTokens.onSurface,
             modifier = Modifier.size(24.dp),
         )
     }
@@ -190,40 +219,35 @@ private fun TopBarPreview(
 //endregion
 
 //region --- Preview - GradientTopBar ---
-private data class GradientTopBarPreviewData(
-    val title: String = "Title",
-    val hasNavigationIcon: Boolean = false,
-    val hasActionButton: Boolean = false,
-    val color: ColorUI = ColorUI.BLUE,
-)
-
-private class GradientTopBarPreviewParameterProvider : PreviewParameterProvider<GradientTopBarPreviewData> {
-    override val values = sequenceOf(
-        // Blue - No Navigation Icon, No Action Button
-        GradientTopBarPreviewData(),
-        // Green
-        GradientTopBarPreviewData(hasNavigationIcon = true, color = ColorUI.GREEN),
-        // Purple
-        GradientTopBarPreviewData(hasNavigationIcon = true, color = ColorUI.PURPLE),
-        // Blue - Navigation Icon, No Action Button
-        GradientTopBarPreviewData(hasNavigationIcon = true),
-        // Blue - Action Button, No Navigation Icon
-        GradientTopBarPreviewData(hasActionButton = true),
-        // Blue - Navigation Icon, Action Button
-        GradientTopBarPreviewData(hasNavigationIcon = true, hasActionButton = true),
-    )
+@Preview
+@Composable
+private fun GradientTopBarPreview() {
+    Column {
+        GradientTopBar(title = "", isOverGradient = true, hasNavigationIcon = true)
+        GradientTopBar(title = "", isOverGradient = false, hasNavigationIcon = true)
+    }
 }
 
 @Preview
 @Composable
-private fun GradientTopBarPreview(
-    @PreviewParameter(GradientTopBarPreviewParameterProvider::class) previewData: GradientTopBarPreviewData,
-) {
-    GradientTopBar(
-        title = previewData.title,
-        hasNavigationIcon = previewData.hasNavigationIcon,
-        hasActionButton = previewData.hasActionButton,
-        color = previewData.color,
-    )
+private fun TopBarPartsPreview() {
+    HabitTrackerTheme {
+        Column(
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier
+                .background(HabitTrackerTokens.surface)
+                .padding(16.dp),
+        ) {
+            Title(title = stringResource(R.string.habits_tab_title), style = HabitTrackerTypography.headline4)
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                CollapseIcon(onClick = {})
+                BackButton(onClick = {})
+                AddButton(onClick = {})
+            }
+        }
+    }
 }
 //endregion

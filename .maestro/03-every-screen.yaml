@@ -1,0 +1,336 @@
+# C-16, C-18, C-27 and C-30: an image of every screen and dialog of frames 1a to 7c, for the human review in the pull request.
+# The images use sample data only. Each image name says its frame, the theme and the font size, for example
+# "1a-habits-empty-light-100.png".
+#
+# How to run it. The theme and the font size are set from outside the flow, and each run passes them to the flow.
+# Run the flow once in each theme at 100%, and once in each theme at 200%: four runs in all. Before each run,
+# set the phone (the emulator must be one you started, with -read-only):
+#   adb -s emulator-5580 shell cmd uimode night no          (light; "yes" is dark)
+#   adb -s emulator-5580 shell settings put system font_scale 1.0   (100%; 2.0 is 200%)
+# Then run, with the values of that run:
+#   export MAESTRO_CLI_NO_ANALYTICS=true MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED=true
+#   maestro --device=emulator-5580 test -e THEME=light -e FONT=100 --test-output-dir=.evidence/03-every-screen .maestro/03-every-screen.yaml
+# The four runs: THEME=light FONT=100, THEME=dark FONT=100, THEME=light FONT=200, THEME=dark FONT=200.
+# At the end, put back the theme and the font size the phone had before (usually "auto" and 1.0).
+#
+# At 200% much of each screen is below its end, so the flow scrolls to what it taps or looks for, also at 100%.
+#
+# The flow clears the state of the app at the start, so it begins with the empty list of 1a.
+#
+# Frames that this flow cannot reach, and why:
+#   3e (the save could not be done): needs a failing save. C-19 is proved by unit and UI tests.
+#   7b (a saved name longer than 40 characters): the app only lets a name of 40 characters or less be saved.
+#       The rule that a longer saved name stays until it is edited is proved by unit tests.
+#   The "Something went wrong" dialog of a habit that could not be opened: needs a failing load.
+#   The long name of 8d is the 40-character name "Go for a walk around the lake after work", used on purpose.
+appId: com.example.habittracker
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "HabitTrackerBottomBar"
+    timeout: 10000
+
+# 1a: the list with no habits
+- assertVisible: "Start with one small habit"
+- takeScreenshot: 1a-habits-empty-${THEME}-${FONT}
+
+# 2a: the new habit, nothing filled in
+- tapOn: "Add habit"
+- assertVisible: "New habit"
+- takeScreenshot: 2a-new-habit-empty-${THEME}-${FONT}
+
+# 2b: the name is typed, with the keyboard open. 8d uses the longest name the form accepts, 40 characters
+- tapOn:
+    id: "NewHabitNameTextField"
+- inputText: "Go for a walk around the lake after work"
+# The keyboard of the phone can correct a word as it is typed. A changed name stops here, not later
+- assertVisible: "Go for a walk around the lake after work"
+- takeScreenshot: 2b-new-habit-typing-name-${THEME}-${FONT}
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
+- assertVisible: "Go for a walk around the lake after work"
+- scrollUntilVisible:
+    element:
+      id: "NewHabitGoalTextField"
+    direction: DOWN
+- tapOn:
+    id: "NewHabitGoalTextField"
+- inputText: "20 min in the park"
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
+- assertVisible: "20 min in the park"
+- scrollUntilVisible:
+    element:
+      text: "Green"
+    direction: DOWN
+- tapOn: "Green"
+
+# 2e: the days, with Saturday and Sunday taken off
+- scrollUntilVisible:
+    element:
+      text: "Saturday"
+    direction: DOWN
+- tapOn: "Saturday"
+- tapOn: "Sunday"
+- assertVisible: "Weekdays"
+- takeScreenshot: 2e-new-habit-choosing-days-${THEME}-${FONT}
+
+# 2c: the time picker, then the time typed in it
+- scrollUntilVisible:
+    element:
+      text: "Choose a time"
+    direction: DOWN
+- tapOn: "Choose a time"
+- takeScreenshot: 2c-new-habit-time-picker-${THEME}-${FONT}
+- tapOn: "Type the time"
+- inputText: "0700"
+- tapOn: "OK"
+
+# 2d: the first step, filled in
+- takeScreenshot: 2d-new-habit-filled-${THEME}-${FONT}
+
+# Second step, nothing chosen yet: 3a
+- tapOn: "Continue"
+- assertVisible: "Make it easier"
+- takeScreenshot: 3a-make-it-easier-nothing-selected-${THEME}-${FONT}
+
+# 3c: one answer chosen, so "Your plan" shows
+- scrollUntilVisible:
+    element:
+      text: "Shoes and clothes by the door"
+    direction: DOWN
+- tapOn: "Shoes and clothes by the door"
+- scrollUntilVisible:
+    element:
+      text: "Your plan"
+    direction: DOWN
+- assertVisible: "Your plan"
+- takeScreenshot: 3c-make-it-easier-one-answer-${THEME}-${FONT}
+
+# 3b: "Write your own" for the trigger, the first one below its suggestions, with the field open
+- scrollUntilVisible:
+    element:
+      text: "Wake up"
+    direction: UP
+- scrollUntilVisible:
+    element:
+      text: "Write your own"
+    direction: DOWN
+- tapOn:
+    text: "Write your own"
+    below:
+      text: "Wake up"
+- takeScreenshot: 3b-make-it-easier-write-your-own-${THEME}-${FONT}
+- inputText: "Feed the cat"
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
+- assertVisible: "Feed the cat"
+- scrollUntilVisible:
+    element:
+      text: "Walk to the corner"
+    direction: DOWN
+- tapOn: "Walk to the corner"
+
+# 4a: add task, nothing filled in
+- scrollUntilVisible:
+    element:
+      text: "Add task"
+    direction: DOWN
+- tapOn: "Add task"
+- takeScreenshot: 4a-add-task-empty-${THEME}-${FONT}
+
+# 4b: add task, filled in, before it is confirmed
+- tapOn:
+    id: "TaskEntryScreenTaskNameTextField"
+- inputText: "Stretch"
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
+- scrollUntilVisible:
+    element:
+      id: "TaskEntryScreenTimeField"
+    direction: DOWN
+- tapOn:
+    id: "TaskEntryScreenTimeField"
+- tapOn: "Type the time"
+- inputText: "0650"
+- tapOn: "OK"
+- takeScreenshot: 4b-add-task-filled-${THEME}-${FONT}
+- tapOn:
+    id: "TaskEntryScreenConfirmTaskEntryButton"
+
+# 4c and 4d: the task is edited, and "Delete task" asks first. Canceling keeps it
+- scrollUntilVisible:
+    element:
+      text: "Stretch"
+    direction: DOWN
+- tapOn: "Stretch"
+- assertVisible: "Edit task"
+- takeScreenshot: 4c-edit-task-${THEME}-${FONT}
+- tapOn: "Delete task"
+- assertVisible: "Delete task?"
+- takeScreenshot: 4d-delete-task-asking-${THEME}-${FONT}
+- tapOn: "Cancel"
+- assertVisible: "Edit task"
+- pressKey: Back
+
+# 3d: second step, all filled in, with the task
+- assertVisible: "Stretch"
+- takeScreenshot: 3d-make-it-easier-all-filled-in-with-tasks-${THEME}-${FONT}
+- tapOn: "Save habit"
+
+# 5a: the discard warning of a new habit. "Keep editing" stays on the form
+- tapOn: "Add habit"
+- tapOn:
+    id: "NewHabitNameTextField"
+- inputText: "Read"
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
+- tapOn: "Back"
+- assertVisible: "Discard changes?"
+- takeScreenshot: 5a-discard-warning-new-habit-${THEME}-${FONT}
+- tapOn: "Keep editing"
+- scrollUntilVisible:
+    element:
+      text: "Blue"
+    direction: DOWN
+- tapOn: "Blue"
+- scrollUntilVisible:
+    element:
+      text: "Choose a time"
+    direction: DOWN
+- tapOn: "Choose a time"
+- tapOn: "Type the time"
+- inputText: "2100"
+- tapOn: "OK"
+- tapOn: "Continue"
+- scrollUntilVisible:
+    element:
+      text: "Have coffee"
+    direction: DOWN
+- tapOn: "Have coffee"
+- tapOn: "Save habit"
+
+# Purple, every day, with no answers and no tasks
+- tapOn: "Add habit"
+- tapOn:
+    id: "NewHabitNameTextField"
+- inputText: "Meditate"
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
+- scrollUntilVisible:
+    element:
+      text: "Purple"
+    direction: DOWN
+- tapOn: "Purple"
+- scrollUntilVisible:
+    element:
+      text: "Choose a time"
+    direction: DOWN
+- tapOn: "Choose a time"
+- tapOn: "Type the time"
+- inputText: "0800"
+- tapOn: "OK"
+- tapOn: "Continue"
+- tapOn: "Save habit"
+
+# 1b: the list with the three colors, and the cards with and without answers and tasks. The list is shown from the top
+# and, when it does not fit, from its end too
+- scrollUntilVisible:
+    element:
+      text: "Weekdays · 07:00 · 1 task"
+    direction: UP
+- takeScreenshot: 1b-habits-list-${THEME}-${FONT}
+- scrollUntilVisible:
+    element:
+      text: "Every day · 21:00"
+    direction: DOWN
+- scrollUntilVisible:
+    element:
+      text: "Every day · 08:00"
+    direction: DOWN
+- takeScreenshot: 1b-habits-list-end-${THEME}-${FONT}
+
+# 6a: the details of the green habit, with answers and a task. 8d is this screen at 200%
+- scrollUntilVisible:
+    element:
+      text: "Go for a walk around the lake after work"
+    direction: UP
+- tapOn: "Go for a walk around the lake after work"
+- takeScreenshot: 6a-details-green-answers-and-tasks-${THEME}-${FONT}
+- scrollUntilVisible:
+    element:
+      text: "Stretch"
+    direction: DOWN
+- takeScreenshot: 6a-details-green-answers-and-tasks-end-${THEME}-${FONT}
+- pressKey: Back
+
+# 6d: the details of the blue habit, with an answer and no task
+- scrollUntilVisible:
+    element:
+      text: "Read"
+    direction: DOWN
+- tapOn: "Read"
+- takeScreenshot: 6d-details-blue-answers-no-tasks-${THEME}-${FONT}
+- scrollUntilVisible:
+    element:
+      text: "Have coffee"
+    direction: DOWN
+- assertVisible: "Have coffee"
+- pressKey: Back
+
+# 6b and 6c: the details of the purple habit, with nothing else. "Delete habit" asks first, and "Cancel" keeps it
+- scrollUntilVisible:
+    element:
+      text: "Meditate"
+    direction: DOWN
+- tapOn: "Meditate"
+- takeScreenshot: 6b-details-purple-no-answers-no-tasks-${THEME}-${FONT}
+- scrollUntilVisible:
+    element:
+      text: "Delete habit"
+    direction: DOWN
+- tapOn: "Delete habit"
+- assertVisible: "Delete habit?"
+- takeScreenshot: 6c-delete-habit-asking-${THEME}-${FONT}
+- tapOn: "Cancel"
+- scrollUntilVisible:
+    element:
+      text: "Meditate"
+    direction: UP
+- assertVisible: "Meditate"
+- pressKey: Back
+
+# 7a, 7c: the blue habit is edited. The first step, then the second one
+- scrollUntilVisible:
+    element:
+      text: "Read"
+    direction: DOWN
+- tapOn: "Read"
+- tapOn:
+    id: "HabitDetailsScreenEditButton"
+- assertVisible: "Edit habit"
+- takeScreenshot: 7a-edit-habit-first-step-${THEME}-${FONT}
+- tapOn: "Continue"
+- assertVisible: "Make it easier"
+- takeScreenshot: 7c-edit-habit-second-step-${THEME}-${FONT}
+- pressKey: Back
+
+# 5a again, for an edit: a change, then "Back" asks first. "Discard" goes back to the details as they were
+- tapOn:
+    id: "NewHabitNameTextField"
+- inputText: "X"
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
+- assertVisible: "ReadX"
+- tapOn: "Back"
+- assertVisible: "Discard changes?"
+- takeScreenshot: 5a-discard-warning-edit-habit-${THEME}-${FONT}
+- tapOn: "Discard"
+- scrollUntilVisible:
+    element:
+      text: "Have coffee"
+    direction: DOWN
+- assertVisible: "Have coffee"
+- assertNotVisible: "ReadX"

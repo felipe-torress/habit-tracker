@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Words in the name that choose the group of suggestions (spec 03, "Words that choose the group").
+         English and Portuguese words share one list, and are not translated. Only whole words count,
+         and accents and capital letters do not matter. Anything else has no words: it is the default group. -->
+    <string-array name="suggestion_words_walking" translatable="false">
+        <item>walk</item>
+        <item>caminhar</item>
+        <item>caminhada</item>
+        <item>andar</item>
+    </string-array>
+    <string-array name="suggestion_words_meditating" translatable="false">
+        <item>meditate</item>
+        <item>meditar</item>
+        <item>meditação</item>
+    </string-array>
+    <string-array name="suggestion_words_water" translatable="false">
+        <item>water</item>
+        <item>água</item>
+    </string-array>
+    <string-array name="suggestion_words_reading" translatable="false">
+        <item>read</item>
+        <item>book</item>
+        <item>ler</item>
+        <item>leitura</item>
+        <item>livro</item>
+    </string-array>
+</resources>

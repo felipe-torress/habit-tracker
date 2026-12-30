@@ -2,7 +2,6 @@ package com.example.data.repositories
 
 import com.example.data.model.HabitTask
 import kotlinx.coroutines.flow.Flow
-import java.time.DayOfWeek
 import java.time.LocalTime
 
 interface HabitTasksRepository {
@@ -12,12 +11,11 @@ interface HabitTasksRepository {
     suspend fun createHabitTask(habitTask: HabitTask)
 
     /**
-     * Creates a new [HabitTask]
+     * Creates a new [HabitTask], with its own id
      */
     suspend fun createHabitTask(
         habitId: String,
         name: String,
-        daysOfWeek: List<DayOfWeek>,
         time: LocalTime,
     )
 
@@ -42,7 +40,6 @@ interface HabitTasksRepository {
     suspend fun updateHabitTask(
         habitTaskId: String,
         name: String,
-        daysOfWeek: List<DayOfWeek>,
         time: LocalTime,
     )
 

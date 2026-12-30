@@ -1,0 +1,148 @@
+# C-3: every field of both steps is filled in, with a written answer and a task. The habit and its task are saved
+# together, and are still there after the app is closed and opened. The card and the details show the days, the time,
+# the task and the answers. The goal and the color are read back by the edit after the restart (C-3 below).
+# C-20: the task added in the form is saved with the habit, and the habit is at 18:00 and the task at 07:00.
+# C-24: a second habit, at 08:00 and with no tasks, is kept too.
+appId: com.example.habittracker
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "HabitTrackerBottomBar"
+    timeout: 10000
+
+- tapOn: "Add habit"
+- tapOn:
+    id: "NewHabitNameTextField"
+- inputText: "Health"
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
+- tapOn:
+    id: "NewHabitGoalTextField"
+- inputText: "Sleep better"
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
+- tapOn: "Purple"
+- tapOn: "Saturday"
+- tapOn: "Sunday"
+- assertVisible: "Weekdays"
+- tapOn: "Choose a time"
+- tapOn: "Type the time"
+- inputText: "1800"
+- tapOn: "OK"
+- tapOn: "Continue"
+- tapOn: "Leave what you need in sight"
+# The second "Write your own" is the one of the trigger
+- tapOn:
+    text: "Write your own"
+    index: 1
+- inputText: "Feed the cat"
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
+- scrollUntilVisible:
+    element:
+      text: "Do it for two minutes"
+    direction: DOWN
+- tapOn: "Do it for two minutes"
+- scrollUntilVisible:
+    element:
+      text: "Add task"
+    direction: DOWN
+- tapOn: "Add task"
+- tapOn:
+    id: "TaskEntryScreenTaskNameTextField"
+- inputText: "Walk"
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
+- tapOn:
+    id: "TaskEntryScreenTimeField"
+- tapOn: "Type the time"
+- inputText: "0700"
+- tapOn: "OK"
+- tapOn:
+    id: "TaskEntryScreenConfirmTaskEntryButton"
+- scrollUntilVisible:
+    element:
+      text: "Walk"
+    direction: DOWN
+- tapOn: "Save habit"
+
+- assertVisible: "Health"
+- assertVisible: "Weekdays · 18:00 · 1 task"
+- assertVisible: "Night before"
+- assertVisible: "Leave what you need in sight"
+
+# The app is closed and opened again: the habit, its answers and its task are still there
+- killApp
+- launchApp:
+    clearState: false
+- assertVisible: "Weekdays · 18:00 · 1 task"
+- tapOn: "Health"
+- assertVisible: "18:00"
+- assertVisible: "Weekdays"
+- assertVisible: "Leave what you need in sight"
+- assertVisible: "Feed the cat"
+- scrollUntilVisible:
+    element:
+      text: "Do it for two minutes"
+    direction: DOWN
+- assertVisible: "Do it for two minutes"
+- scrollUntilVisible:
+    element:
+      text: "07:00"
+    direction: DOWN
+- assertVisible: "Walk"
+- assertVisible: "07:00"
+- takeScreenshot: 03-everything-is-saved-after-restart
+
+# C-3: the same habit is edited after the restart. Both steps show each value and each selection that was filled in
+- tapOn:
+    id: "HabitDetailsScreenEditButton"
+- assertVisible: "Edit habit"
+- assertVisible: "Health"
+- assertVisible: "Sleep better"
+# Android gives a selected choice as a checked one. The name of a color is on the circle itself, and the text of an answer
+# is inside its chip
+- assertVisible:
+    text: "Purple"
+    checked: true
+- assertVisible: "Weekdays"
+- assertVisible: "18:00"
+- tapOn: "Continue"
+- assertVisible:
+    checked: true
+    containsChild:
+      text: "Leave what you need in sight"
+- assertVisible:
+    checked: true
+    containsChild:
+      text: "Feed the cat"
+- assertVisible:
+    checked: true
+    containsChild:
+      text: "Do it for two minutes"
+- assertVisible: "Walk"
+- pressKey: Back
+- pressKey: Back
+- pressKey: Back
+
+# C-24: a second habit, at 08:00 and with no tasks, is closed and opened with the same result
+- tapOn: "Add habit"
+- tapOn:
+    id: "NewHabitNameTextField"
+- inputText: "Read"
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
+- tapOn: "Choose a time"
+- tapOn: "Type the time"
+- inputText: "0800"
+- tapOn: "OK"
+- tapOn: "Continue"
+- tapOn: "Save habit"
+- killApp
+- launchApp:
+    clearState: false
+- assertVisible: "Read"
+- assertVisible: "Every day · 08:00"
+- takeScreenshot: 03-everything-is-saved-second-habit

@@ -1,0 +1,60 @@
+# C-13: habits saved by the version before (version 1, as in develop) keep their tasks, and get days and a time.
+# The flow opens the new version over the saved data and checks the list and the details.
+#
+# How to prepare it. Do this on an emulator you started, with -read-only, and never with a phone that has data you need:
+#   1. Install the app of develop. Check out origin/develop in a separate folder, not in this worktree, and run
+#      `sh gradlew assembleDebug` there. Install it with
+#      `android --no-metrics run --device=emulator-5580 --apks=<that folder>/app/build/outputs/apk/debug/app-debug.apk`.
+#      Start the app, and clear its data once, with `adb -s emulator-5580 shell pm clear com.example.habittracker`.
+#   2. In the app of develop, create the two habits with its own screens (the texts are in Portuguese there):
+#      - "Health", blue, with one task named "Walk" at 07:00 on Mondays only.
+#      - "Reading", green, with two tasks: "Read" at 21:00 on Fridays, and "Walk" at 07:00 on Mondays.
+#      Check on the list of develop that they are there, then close the app.
+#   3. Install the new version over it, WITHOUT clearing data. Use the same `android run` command with the APK of this
+#      branch, built with `sh gradlew assembleDebug`. Do not run `pm clear`, and do not uninstall.
+#   4. Run this flow, with the same device:
+#      maestro --device=emulator-5580 test --format junit --output .evidence/03-update-from-version-1/maestro.xml --test-output-dir=.evidence/03-update-from-version-1 .maestro/03-update-from-version-1.yaml
+#
+# The flow does not clear the state, so it must start from step 3. Running it twice is fine: it only reads.
+#
+# Expected result, from C-13:
+#   - "Health" shows as "Mon · 07:00 · 1 task", with the blue color in the image.
+#   - "Reading" shows as "Mon, Fri · 07:00 · 2 tasks", with the green color in the image.
+#   - The details of each one show the same tasks, each with the same time: "Walk" at 07:00, "Read" at 21:00.
+appId: com.example.habittracker
+---
+- launchApp:
+    clearState: false
+- extendedWaitUntil:
+    visible:
+      id: "HabitTrackerBottomBar"
+    timeout: 10000
+
+# The habits of version 1 are in the list, each with its days and its time
+- assertVisible: "Health"
+- assertVisible: "Mon · 07:00 · 1 task"
+- assertVisible: "Reading"
+- assertVisible: "Mon, Fri · 07:00 · 2 tasks"
+- takeScreenshot: 03-update-list-from-version-1
+
+# The details of "Health": its task, with the same time it had
+- tapOn: "Health"
+- assertVisible: "Walk"
+- assertVisible: "07:00"
+- assertVisible: "Mon"
+- takeScreenshot: 03-update-details-health
+- pressKey: Back
+
+# The details of "Reading": both tasks, each with its own time
+- tapOn: "Reading"
+- assertVisible: "Read"
+- assertVisible: "21:00"
+- scrollUntilVisible:
+    element:
+      text: "Walk"
+    direction: DOWN
+- assertVisible: "Walk"
+- assertVisible: "07:00"
+- takeScreenshot: 03-update-details-reading
+- pressKey: Back
+- assertVisible: "Mon, Fri · 07:00 · 2 tasks"

@@ -1,0 +1,181 @@
+# C-12: "Walk", saved with a goal, a purple color, every day at 07:00, a written answer, a trigger and a task, is edited to
+# weekdays only. The details show the days and the time, the habit card in Habits shows them in one line, and the form
+# still has every value that was saved: the goal, the color, both answers, the task and the time.
+# C-22: the name changes to "Wellness", and both the task and the trigger are still there.
+# C-9: in an edit, "Discard" leaves the details and changes nothing.
+# C-10: in an edit, what was typed in the second step is there after the app is closed and opened again.
+# The sample habit uses the starting values of the form only where the spec says so: the trigger and the task are not.
+appId: com.example.habittracker
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "HabitTrackerBottomBar"
+    timeout: 10000
+
+- tapOn: "Add habit"
+- tapOn:
+    id: "NewHabitNameTextField"
+- inputText: "Walk"
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
+- tapOn:
+    id: "NewHabitGoalTextField"
+- inputText: "20 min in the park"
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
+- tapOn: "Purple"
+- tapOn: "Choose a time"
+- tapOn: "Type the time"
+- inputText: "0700"
+- tapOn: "OK"
+- tapOn: "Continue"
+- tapOn:
+    text: "Write your own"
+    index: 0
+- inputText: "Shoes by the door"
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
+- tapOn: "Have coffee"
+- scrollUntilVisible:
+    element:
+      text: "Add task"
+    direction: DOWN
+- tapOn: "Add task"
+- tapOn:
+    id: "TaskEntryScreenTaskNameTextField"
+- inputText: "Stretch"
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
+- tapOn:
+    id: "TaskEntryScreenTimeField"
+- tapOn: "Type the time"
+- inputText: "0650"
+- tapOn: "OK"
+- tapOn:
+    id: "TaskEntryScreenConfirmTaskEntryButton"
+- tapOn: "Save habit"
+
+# C-12: only the days change, and the habit is saved once
+- tapOn: "Walk"
+- tapOn:
+    id: "HabitDetailsScreenEditButton"
+- assertVisible: "Edit habit"
+- tapOn: "Saturday"
+- tapOn: "Sunday"
+- assertVisible: "Weekdays"
+- tapOn: "Continue"
+- tapOn: "Save habit"
+
+# After the save the details show the days and the time as their own texts, with the answers, the task and the trigger
+- assertVisible: "Weekdays"
+- assertVisible: "07:00"
+- assertVisible: "Shoes by the door"
+- assertVisible: "Have coffee"
+- assertVisible: "Stretch"
+- assertVisible: "06:50"
+- takeScreenshot: 03-edit-habit-days
+- pressKey: Back
+- assertVisible: "Weekdays · 07:00 · 1 task"
+- assertNotVisible: "Every day · 07:00"
+
+# C-12: the form still has what was saved: the goal, the color, the days, the time, both answers and the task
+- tapOn: "Walk"
+- tapOn:
+    id: "HabitDetailsScreenEditButton"
+- assertVisible: "Edit habit"
+- assertVisible: "20 min in the park"
+# Android gives a selected choice as a checked one. The name of a color is on the circle itself, and the text of an answer
+# is inside its chip
+- assertVisible:
+    text: "Purple"
+    checked: true
+- assertVisible: "Weekdays"
+- assertVisible: "07:00"
+- tapOn: "Continue"
+- assertVisible:
+    checked: true
+    containsChild:
+      text: "Shoes by the door"
+- assertVisible:
+    checked: true
+    containsChild:
+      text: "Have coffee"
+- assertVisible: "Stretch"
+- pressKey: Back
+- pressKey: Back
+- pressKey: Back
+- assertVisible: "Weekdays · 07:00 · 1 task"
+
+# C-22: the name changes, and the task and the trigger are kept
+- tapOn: "Walk"
+- tapOn:
+    id: "HabitDetailsScreenEditButton"
+- tapOn:
+    id: "NewHabitNameTextField"
+- eraseText: 10
+- inputText: "Wellness"
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
+- tapOn: "Continue"
+- tapOn: "Save habit"
+- assertVisible: "Wellness"
+- assertVisible: "Stretch"
+- assertVisible: "Have coffee"
+- assertNotVisible: "Walk"
+
+# C-9: a change in an edit asks first, and "Discard" leaves the details with the habit as it was
+- tapOn:
+    id: "HabitDetailsScreenEditButton"
+- tapOn:
+    id: "NewHabitNameTextField"
+- inputText: "X"
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
+- assertVisible: "WellnessX"
+- pressKey: Back
+- assertVisible: "Discard changes?"
+- tapOn: "Discard"
+- assertVisible: "Wellness"
+- assertVisible: "Weekdays"
+- assertVisible: "Have coffee"
+- assertVisible: "Stretch"
+- assertNotVisible: "WellnessX"
+
+# C-10: an edit in the second step survives the app being closed. The name changed on the first step and the own answer
+# typed on the second one are both there when the app is opened again. Home first, as the system does when it closes the
+# app in the background; stopApp: false keeps what Android saved
+- tapOn:
+    id: "HabitDetailsScreenEditButton"
+- tapOn:
+    id: "NewHabitNameTextField"
+- eraseText: 10
+- inputText: "Wellbeing"
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
+- tapOn: "Continue"
+- tapOn:
+    text: "Write your own"
+    index: 1
+- inputText: "Feed the cat"
+- tapOn:
+    id: "com.google.android.inputmethod.latin:id/key_pos_ime_action"
+- pressKey: Home
+- killApp
+- launchApp:
+    clearState: false
+    stopApp: false
+- assertVisible: "Feed the cat"
+- scrollUntilVisible:
+    element:
+      text: "Stretch"
+    direction: DOWN
+- assertVisible: "Stretch"
+- takeScreenshot: 03-edit-habit-closed-by-the-system
+- pressKey: Back
+- assertVisible: "Wellbeing"
+- pressKey: Back
+- assertVisible: "Discard changes?"
+- tapOn: "Discard"
+- assertVisible: "Wellness"
