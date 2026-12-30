@@ -1602,3 +1602,12 @@ entry that names the old one.
   button hides on "New habit". Not rated.
 - **Evidence:** image of C-16 in the pull request
 - **Could have been caught by:** a line in the spec about the task screen with the keyboard open
+
+## L-115 · The pull request is open
+
+- **When:** 2026-12-30T18:15:47-03:00
+- **Type:** finding
+- **What happened:** opened to `develop`, with 39 images and videos attached. It waits for the requester: the four criteria not proven,
+  the open problems and the assumptions.
+- **Evidence:** the link is in `state.json`
+- **Could have been caught by:** nothing to catch
