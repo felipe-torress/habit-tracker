@@ -33,8 +33,8 @@ A row travels as entity → model → UI data: `HabitEntity` → `Habit` →
 
 | Table | One row for | Deleted with |
 |---|---|---|
-| `habits` | A habit: name and color | |
-| `habit_tasks` | A task of a habit: days, time, weekly counts | Its habit |
+| `habits` | A habit: name, color, days and time, and the optional daily goal, preparation step, trigger and 2-minute version | |
+| `habit_tasks` | A task of a habit: name and time. It happens on the days of its habit | Its habit |
 | `goals` | A goal with a reward. No screen uses it yet | Its habit |
 | `goals_habit_tasks` | Link between a goal and a task | Either one |
 
@@ -42,8 +42,14 @@ A row travels as entity → model → UI data: `HabitEntity` → `Habit` →
 - Dates, times, lists of days and colors are saved as text, by the converters
   in `database/util`.
 - Reads return a `Flow`, so screens update by themselves. Writes are `suspend`.
-- While a habit is being created, its tasks live only in memory, in
-  `TemporaryHabitRepository`. They are lost if Android closes the app.
+- The database is at version 2. The structure of each version is in `data/schemas`, and the
+  migrations are in `database/migrations`. See
+  [03-0001](decisions/03-0001-days-belong-to-the-habit.md).
+- A habit and its tasks are saved together, in one transaction, by
+  `HabitsRepository.saveHabit`.
+- The date and time come from a `Clock` that Hilt provides.
+- An unfinished form lives in the `SavedStateHandle` of `HabitFormViewModel`, with its tasks. It
+  survives the system closing the app, and disappears when the form closes.
 
 ## Navigation
 
@@ -51,6 +57,10 @@ A row travels as entity → model → UI data: `HabitEntity` → `Habit` →
 - Routes are `@Serializable` types, declared in the `navigation` folder of
   each screen.
 - A route argument that is not a basic type needs an entry in `CustomNavType`.
+- `HabitForm(habitId)` creates a habit, or edits it when there is an ID. The task screen opened from
+  the form uses the view model of the form, and saves nothing by itself.
+- The bar of tabs shows only on the four main screens.
+- `NavigationGuard.kt` keeps a quick second tap from opening or closing a screen twice.
 - The app is locked to portrait.
 
 ## Known problems
@@ -61,12 +71,8 @@ that fixes a problem also removes its line here.
 
 | Problem | Where | What it causes |
 |---|---|---|
-| A task added to a saved habit gets the habit's ID as its own ID | `LocalHabitTasksRepository.createHabitTask` | Adding a second task this way replaces the first |
-| Saving a habit uses `REPLACE`, which deletes the row and everything linked to it. The tasks and goals are then written back, outside a transaction | `HabitDao.insertHabit`, `LocalHabitsRepository.upsertHabit` | Renaming can lose tasks if the app closes in the middle. A new table linked to `habits` with cascade would be erased by a rename |
-| The database structure is not exported (`exportSchema = false`) and no migration exists | `HabitTrackerDatabase` | Migrations cannot be tested. Changing the structure without one crashes the app for whoever updates |
-| The clock is read in several places | `:data` repositories, `TimePickerDialog` | Tests cannot control the date |
-| Days of the week are always written in Portuguese | `DateUtils` | English would show Portuguese days |
-| Screen events are read as state | `…Route` functions | The same event sent twice in a row, without leaving the screen, is ignored the second time |
-| Logs are turned on in every build | `HabitTrackerApplication` | Task names can reach the log of a published app |
+| The clock is read directly when the time picker opens with no time | `TimePickerDialog` | Tests cannot control the time it starts with |
+| Logs are turned on in every build. Nothing the person types is logged | `HabitTrackerApplication` | A new log could reach a published app |
+| Leaving the task screen while a task of a saved habit is being saved can cancel the save | `TaskEntryViewModel` | The task can be lost, with no message |
+| Errors when reading the database are not caught | View models of the list and of the details | The app can close |
 | Home greets a fixed name | `HomeScreen` | Everyone sees the same name |
-| The text styles still use Satoshi, and the font of Todia is Plus Jakarta Sans | `Type.kt`, `res/font` | Texts take a different width than in Figma, so lines can break in other places |
